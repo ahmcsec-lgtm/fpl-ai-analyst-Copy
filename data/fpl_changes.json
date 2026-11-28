@@ -1,4 +1,108 @@
 {
-  "updated_at": "2026-11-28T07:29:35.501209+00:00",
-  "changes": []
+  "updated_at": "2026-11-28T19:07:16.648595+00:00",
+  "changes": [
+    {
+      "player_id": 103,
+      "player": "Dasilva",
+      "team_id": 4,
+      "changes": {
+        "status": {
+          "before": "i",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 0,
+          "after": 100
+        },
+        "news": {
+          "before": "Lack of match fitness - Expected back 5 Dec",
+          "after": ""
+        }
+      }
+    },
+    {
+      "player_id": 108,
+      "player": "Wilson",
+      "team_id": 4,
+      "changes": {
+        "status": {
+          "before": "a",
+          "after": "d"
+        },
+        "chance_of_playing_next_round": {
+          "before": null,
+          "after": 75
+        },
+        "news": {
+          "before": "",
+          "after": "Ankle injury - 75% chance of playing"
+        },
+        "news_added": {
+          "before": null,
+          "after": "2026-11-28T16:30:05.448452Z"
+        }
+      }
+    },
+    {
+      "player_id": 186,
+      "player": "Mason-Clark",
+      "team_id": 7,
+      "changes": {
+        "status": {
+          "before": "d",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 75,
+          "after": 100
+        },
+        "news": {
+          "before": "Knee injury - 75% chance of playing",
+          "after": ""
+        }
+      }
+    },
+    {
+      "player_id": 330,
+      "player": "Bogle",
+      "team_id": 13,
+      "changes": {
+        "status": {
+          "before": "a",
+          "after": "s"
+        },
+        "chance_of_playing_next_round": {
+          "before": null,
+          "after": 0
+        },
+        "news": {
+          "before": "",
+          "after": "Suspended until 5 Dec"
+        },
+        "news_added": {
+          "before": null,
+          "after": "2026-11-28T16:30:05.673310Z"
+        }
+      }
+    },
+    {
+      "player_id": 426,
+      "player": "B.Fernandes",
+      "team_id": 16,
+      "changes": {
+        "status": {
+          "before": "d",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 75,
+          "after": 100
+        },
+        "news": {
+          "before": "Illness - 75% chance of playing",
+          "after": ""
+        }
+      }
+    }
+  ]
 }
