@@ -102,7 +102,7 @@ def choose(rows,available,gw,end,*,complete=True):
     target=max(future,key=lambda r:r['utility'],default=None)
     return {'action':'SAVE','candidate':best,'future':target,'reason':'No current chip clears its risk-adjusted opportunity cost.'}
 
-def analyse(squad,players,weeks,fixtures,bank,ft,strategy,available,last_fh=None,*,minutes_overrides=None,allow_hits=True,max_transfers=3,baseline=None,use_milp=True,timeout=25):
+def analyse(squad,players,weeks,fixtures,bank,ft,strategy,available,last_fh=None,*,minutes_overrides=None,allow_hits=True,max_transfers=3,baseline=None,use_milp=True,timeout=25,decision_audit=False):
     started=monotonic(); weeks=list(weeks); gw=weeks[0]; end=half_end(gw)
     if weeks!=list(range(gw,gw+len(weeks))) or not 1<=len(weeks)<=6: raise ValueError('Use 1–6 consecutive upcoming GWs')
     if any(c not in CHIPS for c in available): raise ValueError('Invalid chip inventory')
@@ -126,6 +126,11 @@ def analyse(squad,players,weeks,fixtures,bank,ft,strategy,available,last_fh=None
     def lineup(s,i): return e.best_lineup(s,weeks[i],fixtures,minutes_overrides)
     base_lines=[lineup(r['after'],i) for i,r in enumerate(path)]
     base_scores=[score_chip(sim,i,line)-path[i]['hits'] for i,line in enumerate(base_lines)]
+    def frozen(line,j,hits=0,chip=None,moves=()):
+        return dict(gw=weeks[j],xi=[int(p['id']) for p in line['xi']],bench=[int(p['id']) for p in line['bench']],
+                    captain=int(line['captain']['id']),vice=int(line['vice']['id']),hits=int(hits),chip=chip,
+                    moves=[{'out':int(m['out']),'in':int(m['in'])} for m in moves])
+    baseline_audit=[frozen(line,j,path[j]['hits'],moves=path[j]['moves']) for j,line in enumerate(base_lines)] if decision_audit else []
     rows=[]; skipped=[]; mode=strategy if strategy in ('Safe','Balanced','Aggressive') else 'Balanced'
     for i,r in enumerate(path):
         for chip in available:
@@ -134,12 +139,18 @@ def analyse(squad,players,weeks,fixtures,bank,ft,strategy,available,last_fh=None
             if chip in CHIPS[:2]:
                 suffix=weeks[i:] if chip=='Wildcard' else [r['gw']]
                 cand=build_candidate(list(market.values()),r['before'],r['bank_before'],suffix,flat,use_milp=use_milp)
-                alternative=sum((score_chip(sim,j,lineup(cand,j)) for j in range(i,i+len(suffix))),np.zeros(sim.n))
+                candidate_lines=[lineup(cand,j) for j in range(i,i+len(suffix))]
+                alternative=sum((score_chip(sim,j,line) for j,line in enumerate(candidate_lines,i)),np.zeros(sim.n))
+                if decision_audit:
+                    candidate_audit=[frozen(line,j,chip=chip if j==i else None) for j,line in enumerate(candidate_lines,i)]
+                    reference_audit=baseline_audit[i:i+len(suffix)]
                 reference=sum(base_scores[i:i+len(suffix)],np.zeros(sim.n))
                 if chip=='Free Hit':
                     # Restore pre-chip squad; either roll the remaining weeks or
                     # replay the ordinary path with the skipped moves deferred.
-                    fixed=sum((score_chip(sim,j,lineup(r['before'],j)) for j in range(i+1,len(path))),np.zeros(sim.n))
+                    fixed_lines=[lineup(r['before'],j) for j in range(i+1,len(path))]
+                    fixed=sum((score_chip(sim,j,line) for j,line in enumerate(fixed_lines,i+1)),np.zeros(sim.n))
+                    deferred_audit=[]
                     deferred=None
                     try:
                         holdings={int(p['id']):dict(p) for p in r['before']}; cash=r['bank_before']; free=max(1,r['ft_before']); scores=[]
@@ -152,19 +163,29 @@ def analyse(squad,players,weeks,fixtures,bank,ft,strategy,available,last_fh=None
                                 if int(incoming['id']) in holdings: raise ValueError('Duplicate deferred player')
                                 cash+=int(out.get('selling_price',out['now_cost']))-int(incoming['now_cost']); holdings[int(incoming['id'])]=incoming
                             if cash<0 or not e.valid_squad(list(holdings.values())): raise ValueError('Invalid deferred squad')
-                            scores.append(score_chip(sim,j,lineup(list(holdings.values()),j))-hits)
+                            line=lineup(list(holdings.values()),j)
+                            scores.append(score_chip(sim,j,line)-hits)
+                            if decision_audit: deferred_audit.append(frozen(line,j,hits,moves=moves))
                             free=min(5,max(0,free-len(moves))+1)
                         deferred=sum(scores,np.zeros(sim.n))
                     except (ValueError,KeyError):
                         pass
                     # Choose one fixed future path using expected score, not per-scenario hindsight.
-                    continuation=deferred if deferred is not None and deferred.mean()>fixed.mean() else fixed
+                    use_deferred=deferred is not None and deferred.mean()>fixed.mean()
+                    continuation=deferred if use_deferred else fixed
+                    if decision_audit:
+                        candidate_audit+=deferred_audit if use_deferred else [frozen(line,j) for j,line in enumerate(fixed_lines,i+1)]
+                        reference_audit=baseline_audit[i:]
                     alternative=alternative+continuation
                     reference=sum(base_scores[i:],np.zeros(sim.n))
             else:
                 alternative=score_chip(sim,i,base_lines[i],chip)-r['hits']; reference=base_scores[i]
+                if decision_audit:
+                    candidate_audit=[frozen(base_lines[i],i,r['hits'],chip,r['moves'])]
+                    reference_audit=baseline_audit[i:i+1]
             risk=paired_risk(alternative,reference,mode)
             rows.append(dict(chip=chip,gw=r['gw'],gain=risk['simulated_gain'],utility=risk['simulated_gain']-risk['uncertainty_margin'],risk=risk,**fixture_context(r['after'],r['gw'],fixtures)))
+            if decision_audit: rows[-1]['decision_audit']=dict(candidate=candidate_audit,reference=reference_audit)
     check()
     result=choose(rows,available,gw,end)
-    return dict(result,rows=rows,skipped=skipped,samples=sim.n,seconds=monotonic()-started,horizon=weeks,baseline=baseline)
+    return dict(result,rows=rows,skipped=skipped,samples=sim.n,seconds=monotonic()-started,horizon=weeks,baseline=baseline,**({'decision_audit':baseline_audit} if decision_audit else {}))

@@ -50,3 +50,14 @@ def render_learning_dashboard():
         render_ml_dashboard()
     except Exception as exc:
         st.warning(f"V8.1 panel unavailable; V8.0 remains active: {type(exc).__name__}")
+
+
+# V8.7: extend Diagnostics only; keep V8.0/V8.1 panels unchanged.
+_render_v81_dashboard = render_learning_dashboard
+def render_learning_dashboard():
+    _render_v81_dashboard()
+    try:
+        from decision_dashboard_v87 import render_decision_dashboard
+        render_decision_dashboard()
+    except Exception as exc:
+        st.warning(f"V8.7 panel unavailable; existing learning remains active: {type(exc).__name__}")

@@ -1285,7 +1285,7 @@ def smart_transfer_plan(squad: list[dict], player_pool: list[dict], gameweeks: l
                         strategy: str = "Balanced", minutes_overrides: dict[int, float] | None = None,
                         beam_width: int = 12, candidate_count: int = 9,
                         allow_hits: bool = True, max_transfers: int = 3,
-                        milp_seeds: bool = True) -> dict:
+                        milp_seeds: bool = True, decision_audit: bool = False) -> dict:
     """Return three distinct multi-GW transfer plans and the ROLL counterfactual.
 
     Expected points = legal XI + captain contingency + legal auto-subs - hits.
@@ -2045,8 +2045,42 @@ def smart_transfer_plan(squad: list[dict], player_pool: list[dict], gameweeks: l
             "final_bank": s["bank"], "final_free_transfers": s["ft"],
         })
 
+    # Optional research export: exact fixed lineups and scores, never used for ranking.
+    audit = {}
+    if decision_audit:
+        def frozen_path(state):
+            current = set(ids0)
+            result = []
+            for wi, week in enumerate(state['plan']):
+                for move in week['moves']:
+                    current.remove(int(move['out'])); current.add(int(move['in']))
+                xi, bench, captain, vice = risk_lineups[(tuple(sorted(current)), wi)]
+                result.append(dict(gw=int(week['gw']), xi=list(xi), bench=list(bench),
+                    captain=int(captain), vice=int(vice), hits=int(week['hits']),
+                    moves=[{'out':int(m['out']),'in':int(m['in'])} for m in week['moves']],
+                    chip=None, projected_net_xp=float(week['net_xp'])))
+            return result
+        paths = {kind:frozen_path(state) for kind,state in available.items()}
+        paths['auto'] = frozen_path(best)
+        paths['xp_only'] = frozen_path(max(states,key=lambda s:s['net']))
+        paths['no_risk_ablation'] = frozen_path(max(states,key=legacy_decision_score))
+        paths['no_timing_ablation'] = frozen_path(max(states,key=lambda s:legacy_decision_score(s)-risk_results.get(id(s),{}).get('uncertainty_margin',0.)))
+        paths['no_transfers'] = frozen_path({'plan':[dict(gw=g,moves=[],hits=0,net_xp=baseline_weekly[wi]) for wi,g in enumerate(gameweeks)]})
+        pairs = []
+        if best_roll is not None:
+            paths['best_roll'] = frozen_path(best_roll)
+        if best_transfer is not None:
+            paths['best_transfer'] = frozen_path(best_transfer)
+        if risk_status=='active':
+            reference=max((s for s in states if s['first_action']=='ROLL'),key=legacy_decision_score)
+            paths['risk_reference']=frozen_path(reference)
+            for key,state in [('best_transfer',best_transfer),('auto',best)]:
+                if state is not None and state is not reference and id(state) in risk_results:
+                    pairs.append(dict(candidate=key,reference='risk_reference',risk=risk_results[id(state)]))
+        audit=dict(paths=paths,risk_pairs=pairs,risk_status=risk_status)
     first = best["plan"][0]
     return {
+        **({'decision_audit':audit} if decision_audit else {}),
         "ranked_plans": ranked_plans,
         "action": "ROLL" if best_kind == "ROLL" else "TRANSFER",
         "recommended_option": best_kind, "options": options,
