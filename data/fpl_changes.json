@@ -1,28 +1,9 @@
 {
-  "updated_at": "2026-11-28T19:07:16.648595+00:00",
+  "updated_at": "2026-11-29T01:27:49.673076+00:00",
   "changes": [
     {
-      "player_id": 103,
-      "player": "Dasilva",
-      "team_id": 4,
-      "changes": {
-        "status": {
-          "before": "i",
-          "after": "a"
-        },
-        "chance_of_playing_next_round": {
-          "before": 0,
-          "after": 100
-        },
-        "news": {
-          "before": "Lack of match fitness - Expected back 5 Dec",
-          "after": ""
-        }
-      }
-    },
-    {
-      "player_id": 108,
-      "player": "Wilson",
+      "player_id": 102,
+      "player": "Yarmoliuk",
       "team_id": 4,
       "changes": {
         "status": {
@@ -30,49 +11,53 @@
           "after": "d"
         },
         "chance_of_playing_next_round": {
-          "before": null,
+          "before": 100,
           "after": 75
         },
         "news": {
           "before": "",
-          "after": "Ankle injury - 75% chance of playing"
+          "after": "Knock - 75% chance of playing"
+        },
+        "news_added": {
+          "before": "2026-10-17T15:00:07.992801Z",
+          "after": "2026-11-28T21:00:05.558457Z"
+        }
+      }
+    },
+    {
+      "player_id": 264,
+      "player": "Bobb",
+      "team_id": 10,
+      "changes": {
+        "status": {
+          "before": "a",
+          "after": "d"
+        },
+        "chance_of_playing_next_round": {
+          "before": null,
+          "after": 25
+        },
+        "news": {
+          "before": "",
+          "after": "Groin injury - 25% chance of playing"
         },
         "news_added": {
           "before": null,
-          "after": "2026-11-28T16:30:05.448452Z"
+          "after": "2026-11-28T23:00:06.007355Z"
         }
       }
     },
     {
-      "player_id": 186,
-      "player": "Mason-Clark",
-      "team_id": 7,
-      "changes": {
-        "status": {
-          "before": "d",
-          "after": "a"
-        },
-        "chance_of_playing_next_round": {
-          "before": 75,
-          "after": 100
-        },
-        "news": {
-          "before": "Knee injury - 75% chance of playing",
-          "after": ""
-        }
-      }
-    },
-    {
-      "player_id": 330,
-      "player": "Bogle",
-      "team_id": 13,
+      "player_id": 418,
+      "player": "Maguire",
+      "team_id": 16,
       "changes": {
         "status": {
           "before": "a",
           "after": "s"
         },
         "chance_of_playing_next_round": {
-          "before": null,
+          "before": 100,
           "after": 0
         },
         "news": {
@@ -80,27 +65,8 @@
           "after": "Suspended until 5 Dec"
         },
         "news_added": {
-          "before": null,
-          "after": "2026-11-28T16:30:05.673310Z"
-        }
-      }
-    },
-    {
-      "player_id": 426,
-      "player": "B.Fernandes",
-      "team_id": 16,
-      "changes": {
-        "status": {
-          "before": "d",
-          "after": "a"
-        },
-        "chance_of_playing_next_round": {
-          "before": 75,
-          "after": 100
-        },
-        "news": {
-          "before": "Illness - 75% chance of playing",
-          "after": ""
+          "before": "2026-11-11T01:00:09.173434Z",
+          "after": "2026-11-28T21:00:05.849057Z"
         }
       }
     }
