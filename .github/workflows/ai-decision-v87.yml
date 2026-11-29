@@ -1,0 +1,35 @@
+name: AI Decision Learning V8.7
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '32 */6 * * *'
+permissions:
+  contents: write
+# Share existing V8 archive writer lock to avoid concurrent archive commits.
+concurrency:
+  group: ajk-learning-v8
+  cancel-in-progress: false
+jobs:
+  archive-and-evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt -r requirements-v81.txt -r requirements-v82.txt
+      - run: python -m unittest test_decision_v87
+      - name: Collect finalized results, freeze upcoming decisions, and replay archived forecasts
+        run: python run_decisions_v87.py weekly --window-hours 24 --horizon 3
+      - name: Commit immutable decisions and refreshed diagnostics
+        run: |
+          git add data/learning_v8 data/learning_v87
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update V8.7 decision archive and evaluation'
+          git pull --rebase origin main
+          git push origin HEAD:main
