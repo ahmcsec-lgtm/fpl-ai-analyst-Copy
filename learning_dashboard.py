@@ -61,3 +61,13 @@ def render_learning_dashboard():
         render_decision_dashboard()
     except Exception as exc:
         st.warning(f"V8.7 panel unavailable; existing learning remains active: {type(exc).__name__}")
+
+# V8.8: research diagnostics only; production planner is unchanged.
+_render_v871_dashboard = render_learning_dashboard
+def render_learning_dashboard():
+    _render_v871_dashboard()
+    try:
+        from adaptive_dashboard_v88 import render_adaptive_dashboard
+        render_adaptive_dashboard()
+    except Exception as exc:
+        st.warning(f'V8.8 research panel unavailable; existing AI remains active: {type(exc).__name__}')
