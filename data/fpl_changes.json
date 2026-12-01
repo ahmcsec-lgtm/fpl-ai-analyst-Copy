@@ -1,14 +1,67 @@
 {
-  "updated_at": "2026-12-01T02:05:17.827442+00:00",
+  "updated_at": "2026-12-01T14:21:36.593952+00:00",
   "changes": [
     {
-      "player_id": 577,
-      "player": "Tomiyasu",
-      "team_id": 8,
+      "player_id": 116,
+      "player": "Dunk",
+      "team_id": 5,
+      "changes": {
+        "status": {
+          "before": "d",
+          "after": "i"
+        },
+        "chance_of_playing_next_round": {
+          "before": 75,
+          "after": 0
+        },
+        "news": {
+          "before": "Unspecified injury - 75% chance of playing",
+          "after": "Unspecified injury - Unknown return date"
+        }
+      }
+    },
+    {
+      "player_id": 126,
+      "player": "O'Riley",
+      "team_id": 5,
+      "changes": {
+        "chance_of_playing_next_round": {
+          "before": 75,
+          "after": 50
+        },
+        "news": {
+          "before": "Ankle injury - 75% chance of playing",
+          "after": "Ankle injury - 50% chance of playing"
+        }
+      }
+    },
+    {
+      "player_id": 280,
+      "player": "Coyle",
+      "team_id": 11,
+      "changes": {
+        "status": {
+          "before": "d",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 75,
+          "after": 100
+        },
+        "news": {
+          "before": "Thigh injury - 75% chance of playing",
+          "after": ""
+        }
+      }
+    },
+    {
+      "player_id": 340,
+      "player": "Gelhardt",
+      "team_id": 11,
       "changes": {
         "news": {
-          "before": "Calf injury - Expected back 2 Dec",
-          "after": "Calf injury - Expected back 5 Dec"
+          "before": "Thigh injury - Unknown return date",
+          "after": "Thigh injury - Expected back 14 Dec"
         }
       }
     }
