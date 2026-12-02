@@ -1,5 +1,14 @@
 {
-  "updated_at": "2026-12-01T20:18:47.294393+00:00",
+  "updated_at": "2026-12-02T08:43:14.953751+00:00",
   "status": "review_only",
-  "candidates": []
+  "candidates": [
+    {
+      "player_id": 295,
+      "title": "Oli McBurnie works tirelessly for Hull City – now he’s the most in-form striker in Europe",
+      "url": "https://www.theguardian.com/football/2026/dec/02/oli-mcburnie-hull-city-striker-premier-league-table",
+      "published_at": "2026-12-02T08:00:24+00:00",
+      "verification": "unverified_candidate",
+      "note": "Headline alone must NOT affect xP or availability"
+    }
+  ]
 }
