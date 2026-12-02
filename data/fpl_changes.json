@@ -1,14 +1,211 @@
 {
-  "updated_at": "2026-12-02T14:28:11.175477+00:00",
+  "updated_at": "2026-12-02T20:10:23.634737+00:00",
   "changes": [
     {
-      "player_id": 264,
-      "player": "Bobb",
-      "team_id": 10,
+      "player_id": 13,
+      "player": "Rice",
+      "team_id": 1,
+      "changes": {
+        "status": {
+          "before": "d",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 75,
+          "after": 100
+        },
+        "news": {
+          "before": "Leg injury - 75% chance of playing",
+          "after": ""
+        }
+      }
+    },
+    {
+      "player_id": 72,
+      "player": "Gannon-Doak",
+      "team_id": 3,
+      "changes": {
+        "status": {
+          "before": "d",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 75,
+          "after": 100
+        },
+        "news": {
+          "before": "Illness - 75% chance of playing",
+          "after": ""
+        }
+      }
+    },
+    {
+      "player_id": 84,
+      "player": "Collins",
+      "team_id": 4,
       "changes": {
         "news": {
-          "before": "Groin injury - Unknown return date",
-          "after": "Groin injury - Expected back 16 Jan"
+          "before": "Knee injury - Expected back 2 Dec",
+          "after": "Knee injury - Expected back 5 Dec"
+        }
+      }
+    },
+    {
+      "player_id": 90,
+      "player": "Hickey",
+      "team_id": 4,
+      "changes": {
+        "news": {
+          "before": "Hamstring injury - Expected back 2 Dec",
+          "after": "Hamstring injury - Expected back 5 Dec"
+        }
+      }
+    },
+    {
+      "player_id": 102,
+      "player": "Yarmoliuk",
+      "team_id": 4,
+      "changes": {
+        "status": {
+          "before": "d",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 75,
+          "after": 100
+        },
+        "news": {
+          "before": "Knock - 75% chance of playing",
+          "after": ""
+        }
+      }
+    },
+    {
+      "player_id": 121,
+      "player": "Mitoma",
+      "team_id": 5,
+      "changes": {
+        "news": {
+          "before": "Hamstring injury - Expected back 2 Dec",
+          "after": "Hamstring injury - Expected back 5 Dec"
+        }
+      }
+    },
+    {
+      "player_id": 504,
+      "player": "Vuskovic",
+      "team_id": 5,
+      "changes": {
+        "status": {
+          "before": "d",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 75,
+          "after": 100
+        },
+        "news": {
+          "before": "Ankle injury - 75% chance of playing",
+          "after": ""
+        }
+      }
+    },
+    {
+      "player_id": 208,
+      "player": "Sarr",
+      "team_id": 8,
+      "changes": {
+        "news": {
+          "before": "Groin injury - Expected back 2 Dec",
+          "after": "Groin injury - Expected back 5 Dec"
+        }
+      }
+    },
+    {
+      "player_id": 331,
+      "player": "Gudmundsson",
+      "team_id": 13,
+      "changes": {
+        "status": {
+          "before": "a",
+          "after": "d"
+        },
+        "chance_of_playing_next_round": {
+          "before": 100,
+          "after": 75
+        },
+        "news": {
+          "before": "",
+          "after": "Back injury - 75% chance of playing"
+        },
+        "news_added": {
+          "before": "2026-11-08T12:30:09.622622Z",
+          "after": "2026-12-02T19:30:06.084503Z"
+        }
+      }
+    },
+    {
+      "player_id": 397,
+      "player": "Semenyo",
+      "team_id": 15,
+      "changes": {
+        "status": {
+          "before": "i",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 0,
+          "after": 100
+        },
+        "news": {
+          "before": "Knee injury - Expected back 2 Dec",
+          "after": ""
+        }
+      }
+    },
+    {
+      "player_id": 471,
+      "player": "Milenković",
+      "team_id": 18,
+      "changes": {
+        "status": {
+          "before": "a",
+          "after": "d"
+        },
+        "chance_of_playing_next_round": {
+          "before": 100,
+          "after": 75
+        },
+        "news": {
+          "before": "",
+          "after": "Illness - 75% chance of playing"
+        },
+        "news_added": {
+          "before": "2026-09-12T14:00:09.705107Z",
+          "after": "2026-12-02T19:30:06.130822Z"
+        }
+      }
+    },
+    {
+      "player_id": 486,
+      "player": "McAtee",
+      "team_id": 18,
+      "changes": {
+        "status": {
+          "before": "a",
+          "after": "d"
+        },
+        "chance_of_playing_next_round": {
+          "before": null,
+          "after": 75
+        },
+        "news": {
+          "before": "",
+          "after": "Hamstring injury - 75% chance of playing"
+        },
+        "news_added": {
+          "before": null,
+          "after": "2026-12-02T20:00:06.129898Z"
         }
       }
     }
