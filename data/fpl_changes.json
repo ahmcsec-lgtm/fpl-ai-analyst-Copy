@@ -1,14 +1,14 @@
 {
-  "updated_at": "2026-12-02T02:29:01.425138+00:00",
+  "updated_at": "2026-12-02T14:28:11.175477+00:00",
   "changes": [
     {
-      "player_id": 262,
-      "player": "Smith Rowe",
+      "player_id": 264,
+      "player": "Bobb",
       "team_id": 10,
       "changes": {
         "news": {
-          "before": "Hip injury - Expected back 29 Nov",
-          "after": "Hip injury - Expected back 12 Dec"
+          "before": "Groin injury - Unknown return date",
+          "after": "Groin injury - Expected back 16 Jan"
         }
       }
     }

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-02T02:29:01.425138+00:00",
+  "updated_at": "2026-12-02T14:28:11.175477+00:00",
   "players": {
     "1": {
       "id": 1,
@@ -5537,7 +5537,7 @@
       "status": "i",
       "chance_of_playing_next_round": 0,
       "chance_of_playing_this_round": 0,
-      "news": "Groin injury - Unknown return date",
+      "news": "Groin injury - Expected back 16 Jan",
       "news_added": "2026-11-28T23:00:06.007355Z",
       "minutes": 805,
       "starts": 11,
