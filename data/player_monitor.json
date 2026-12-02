@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-01T20:18:47.294393+00:00",
+  "updated_at": "2026-12-02T02:29:01.425138+00:00",
   "players": {
     "1": {
       "id": 1,
@@ -1872,7 +1872,7 @@
       "form": "0.0",
       "expected_goals": "0.08",
       "expected_assists": "0.08",
-      "now_cost": 45
+      "now_cost": 44
     },
     "92": {
       "id": 92,
@@ -2808,7 +2808,7 @@
       "form": "0.2",
       "expected_goals": "1.46",
       "expected_assists": "0.62",
-      "now_cost": 44
+      "now_cost": 43
     },
     "614": {
       "id": 614,
@@ -3559,11 +3559,11 @@
       "chance_of_playing_this_round": null,
       "news": "",
       "news_added": null,
-      "minutes": 924,
+      "minutes": 1002,
       "starts": 11,
-      "form": "2.0",
-      "expected_goals": "0.20",
-      "expected_assists": "0.21",
+      "form": "3.2",
+      "expected_goals": "0.35",
+      "expected_assists": "0.23",
       "now_cost": 45
     },
     "104": {
@@ -3577,9 +3577,9 @@
       "chance_of_playing_this_round": 100,
       "news": "",
       "news_added": "2026-11-05T09:00:09.236330Z",
-      "minutes": 460,
+      "minutes": 473,
       "starts": 5,
-      "form": "0.8",
+      "form": "1.0",
       "expected_goals": "0.14",
       "expected_assists": "0.24",
       "now_cost": 48
@@ -3595,9 +3595,9 @@
       "chance_of_playing_this_round": null,
       "news": "",
       "news_added": null,
-      "minutes": 1092,
+      "minutes": 1170,
       "starts": 13,
-      "form": "1.8",
+      "form": "3.0",
       "expected_goals": "0.00",
       "expected_assists": "0.03",
       "now_cost": 45
@@ -3649,9 +3649,9 @@
       "chance_of_playing_this_round": 100,
       "news": "",
       "news_added": "2026-10-24T17:00:09.115906Z",
-      "minutes": 868,
+      "minutes": 946,
       "starts": 11,
-      "form": "1.2",
+      "form": "3.0",
       "expected_goals": "0.60",
       "expected_assists": "0.80",
       "now_cost": 40
@@ -3685,11 +3685,11 @@
       "chance_of_playing_this_round": 100,
       "news": "",
       "news_added": "2026-09-19T16:00:09.486751Z",
-      "minutes": 1002,
+      "minutes": 1080,
       "starts": 12,
-      "form": "1.0",
+      "form": "2.8",
       "expected_goals": "0.01",
-      "expected_assists": "0.60",
+      "expected_assists": "0.61",
       "now_cost": 39
     },
     "176": {
@@ -3829,11 +3829,11 @@
       "chance_of_playing_this_round": 100,
       "news": "",
       "news_added": "2026-07-23T12:01:23.481435Z",
-      "minutes": 894,
+      "minutes": 972,
       "starts": 12,
-      "form": "3.8",
-      "expected_goals": "2.37",
-      "expected_assists": "2.11",
+      "form": "6.0",
+      "expected_goals": "2.45",
+      "expected_assists": "2.16",
       "now_cost": 50
     },
     "184": {
@@ -3847,11 +3847,11 @@
       "chance_of_playing_this_round": null,
       "news": "",
       "news_added": null,
-      "minutes": 825,
+      "minutes": 897,
       "starts": 10,
-      "form": "1.0",
+      "form": "1.5",
       "expected_goals": "0.17",
-      "expected_assists": "0.42",
+      "expected_assists": "0.45",
       "now_cost": 47
     },
     "185": {
@@ -3865,11 +3865,11 @@
       "chance_of_playing_this_round": null,
       "news": "",
       "news_added": null,
-      "minutes": 563,
+      "minutes": 641,
       "starts": 7,
-      "form": "3.0",
-      "expected_goals": "0.70",
-      "expected_assists": "0.11",
+      "form": "3.5",
+      "expected_goals": "0.78",
+      "expected_assists": "0.33",
       "now_cost": 48
     },
     "186": {
@@ -3883,11 +3883,11 @@
       "chance_of_playing_this_round": 100,
       "news": "",
       "news_added": "2026-11-19T19:00:05.701445Z",
-      "minutes": 326,
+      "minutes": 339,
       "starts": 5,
-      "form": "0.0",
-      "expected_goals": "0.51",
-      "expected_assists": "0.37",
+      "form": "0.2",
+      "expected_goals": "0.55",
+      "expected_assists": "0.43",
       "now_cost": 52
     },
     "187": {
@@ -3919,11 +3919,11 @@
       "chance_of_playing_this_round": null,
       "news": "",
       "news_added": null,
-      "minutes": 322,
+      "minutes": 386,
       "starts": 4,
-      "form": "2.0",
-      "expected_goals": "0.28",
-      "expected_assists": "0.60",
+      "form": "2.5",
+      "expected_goals": "0.36",
+      "expected_assists": "0.61",
       "now_cost": 53
     },
     "189": {
@@ -4027,10 +4027,10 @@
       "chance_of_playing_this_round": null,
       "news": "",
       "news_added": null,
-      "minutes": 553,
+      "minutes": 631,
       "starts": 6,
-      "form": "1.8",
-      "expected_goals": "1.45",
+      "form": "4.8",
+      "expected_goals": "2.75",
       "expected_assists": "0.09",
       "now_cost": 50
     },
@@ -4135,10 +4135,10 @@
       "chance_of_playing_this_round": null,
       "news": "",
       "news_added": null,
-      "minutes": 147,
+      "minutes": 152,
       "starts": 1,
-      "form": "1.0",
-      "expected_goals": "0.05",
+      "form": "1.2",
+      "expected_goals": "0.10",
       "expected_assists": "0.45",
       "now_cost": 52
     },
@@ -4153,9 +4153,9 @@
       "chance_of_playing_this_round": null,
       "news": "",
       "news_added": null,
-      "minutes": 360,
+      "minutes": 361,
       "starts": 4,
-      "form": "1.0",
+      "form": "1.2",
       "expected_goals": "0.57",
       "expected_assists": "0.02",
       "now_cost": 50
@@ -4189,11 +4189,11 @@
       "chance_of_playing_this_round": null,
       "news": "",
       "news_added": null,
-      "minutes": 251,
+      "minutes": 315,
       "starts": 4,
-      "form": "3.0",
-      "expected_goals": "0.39",
-      "expected_assists": "0.20",
+      "form": "3.5",
+      "expected_goals": "0.52",
+      "expected_assists": "0.23",
       "now_cost": 55
     },
     "656": {
@@ -4207,11 +4207,11 @@
       "chance_of_playing_this_round": null,
       "news": "",
       "news_added": null,
-      "minutes": 499,
+      "minutes": 577,
       "starts": 6,
-      "form": "2.0",
-      "expected_goals": "0.56",
-      "expected_assists": "0.07",
+      "form": "4.0",
+      "expected_goals": "0.61",
+      "expected_assists": "0.41",
       "now_cost": 40
     },
     "42": {
@@ -4338,7 +4338,7 @@
       "form": "0.8",
       "expected_goals": "0.79",
       "expected_assists": "1.07",
-      "now_cost": 44
+      "now_cost": 43
     },
     "205": {
       "id": 205,
@@ -5501,7 +5501,7 @@
       "status": "i",
       "chance_of_playing_next_round": 0,
       "chance_of_playing_this_round": 0,
-      "news": "Hip injury - Expected back 29 Nov",
+      "news": "Hip injury - Expected back 12 Dec",
       "news_added": "2026-11-20T11:30:05.541395Z",
       "minutes": 41,
       "starts": 0,
@@ -5526,7 +5526,7 @@
       "form": "0.0",
       "expected_goals": "0.22",
       "expected_assists": "0.12",
-      "now_cost": 52
+      "now_cost": 51
     },
     "264": {
       "id": 264,
@@ -6619,9 +6619,9 @@
       "chance_of_playing_this_round": null,
       "news": "",
       "news_added": null,
-      "minutes": 1092,
+      "minutes": 1170,
       "starts": 13,
-      "form": "0.8",
+      "form": "1.2",
       "expected_goals": "0.12",
       "expected_assists": "0.18",
       "now_cost": 38
@@ -6637,11 +6637,11 @@
       "chance_of_playing_this_round": 100,
       "news": "",
       "news_added": "2026-10-19T15:30:08.949503Z",
-      "minutes": 682,
+      "minutes": 755,
       "starts": 9,
-      "form": "2.0",
+      "form": "2.2",
       "expected_goals": "0.02",
-      "expected_assists": "0.48",
+      "expected_assists": "0.50",
       "now_cost": 49
     },
     "300": {
@@ -6655,9 +6655,9 @@
       "chance_of_playing_this_round": null,
       "news": "",
       "news_added": null,
-      "minutes": 732,
+      "minutes": 810,
       "starts": 9,
-      "form": "2.2",
+      "form": "2.8",
       "expected_goals": "0.00",
       "expected_assists": "0.03",
       "now_cost": 44
@@ -6727,10 +6727,10 @@
       "chance_of_playing_this_round": null,
       "news": "",
       "news_added": null,
-      "minutes": 1092,
+      "minutes": 1170,
       "starts": 13,
-      "form": "2.0",
-      "expected_goals": "0.30",
+      "form": "2.5",
+      "expected_goals": "0.40",
       "expected_assists": "0.35",
       "now_cost": 40
     },
@@ -6745,11 +6745,11 @@
       "chance_of_playing_this_round": 100,
       "news": "",
       "news_added": "2026-11-21T17:00:05.582448Z",
-      "minutes": 1084,
+      "minutes": 1162,
       "starts": 13,
       "form": "2.5",
       "expected_goals": "1.81",
-      "expected_assists": "0.74",
+      "expected_assists": "0.75",
       "now_cost": 40
     },
     "306": {
@@ -6835,9 +6835,9 @@
       "chance_of_playing_this_round": 100,
       "news": "",
       "news_added": "2026-07-29T18:00:10.305484Z",
-      "minutes": 44,
+      "minutes": 48,
       "starts": 0,
-      "form": "0.0",
+      "form": "0.2",
       "expected_goals": "0.00",
       "expected_assists": "0.00",
       "now_cost": 49
@@ -6889,11 +6889,11 @@
       "chance_of_playing_this_round": null,
       "news": "",
       "news_added": null,
-      "minutes": 392,
+      "minutes": 424,
       "starts": 3,
       "form": "2.8",
       "expected_goals": "1.30",
-      "expected_assists": "0.48",
+      "expected_assists": "0.55",
       "now_cost": 52
     },
     "314": {
@@ -6925,11 +6925,11 @@
       "chance_of_playing_this_round": 100,
       "news": "",
       "news_added": "2026-09-19T15:30:10.126897Z",
-      "minutes": 673,
+      "minutes": 751,
       "starts": 9,
       "form": "1.2",
-      "expected_goals": "0.47",
-      "expected_assists": "1.49",
+      "expected_goals": "0.69",
+      "expected_assists": "1.62",
       "now_cost": 54
     },
     "316": {
@@ -6943,11 +6943,11 @@
       "chance_of_playing_this_round": 100,
       "news": "",
       "news_added": "2026-08-31T09:30:08.306145Z",
-      "minutes": 753,
+      "minutes": 811,
       "starts": 12,
-      "form": "2.0",
-      "expected_goals": "2.97",
-      "expected_assists": "0.20",
+      "form": "2.2",
+      "expected_goals": "3.44",
+      "expected_assists": "0.26",
       "now_cost": 54
     },
     "317": {
@@ -6979,11 +6979,11 @@
       "chance_of_playing_this_round": 100,
       "news": "",
       "news_added": "2026-08-25T11:30:07.532993Z",
-      "minutes": 323,
+      "minutes": 368,
       "starts": 5,
       "form": "0.8",
       "expected_goals": "0.25",
-      "expected_assists": "0.07",
+      "expected_assists": "0.13",
       "now_cost": 54
     },
     "319": {
@@ -7015,9 +7015,9 @@
       "chance_of_playing_this_round": null,
       "news": "",
       "news_added": null,
-      "minutes": 119,
+      "minutes": 124,
       "starts": 0,
-      "form": "0.2",
+      "form": "0.5",
       "expected_goals": "1.30",
       "expected_assists": "0.00",
       "now_cost": 50
@@ -7038,7 +7038,7 @@
       "form": "0.0",
       "expected_goals": "0.10",
       "expected_assists": "0.00",
-      "now_cost": 44
+      "now_cost": 43
     },
     "322": {
       "id": 322,
@@ -7159,9 +7159,9 @@
       "chance_of_playing_this_round": 100,
       "news": "",
       "news_added": "2026-08-25T11:30:07.678802Z",
-      "minutes": 455,
+      "minutes": 460,
       "starts": 5,
-      "form": "1.0",
+      "form": "1.2",
       "expected_goals": "0.25",
       "expected_assists": "0.24",
       "now_cost": 48
@@ -7177,11 +7177,11 @@
       "chance_of_playing_this_round": 100,
       "news": "",
       "news_added": "2026-08-22T18:00:07.551930Z",
-      "minutes": 1017,
+      "minutes": 1095,
       "starts": 13,
-      "form": "2.5",
-      "expected_goals": "2.41",
-      "expected_assists": "2.39",
+      "form": "2.8",
+      "expected_goals": "2.68",
+      "expected_assists": "2.66",
       "now_cost": 55
     },
     "592": {
@@ -7195,11 +7195,11 @@
       "chance_of_playing_this_round": null,
       "news": "",
       "news_added": null,
-      "minutes": 738,
+      "minutes": 810,
       "starts": 9,
-      "form": "1.5",
+      "form": "2.2",
       "expected_goals": "0.29",
-      "expected_assists": "0.51",
+      "expected_assists": "0.52",
       "now_cost": 40
     },
     "602": {
@@ -7231,11 +7231,11 @@
       "chance_of_playing_this_round": null,
       "news": "",
       "news_added": null,
-      "minutes": 796,
+      "minutes": 868,
       "starts": 10,
-      "form": "2.5",
+      "form": "2.8",
       "expected_goals": "0.02",
-      "expected_assists": "0.37",
+      "expected_assists": "0.44",
       "now_cost": 50
     },
     "640": {
@@ -7249,10 +7249,10 @@
       "chance_of_playing_this_round": null,
       "news": "",
       "news_added": null,
-      "minutes": 259,
+      "minutes": 278,
       "starts": 1,
-      "form": "0.8",
-      "expected_goals": "1.90",
+      "form": "1.0",
+      "expected_goals": "1.92",
       "expected_assists": "0.04",
       "now_cost": 55
     },
@@ -9432,7 +9432,7 @@
       "form": "1.8",
       "expected_goals": "1.73",
       "expected_assists": "1.44",
-      "now_cost": 78
+      "now_cost": 77
     },
     "429": {
       "id": 429,
@@ -10152,7 +10152,7 @@
       "form": "1.2",
       "expected_goals": "0.18",
       "expected_assists": "0.39",
-      "now_cost": 44
+      "now_cost": 43
     },
     "609": {
       "id": 609,
@@ -10566,7 +10566,7 @@
       "form": "5.0",
       "expected_goals": "3.78",
       "expected_assists": "2.67",
-      "now_cost": 78
+      "now_cost": 79
     },
     "482": {
       "id": 482,
@@ -10764,7 +10764,7 @@
       "form": "0.0",
       "expected_goals": "0.03",
       "expected_assists": "0.00",
-      "now_cost": 54
+      "now_cost": 53
     },
     "558": {
       "id": 558,
@@ -11520,7 +11520,7 @@
       "form": "0.0",
       "expected_goals": "0.00",
       "expected_assists": "0.00",
-      "now_cost": 53
+      "now_cost": 52
     },
     "601": {
       "id": 601,
