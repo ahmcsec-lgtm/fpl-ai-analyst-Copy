@@ -1,4 +1,43 @@
 {
-  "updated_at": "2026-12-03T08:49:06.220008+00:00",
-  "changes": []
+  "updated_at": "2026-12-03T14:31:51.334077+00:00",
+  "changes": [
+    {
+      "player_id": 543,
+      "player": "Diarra",
+      "team_id": 20,
+      "changes": {
+        "status": {
+          "before": "i",
+          "after": "d"
+        },
+        "chance_of_playing_next_round": {
+          "before": 0,
+          "after": 50
+        },
+        "news": {
+          "before": "Muscular injury - Unknown return date",
+          "after": "Muscular injury - 50% chance of playing"
+        }
+      }
+    },
+    {
+      "player_id": 552,
+      "player": "Brobbey",
+      "team_id": 20,
+      "changes": {
+        "status": {
+          "before": "i",
+          "after": "d"
+        },
+        "chance_of_playing_next_round": {
+          "before": 0,
+          "after": 50
+        },
+        "news": {
+          "before": "Muscular injury - Unknown return date",
+          "after": "Muscular injury - 50% chance of playing"
+        }
+      }
+    }
+  ]
 }

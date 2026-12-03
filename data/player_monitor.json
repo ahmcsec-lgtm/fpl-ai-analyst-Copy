@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T08:49:06.220008+00:00",
+  "updated_at": "2026-12-03T14:31:51.334077+00:00",
   "players": {
     "1": {
       "id": 1,
@@ -610,7 +610,7 @@
       "minutes": 740,
       "starts": 9,
       "form": "3.5",
-      "expected_goals": "0.86",
+      "expected_goals": "0.82",
       "expected_assists": "0.53",
       "now_cost": 44
     },
@@ -718,7 +718,7 @@
       "minutes": 687,
       "starts": 8,
       "form": "1.0",
-      "expected_goals": "2.03",
+      "expected_goals": "1.98",
       "expected_assists": "1.11",
       "now_cost": 58
     },
@@ -755,7 +755,7 @@
       "starts": 11,
       "form": "3.5",
       "expected_goals": "3.43",
-      "expected_assists": "1.48",
+      "expected_assists": "1.45",
       "now_cost": 55
     },
     "46": {
@@ -898,7 +898,7 @@
       "minutes": 694,
       "starts": 9,
       "form": "3.5",
-      "expected_goals": "2.34",
+      "expected_goals": "2.37",
       "expected_assists": "1.33",
       "now_cost": 63
     },
@@ -916,7 +916,7 @@
       "minutes": 552,
       "starts": 7,
       "form": "5.2",
-      "expected_goals": "0.42",
+      "expected_goals": "0.43",
       "expected_assists": "0.39",
       "now_cost": 55
     },
@@ -988,7 +988,7 @@
       "minutes": 949,
       "starts": 12,
       "form": "4.2",
-      "expected_goals": "4.10",
+      "expected_goals": "4.05",
       "expected_assists": "1.16",
       "now_cost": 72
     },
@@ -4984,7 +4984,7 @@
       "minutes": 1069,
       "starts": 12,
       "form": "3.0",
-      "expected_goals": "0.99",
+      "expected_goals": "0.97",
       "expected_assists": "0.24",
       "now_cost": 55
     },
@@ -5003,7 +5003,7 @@
       "starts": 2,
       "form": "1.2",
       "expected_goals": "0.01",
-      "expected_assists": "0.05",
+      "expected_assists": "0.02",
       "now_cost": 47
     },
     "232": {
@@ -5020,7 +5020,7 @@
       "minutes": 486,
       "starts": 5,
       "form": "4.2",
-      "expected_goals": "0.54",
+      "expected_goals": "0.51",
       "expected_assists": "0.09",
       "now_cost": 48
     },
@@ -5039,7 +5039,7 @@
       "starts": 12,
       "form": "3.2",
       "expected_goals": "0.20",
-      "expected_assists": "0.81",
+      "expected_assists": "0.80",
       "now_cost": 46
     },
     "234": {
@@ -5092,7 +5092,7 @@
       "minutes": 1141,
       "starts": 13,
       "form": "4.5",
-      "expected_goals": "2.12",
+      "expected_goals": "2.15",
       "expected_assists": "1.45",
       "now_cost": 67
     },
@@ -5109,8 +5109,8 @@
       "news_added": "2026-10-24T14:30:09.610430Z",
       "minutes": 527,
       "starts": 5,
-      "form": "1.2",
-      "expected_goals": "0.21",
+      "form": "1.5",
+      "expected_goals": "0.17",
       "expected_assists": "1.70",
       "now_cost": 65
     },
@@ -5218,7 +5218,7 @@
       "minutes": 746,
       "starts": 9,
       "form": "1.8",
-      "expected_goals": "0.11",
+      "expected_goals": "0.10",
       "expected_assists": "0.36",
       "now_cost": 49
     },
@@ -5272,7 +5272,7 @@
       "minutes": 1090,
       "starts": 13,
       "form": "6.2",
-      "expected_goals": "8.50",
+      "expected_goals": "8.43",
       "expected_assists": "0.50",
       "now_cost": 57
     },
@@ -11852,10 +11852,10 @@
       "first_name": "Habib",
       "second_name": "Diarra",
       "web_name": "Diarra",
-      "status": "i",
-      "chance_of_playing_next_round": 0,
+      "status": "d",
+      "chance_of_playing_next_round": 50,
       "chance_of_playing_this_round": 0,
-      "news": "Muscular injury - Unknown return date",
+      "news": "Muscular injury - 50% chance of playing",
       "news_added": "2026-11-01T08:30:09.264068Z",
       "minutes": 70,
       "starts": 0,
@@ -12014,10 +12014,10 @@
       "first_name": "Brian",
       "second_name": "Brobbey",
       "web_name": "Brobbey",
-      "status": "i",
-      "chance_of_playing_next_round": 0,
+      "status": "d",
+      "chance_of_playing_next_round": 50,
       "chance_of_playing_this_round": 0,
-      "news": "Muscular injury - Unknown return date",
+      "news": "Muscular injury - 50% chance of playing",
       "news_added": "2026-11-10T11:30:10.818854Z",
       "minutes": 619,
       "starts": 8,
