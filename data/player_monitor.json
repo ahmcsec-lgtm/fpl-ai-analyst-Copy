@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T02:40:45.332007+00:00",
+  "updated_at": "2026-12-03T08:49:06.220008+00:00",
   "players": {
     "1": {
       "id": 1,
@@ -70,7 +70,7 @@
       "minutes": 1170,
       "starts": 13,
       "form": "3.0",
-      "expected_goals": "2.06",
+      "expected_goals": "2.01",
       "expected_assists": "0.30",
       "now_cost": 81
     },
@@ -106,8 +106,8 @@
       "minutes": 90,
       "starts": 1,
       "form": "0.8",
-      "expected_goals": "0.31",
-      "expected_assists": "0.01",
+      "expected_goals": "0.26",
+      "expected_assists": "0.00",
       "now_cost": 59
     },
     "7": {
@@ -161,7 +161,7 @@
       "starts": 1,
       "form": "1.0",
       "expected_goals": "0.02",
-      "expected_assists": "0.08",
+      "expected_assists": "0.11",
       "now_cost": 52
     },
     "10": {
@@ -179,7 +179,7 @@
       "starts": 8,
       "form": "2.0",
       "expected_goals": "0.18",
-      "expected_assists": "1.28",
+      "expected_assists": "1.27",
       "now_cost": 53
     },
     "11": {
@@ -250,7 +250,7 @@
       "minutes": 421,
       "starts": 4,
       "form": "5.8",
-      "expected_goals": "1.74",
+      "expected_goals": "1.59",
       "expected_assists": "0.41",
       "now_cost": 62
     },
@@ -268,8 +268,8 @@
       "minutes": 1060,
       "starts": 13,
       "form": "4.8",
-      "expected_goals": "2.54",
-      "expected_assists": "3.41",
+      "expected_goals": "2.56",
+      "expected_assists": "3.36",
       "now_cost": 67
     },
     "16": {
@@ -286,8 +286,8 @@
       "minutes": 675,
       "starts": 7,
       "form": "5.2",
-      "expected_goals": "1.43",
-      "expected_assists": "1.99",
+      "expected_goals": "1.46",
+      "expected_assists": "2.00",
       "now_cost": 62
     },
     "17": {
@@ -304,7 +304,7 @@
       "minutes": 338,
       "starts": 3,
       "form": "2.0",
-      "expected_goals": "1.48",
+      "expected_goals": "1.50",
       "expected_assists": "0.67",
       "now_cost": 56
     },
@@ -430,7 +430,7 @@
       "minutes": 297,
       "starts": 2,
       "form": "1.0",
-      "expected_goals": "1.23",
+      "expected_goals": "1.15",
       "expected_assists": "1.14",
       "now_cost": 70
     },
@@ -502,7 +502,7 @@
       "minutes": 605,
       "starts": 7,
       "form": "2.5",
-      "expected_goals": "0.85",
+      "expected_goals": "0.86",
       "expected_assists": "0.58",
       "now_cost": 67
     },
@@ -1781,7 +1781,7 @@
       "starts": 7,
       "form": "4.0",
       "expected_goals": "0.16",
-      "expected_assists": "0.22",
+      "expected_assists": "0.23",
       "now_cost": 49
     },
     "86": {
@@ -1798,8 +1798,8 @@
       "minutes": 1014,
       "starts": 13,
       "form": "5.5",
-      "expected_goals": "2.39",
-      "expected_assists": "1.43",
+      "expected_goals": "2.43",
+      "expected_assists": "1.41",
       "now_cost": 55
     },
     "87": {
@@ -1924,8 +1924,8 @@
       "minutes": 928,
       "starts": 10,
       "form": "2.5",
-      "expected_goals": "3.64",
-      "expected_assists": "0.68",
+      "expected_goals": "3.72",
+      "expected_assists": "0.77",
       "now_cost": 60
     },
     "95": {
@@ -1942,8 +1942,8 @@
       "minutes": 681,
       "starts": 9,
       "form": "7.0",
-      "expected_goals": "1.84",
-      "expected_assists": "1.24",
+      "expected_goals": "2.04",
+      "expected_assists": "1.26",
       "now_cost": 62
     },
     "96": {
@@ -1960,7 +1960,7 @@
       "minutes": 601,
       "starts": 6,
       "form": "2.0",
-      "expected_goals": "0.42",
+      "expected_goals": "0.46",
       "expected_assists": "1.92",
       "now_cost": 52
     },
@@ -1996,7 +1996,7 @@
       "minutes": 1071,
       "starts": 12,
       "form": "4.2",
-      "expected_goals": "0.59",
+      "expected_goals": "0.61",
       "expected_assists": "0.84",
       "now_cost": 50
     },
@@ -2086,8 +2086,8 @@
       "minutes": 717,
       "starts": 8,
       "form": "3.8",
-      "expected_goals": "1.91",
-      "expected_assists": "1.23",
+      "expected_goals": "1.92",
+      "expected_assists": "1.21",
       "now_cost": 59
     },
     "106": {
@@ -5992,7 +5992,7 @@
       "minutes": 1121,
       "starts": 13,
       "form": "4.8",
-      "expected_goals": "0.89",
+      "expected_goals": "0.90",
       "expected_assists": "0.05",
       "now_cost": 42
     },
@@ -6010,7 +6010,7 @@
       "minutes": 886,
       "starts": 12,
       "form": "3.2",
-      "expected_goals": "0.34",
+      "expected_goals": "0.31",
       "expected_assists": "0.10",
       "now_cost": 40
     },
@@ -6118,7 +6118,7 @@
       "minutes": 933,
       "starts": 11,
       "form": "3.0",
-      "expected_goals": "2.63",
+      "expected_goals": "2.64",
       "expected_assists": "1.50",
       "now_cost": 52
     },
@@ -6281,7 +6281,7 @@
       "starts": 13,
       "form": "8.2",
       "expected_goals": "4.26",
-      "expected_assists": "0.40",
+      "expected_assists": "0.41",
       "now_cost": 56
     },
     "296": {
@@ -6532,7 +6532,7 @@
       "minutes": 251,
       "starts": 2,
       "form": "1.0",
-      "expected_goals": "1.04",
+      "expected_goals": "1.02",
       "expected_assists": "0.91",
       "now_cost": 50
     },
@@ -6586,7 +6586,7 @@
       "minutes": 278,
       "starts": 2,
       "form": "0.5",
-      "expected_goals": "0.11",
+      "expected_goals": "0.10",
       "expected_assists": "0.03",
       "now_cost": 39
     },
@@ -6604,8 +6604,8 @@
       "minutes": 482,
       "starts": 5,
       "form": "2.5",
-      "expected_goals": "0.74",
-      "expected_assists": "0.88",
+      "expected_goals": "0.73",
+      "expected_assists": "0.87",
       "now_cost": 55
     },
     "645": {
@@ -9087,7 +9087,7 @@
       "news_added": "2026-07-23T12:01:23.321726Z",
       "minutes": 873,
       "starts": 12,
-      "form": "3.8",
+      "form": "4.0",
       "expected_goals": "1.07",
       "expected_assists": "1.24",
       "now_cost": 56
@@ -9358,7 +9358,7 @@
       "minutes": 560,
       "starts": 6,
       "form": "1.8",
-      "expected_goals": "0.59",
+      "expected_goals": "0.63",
       "expected_assists": "0.62",
       "now_cost": 42
     },
@@ -9412,7 +9412,7 @@
       "minutes": 1080,
       "starts": 12,
       "form": "4.2",
-      "expected_goals": "4.59",
+      "expected_goals": "4.61",
       "expected_assists": "2.63",
       "now_cost": 116
     },
@@ -9502,7 +9502,7 @@
       "minutes": 471,
       "starts": 7,
       "form": "1.2",
-      "expected_goals": "1.45",
+      "expected_goals": "1.48",
       "expected_assists": "0.54",
       "now_cost": 57
     },
@@ -9519,7 +9519,7 @@
       "news_added": "2026-10-12T21:30:09.006287Z",
       "minutes": 832,
       "starts": 9,
-      "form": "3.5",
+      "form": "3.8",
       "expected_goals": "0.51",
       "expected_assists": "0.84",
       "now_cost": 55
@@ -9665,7 +9665,7 @@
       "starts": 2,
       "form": "2.8",
       "expected_goals": "0.91",
-      "expected_assists": "0.59",
+      "expected_assists": "0.58",
       "now_cost": 53
     },
     "441": {
@@ -9898,8 +9898,8 @@
       "minutes": 1156,
       "starts": 13,
       "form": "8.2",
-      "expected_goals": "4.44",
-      "expected_assists": "1.21",
+      "expected_goals": "4.53",
+      "expected_assists": "1.26",
       "now_cost": 62
     },
     "454": {
@@ -10006,7 +10006,7 @@
       "minutes": 782,
       "starts": 10,
       "form": "3.8",
-      "expected_goals": "2.38",
+      "expected_goals": "2.49",
       "expected_assists": "0.43",
       "now_cost": 50
     },
@@ -10331,7 +10331,7 @@
       "starts": 10,
       "form": "2.5",
       "expected_goals": "1.10",
-      "expected_assists": "0.88",
+      "expected_assists": "0.87",
       "now_cost": 52
     },
     "467": {
@@ -10384,7 +10384,7 @@
       "minutes": 1144,
       "starts": 13,
       "form": "1.5",
-      "expected_goals": "1.05",
+      "expected_goals": "1.04",
       "expected_assists": "1.19",
       "now_cost": 48
     },
@@ -10438,8 +10438,8 @@
       "minutes": 1169,
       "starts": 13,
       "form": "2.8",
-      "expected_goals": "1.38",
-      "expected_assists": "0.72",
+      "expected_goals": "1.40",
+      "expected_assists": "0.71",
       "now_cost": 55
     },
     "473": {
@@ -10581,9 +10581,9 @@
       "news_added": "2026-10-16T17:30:09.546992Z",
       "minutes": 1080,
       "starts": 12,
-      "form": "6.8",
-      "expected_goals": "4.10",
-      "expected_assists": "2.84",
+      "form": "7.0",
+      "expected_goals": "4.31",
+      "expected_assists": "2.91",
       "now_cost": 79
     },
     "482": {
@@ -10709,7 +10709,7 @@
       "starts": 1,
       "form": "0.5",
       "expected_goals": "0.09",
-      "expected_assists": "0.04",
+      "expected_assists": "0.05",
       "now_cost": 46
     },
     "489": {
@@ -10744,7 +10744,7 @@
       "minutes": 165,
       "starts": 0,
       "form": "0.8",
-      "expected_goals": "1.35",
+      "expected_goals": "1.39",
       "expected_assists": "0.01",
       "now_cost": 56
     },
@@ -10798,7 +10798,7 @@
       "minutes": 974,
       "starts": 11,
       "form": "4.2",
-      "expected_goals": "0.48",
+      "expected_goals": "0.49",
       "expected_assists": "1.01",
       "now_cost": 49
     },
