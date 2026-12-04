@@ -1,4 +1,43 @@
 {
-  "updated_at": "2026-12-04T02:33:09.573273+00:00",
-  "changes": []
+  "updated_at": "2026-12-04T13:35:33.574397+00:00",
+  "changes": [
+    {
+      "player_id": 130,
+      "player": "Wieffer",
+      "team_id": 5,
+      "changes": {
+        "status": {
+          "before": "d",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 75,
+          "after": 100
+        },
+        "news": {
+          "before": "Ankle injury - 75% chance of playing",
+          "after": ""
+        }
+      }
+    },
+    {
+      "player_id": 481,
+      "player": "Anderson",
+      "team_id": 15,
+      "changes": {
+        "status": {
+          "before": "d",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 75,
+          "after": 100
+        },
+        "news": {
+          "before": "Hip injury - 75% chance of playing",
+          "after": ""
+        }
+      }
+    }
+  ]
 }
