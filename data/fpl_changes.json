@@ -1,4 +1,39 @@
 {
-  "updated_at": "2026-12-05T01:42:42.160629+00:00",
-  "changes": []
+  "updated_at": "2026-12-05T13:20:26.605417+00:00",
+  "changes": [
+    {
+      "player_id": 561,
+      "player": "Anselmino",
+      "team_id": 6,
+      "changes": {
+        "news": {
+          "before": "Unspecified injury - Unknown return date",
+          "after": "Thigh injury - Unknown return date"
+        }
+      }
+    },
+    {
+      "player_id": 357,
+      "player": "Frimpong",
+      "team_id": 14,
+      "changes": {
+        "status": {
+          "before": "a",
+          "after": "d"
+        },
+        "chance_of_playing_next_round": {
+          "before": 100,
+          "after": 75
+        },
+        "news": {
+          "before": "",
+          "after": "Illness - 75% chance of playing"
+        },
+        "news_added": {
+          "before": "2026-10-17T15:30:09.979166Z",
+          "after": "2026-12-05T12:30:05.588486Z"
+        }
+      }
+    }
+  ]
 }
