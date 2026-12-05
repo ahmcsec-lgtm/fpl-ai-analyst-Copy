@@ -1,30 +1,5 @@
 {
-  "updated_at": "2026-12-05T13:20:26.605417+00:00",
+  "updated_at": "2026-12-05T19:09:26.726111+00:00",
   "status": "review_only",
-  "candidates": [
-    {
-      "player_id": 582,
-      "title": "Brian Madjo’s classy touch earns comeback win for Aston Villa against Everton",
-      "url": "https://www.theguardian.com/football/2026/dec/02/aston-villa-everton-premier-league-match-report",
-      "published_at": "2026-12-02T22:26:00+00:00",
-      "verification": "unverified_candidate",
-      "note": "Headline alone must NOT affect xP or availability"
-    },
-    {
-      "player_id": 95,
-      "title": "Dango Ouattara’s late Brentford leveller stuns Arsenal and angers Mikel Arteta",
-      "url": "https://www.theguardian.com/football/2026/dec/02/brentford-v-arsenal-premier-league-match-report",
-      "published_at": "2026-12-02T22:20:14+00:00",
-      "verification": "unverified_candidate",
-      "note": "Headline alone must NOT affect xP or availability"
-    },
-    {
-      "player_id": 627,
-      "title": "Bradley Barcola’s first league goal lifts Liverpool to late win over Sunderland",
-      "url": "https://www.theguardian.com/football/2026/dec/02/liverpool-sunderland-premier-league-match-report",
-      "published_at": "2026-12-02T21:53:30+00:00",
-      "verification": "unverified_candidate",
-      "note": "Headline alone must NOT affect xP or availability"
-    }
-  ]
+  "candidates": []
 }
