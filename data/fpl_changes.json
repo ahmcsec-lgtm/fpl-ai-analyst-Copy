@@ -1,4 +1,28 @@
 {
-  "updated_at": "2026-12-06T07:27:49.322249+00:00",
-  "changes": []
+  "updated_at": "2026-12-06T13:15:18.007906+00:00",
+  "changes": [
+    {
+      "player_id": 33,
+      "player": "Mings",
+      "team_id": 2,
+      "changes": {
+        "status": {
+          "before": "a",
+          "after": "d"
+        },
+        "chance_of_playing_next_round": {
+          "before": null,
+          "after": 75
+        },
+        "news": {
+          "before": "",
+          "after": "Hamstring injury - 75% chance of playing"
+        },
+        "news_added": {
+          "before": null,
+          "after": "2026-12-06T10:00:05.141137Z"
+        }
+      }
+    }
+  ]
 }

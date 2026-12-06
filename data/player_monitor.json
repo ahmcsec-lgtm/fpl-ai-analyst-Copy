@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-06T07:27:49.322249+00:00",
+  "updated_at": "2026-12-06T13:15:18.007906+00:00",
   "players": {
     "1": {
       "id": 1,
@@ -584,11 +584,11 @@
       "first_name": "Tyrone",
       "second_name": "Mings",
       "web_name": "Mings",
-      "status": "a",
-      "chance_of_playing_next_round": null,
+      "status": "d",
+      "chance_of_playing_next_round": 75,
       "chance_of_playing_this_round": null,
-      "news": "",
-      "news_added": null,
+      "news": "Hamstring injury - 75% chance of playing",
+      "news_added": "2026-12-06T10:00:05.141137Z",
       "minutes": 441,
       "starts": 4,
       "form": "0.0",
