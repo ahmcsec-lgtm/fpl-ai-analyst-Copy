@@ -1,39 +1,4 @@
 {
-  "updated_at": "2026-12-07T01:32:20.684020+00:00",
-  "changes": [
-    {
-      "player_id": 432,
-      "player": "Mainoo",
-      "team_id": 16,
-      "changes": {
-        "status": {
-          "before": "a",
-          "after": "d"
-        },
-        "chance_of_playing_next_round": {
-          "before": 100,
-          "after": 75
-        },
-        "news": {
-          "before": "",
-          "after": "Illness - 75% chance of playing"
-        },
-        "news_added": {
-          "before": "2026-10-12T21:30:09.006287Z",
-          "after": "2026-12-06T21:00:06.667965Z"
-        }
-      }
-    },
-    {
-      "player_id": 514,
-      "player": "Tel",
-      "team_id": 19,
-      "changes": {
-        "news": {
-          "before": "Ankle injury - Expected back 6 Dec",
-          "after": "Ankle injury - Unknown return date"
-        }
-      }
-    }
-  ]
+  "updated_at": "2026-12-07T13:37:55.462693+00:00",
+  "changes": []
 }
