@@ -1,107 +1,10 @@
 {
-  "updated_at": "2026-12-06T19:08:44.260574+00:00",
+  "updated_at": "2026-12-07T01:32:20.684020+00:00",
   "changes": [
     {
-      "player_id": 84,
-      "player": "Collins",
-      "team_id": 4,
-      "changes": {
-        "news": {
-          "before": "Knee injury - Expected back 5 Dec",
-          "after": "Knee injury - Expected back 12 Dec"
-        }
-      }
-    },
-    {
-      "player_id": 90,
-      "player": "Hickey",
-      "team_id": 4,
-      "changes": {
-        "news": {
-          "before": "Hamstring injury - Expected back 5 Dec",
-          "after": "Hamstring injury - Expected back 12 Dec"
-        }
-      }
-    },
-    {
-      "player_id": 99,
-      "player": "Milambo",
-      "team_id": 4,
-      "changes": {
-        "news": {
-          "before": "Lack of match fitness - Expected back 5 Dec",
-          "after": "Lack of match fitness - Expected back 12 Dec"
-        }
-      }
-    },
-    {
-      "player_id": 108,
-      "player": "Wilson",
-      "team_id": 4,
-      "changes": {
-        "news": {
-          "before": "Ankle injury - Expected back 5 Dec",
-          "after": "Ankle injury - Expected back 12 Dec"
-        }
-      }
-    },
-    {
-      "player_id": 208,
-      "player": "Sarr",
-      "team_id": 8,
-      "changes": {
-        "news": {
-          "before": "Groin injury - Expected back 5 Dec",
-          "after": "Groin injury - Expected back 13 Dec"
-        }
-      }
-    },
-    {
-      "player_id": 229,
-      "player": "Tarkowski",
-      "team_id": 9,
-      "changes": {
-        "status": {
-          "before": "s",
-          "after": "a"
-        },
-        "chance_of_playing_next_round": {
-          "before": 0,
-          "after": 100
-        },
-        "news": {
-          "before": "Suspended until 13 Dec",
-          "after": ""
-        }
-      }
-    },
-    {
-      "player_id": 257,
-      "player": "Bassey",
-      "team_id": 10,
-      "changes": {
-        "status": {
-          "before": "a",
-          "after": "s"
-        },
-        "chance_of_playing_next_round": {
-          "before": null,
-          "after": 0
-        },
-        "news": {
-          "before": "",
-          "after": "Suspended until 19 Dec"
-        },
-        "news_added": {
-          "before": null,
-          "after": "2026-12-06T14:30:06.430550Z"
-        }
-      }
-    },
-    {
-      "player_id": 268,
-      "player": "King",
-      "team_id": 10,
+      "player_id": 432,
+      "player": "Mainoo",
+      "team_id": 16,
       "changes": {
         "status": {
           "before": "a",
@@ -113,171 +16,22 @@
         },
         "news": {
           "before": "",
-          "after": "Ankle injury - 75% chance of playing"
+          "after": "Illness - 75% chance of playing"
         },
         "news_added": {
-          "before": "2026-11-07T20:00:09.169385Z",
-          "after": "2026-12-06T17:00:06.555944Z"
+          "before": "2026-10-12T21:30:09.006287Z",
+          "after": "2026-12-06T21:00:06.667965Z"
         }
       }
     },
     {
-      "player_id": 269,
-      "player": "Sessegnon",
-      "team_id": 10,
-      "changes": {
-        "status": {
-          "before": "a",
-          "after": "d"
-        },
-        "chance_of_playing_next_round": {
-          "before": 100,
-          "after": 75
-        },
-        "news": {
-          "before": "",
-          "after": "Thigh injury - 75% chance of playing"
-        },
-        "news_added": {
-          "before": "2026-10-17T16:30:09.374216Z",
-          "after": "2026-12-06T14:30:06.458086Z"
-        }
-      }
-    },
-    {
-      "player_id": 635,
-      "player": "Larsson",
-      "team_id": 10,
-      "changes": {
-        "status": {
-          "before": "a",
-          "after": "d"
-        },
-        "chance_of_playing_next_round": {
-          "before": 100,
-          "after": 75
-        },
-        "news": {
-          "before": "",
-          "after": "Unspecified injury - 75% chance of playing"
-        },
-        "news_added": {
-          "before": "2026-10-16T17:30:09.637224Z",
-          "after": "2026-12-06T15:00:05.894880Z"
-        }
-      }
-    },
-    {
-      "player_id": 367,
-      "player": "Gakpo",
-      "team_id": 14,
+      "player_id": 514,
+      "player": "Tel",
+      "team_id": 19,
       "changes": {
         "news": {
-          "before": "Calf injury - Expected back 5 Dec",
-          "after": "Calf injury - Expected back 12 Dec"
-        }
-      }
-    },
-    {
-      "player_id": 450,
-      "player": "Livramento",
-      "team_id": 17,
-      "changes": {
-        "status": {
-          "before": "a",
-          "after": "d"
-        },
-        "chance_of_playing_next_round": {
-          "before": 100,
-          "after": 75
-        },
-        "news": {
-          "before": "",
-          "after": "Hamstring injury - 75% chance of playing"
-        },
-        "news_added": {
-          "before": "2026-09-19T14:00:09.046677Z",
-          "after": "2026-12-06T14:30:06.617747Z"
-        }
-      }
-    },
-    {
-      "player_id": 458,
-      "player": "Joelinton",
-      "team_id": 17,
-      "changes": {
-        "status": {
-          "before": "d",
-          "after": "a"
-        },
-        "chance_of_playing_next_round": {
-          "before": 50,
-          "after": 100
-        },
-        "news": {
-          "before": "Unspecified injury - 50% chance of playing",
-          "after": ""
-        }
-      }
-    },
-    {
-      "player_id": 593,
-      "player": "Dedić",
-      "team_id": 17,
-      "changes": {
-        "status": {
-          "before": "a",
-          "after": "s"
-        },
-        "chance_of_playing_next_round": {
-          "before": 100,
-          "after": 0
-        },
-        "news": {
-          "before": "",
-          "after": "Suspended until 19 Dec"
-        },
-        "news_added": {
-          "before": "2026-09-17T14:30:09.823731Z",
-          "after": "2026-12-06T15:00:05.854343Z"
-        }
-      }
-    },
-    {
-      "player_id": 634,
-      "player": "Fernandez-Pardo",
-      "team_id": 17,
-      "changes": {
-        "status": {
-          "before": "d",
-          "after": "a"
-        },
-        "chance_of_playing_next_round": {
-          "before": 75,
-          "after": 100
-        },
-        "news": {
-          "before": "Foot injury - 75% chance of playing",
-          "after": ""
-        }
-      }
-    },
-    {
-      "player_id": 533,
-      "player": "Mukiele",
-      "team_id": 20,
-      "changes": {
-        "status": {
-          "before": "d",
-          "after": "a"
-        },
-        "chance_of_playing_next_round": {
-          "before": 75,
-          "after": 100
-        },
-        "news": {
-          "before": "Leg injury - 75% chance of playing",
-          "after": ""
+          "before": "Ankle injury - Expected back 6 Dec",
+          "after": "Ankle injury - Unknown return date"
         }
       }
     }
