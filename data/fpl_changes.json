@@ -1,4 +1,81 @@
 {
-  "updated_at": "2026-12-07T13:37:55.462693+00:00",
-  "changes": []
+  "updated_at": "2026-12-07T19:39:21.533276+00:00",
+  "changes": [
+    {
+      "player_id": 419,
+      "player": "Martinez",
+      "team_id": 16,
+      "changes": {
+        "status": {
+          "before": "a",
+          "after": "d"
+        },
+        "chance_of_playing_next_round": {
+          "before": 100,
+          "after": 75
+        },
+        "news": {
+          "before": "",
+          "after": "Unspecified injury - 75% chance of playing"
+        },
+        "news_added": {
+          "before": "2026-10-31T14:00:08.592593Z",
+          "after": "2026-12-07T15:00:06.115927Z"
+        }
+      }
+    },
+    {
+      "player_id": 420,
+      "player": "Yoro",
+      "team_id": 16,
+      "changes": {
+        "status": {
+          "before": "d",
+          "after": "i"
+        },
+        "chance_of_playing_next_round": {
+          "before": 50,
+          "after": 0
+        },
+        "news": {
+          "before": "Hamstring injury - 50% chance of playing",
+          "after": "Hamstring injury - Unknown return date"
+        }
+      }
+    },
+    {
+      "player_id": 423,
+      "player": "Shaw",
+      "team_id": 16,
+      "changes": {
+        "chance_of_playing_next_round": {
+          "before": 50,
+          "after": 75
+        },
+        "news": {
+          "before": "Unspecified injury - 50% chance of playing",
+          "after": "Unspecified injury - 75% chance of playing"
+        }
+      }
+    },
+    {
+      "player_id": 429,
+      "player": "Rashford",
+      "team_id": 16,
+      "changes": {
+        "status": {
+          "before": "i",
+          "after": "d"
+        },
+        "chance_of_playing_next_round": {
+          "before": 0,
+          "after": 75
+        },
+        "news": {
+          "before": "Hip injury - Unknown return date",
+          "after": "Hip injury - 75% chance of playing"
+        }
+      }
+    }
+  ]
 }
