@@ -1,4 +1,43 @@
 {
-  "updated_at": "2026-12-09T01:35:52.806548+00:00",
-  "changes": []
+  "updated_at": "2026-12-09T19:21:09.692258+00:00",
+  "changes": [
+    {
+      "player_id": 357,
+      "player": "Frimpong",
+      "team_id": 14,
+      "changes": {
+        "status": {
+          "before": "d",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 75,
+          "after": 100
+        },
+        "news": {
+          "before": "Illness - 75% chance of playing",
+          "after": ""
+        }
+      }
+    },
+    {
+      "player_id": 367,
+      "player": "Gakpo",
+      "team_id": 14,
+      "changes": {
+        "status": {
+          "before": "d",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 50,
+          "after": 100
+        },
+        "news": {
+          "before": "Calf injury - 50% chance of playing",
+          "after": ""
+        }
+      }
+    }
+  ]
 }
