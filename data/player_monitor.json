@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-08T19:17:00.236850+00:00",
+  "updated_at": "2026-12-09T01:35:52.806548+00:00",
   "players": {
     "1": {
       "id": 1,
@@ -594,7 +594,7 @@
       "form": "0.0",
       "expected_goals": "0.20",
       "expected_assists": "0.03",
-      "now_cost": 45
+      "now_cost": 44
     },
     "34": {
       "id": 34,
@@ -1800,7 +1800,7 @@
       "form": "5.8",
       "expected_goals": "2.63",
       "expected_assists": "1.68",
-      "now_cost": 55
+      "now_cost": 56
     },
     "87": {
       "id": 87,
