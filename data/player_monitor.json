@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T01:57:45.429324+00:00",
+  "updated_at": "2026-12-10T08:14:50.788640+00:00",
   "players": {
     "1": {
       "id": 1,
@@ -7946,11 +7946,11 @@
       "first_name": "Virgil",
       "second_name": "van Dijk",
       "web_name": "Virgil",
-      "status": "a",
-      "chance_of_playing_next_round": 100,
+      "status": "d",
+      "chance_of_playing_next_round": 75,
       "chance_of_playing_this_round": 100,
-      "news": "",
-      "news_added": "2026-11-09T18:00:09.325472Z",
+      "news": "Knee injury - 75% chance of playing",
+      "news_added": "2026-12-10T07:00:06.082425Z",
       "minutes": 1260,
       "starts": 14,
       "form": "3.2",

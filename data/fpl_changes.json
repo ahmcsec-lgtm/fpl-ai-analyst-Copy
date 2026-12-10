@@ -1,4 +1,28 @@
 {
-  "updated_at": "2026-12-10T01:57:45.429324+00:00",
-  "changes": []
+  "updated_at": "2026-12-10T08:14:50.788640+00:00",
+  "changes": [
+    {
+      "player_id": 356,
+      "player": "Virgil",
+      "team_id": 14,
+      "changes": {
+        "status": {
+          "before": "a",
+          "after": "d"
+        },
+        "chance_of_playing_next_round": {
+          "before": 100,
+          "after": 75
+        },
+        "news": {
+          "before": "",
+          "after": "Knee injury - 75% chance of playing"
+        },
+        "news_added": {
+          "before": "2026-11-09T18:00:09.325472Z",
+          "after": "2026-12-10T07:00:06.082425Z"
+        }
+      }
+    }
+  ]
 }
