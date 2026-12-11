@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-11T01:57:45.188631+00:00",
+  "updated_at": "2026-12-11T08:04:46.868546+00:00",
   "changes": [
     {
-      "player_id": 545,
-      "player": "Sadiki",
+      "player_id": 536,
+      "player": "Reinildo",
       "team_id": 20,
       "changes": {
         "status": {
@@ -11,7 +11,7 @@
           "after": "d"
         },
         "chance_of_playing_next_round": {
-          "before": null,
+          "before": 100,
           "after": 75
         },
         "news": {
@@ -19,8 +19,19 @@
           "after": "Unspecified injury - 75% chance of playing"
         },
         "news_added": {
-          "before": null,
-          "after": "2026-12-10T21:30:06.667726Z"
+          "before": "2026-09-12T21:30:09.421687Z",
+          "after": "2026-12-11T07:30:06.365141Z"
+        }
+      }
+    },
+    {
+      "player_id": 545,
+      "player": "Sadiki",
+      "team_id": 20,
+      "changes": {
+        "news": {
+          "before": "Unspecified injury - 75% chance of playing",
+          "after": "Calf injury - 75% chance of playing"
         }
       }
     }
