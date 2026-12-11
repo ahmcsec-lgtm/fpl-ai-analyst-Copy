@@ -1,10 +1,21 @@
 {
-  "updated_at": "2026-12-11T13:56:02.340409+00:00",
+  "updated_at": "2026-12-11T19:42:05.309026+00:00",
   "changes": [
     {
-      "player_id": 126,
-      "player": "O'Riley",
-      "team_id": 5,
+      "player_id": 12,
+      "player": "Saka",
+      "team_id": 1,
+      "changes": {
+        "news": {
+          "before": "Thigh injury - Expected back 20 Dec",
+          "after": "Thigh injury - Expected back 27 Dec"
+        }
+      }
+    },
+    {
+      "player_id": 19,
+      "player": "Zubimendi",
+      "team_id": 1,
       "changes": {
         "status": {
           "before": "i",
@@ -15,30 +26,15 @@
           "after": 75
         },
         "news": {
-          "before": "Ankle injury - Unknown return date",
-          "after": "Ankle injury - 75% chance of playing"
+          "before": "Hamstring injury - Expected back 13 Dec",
+          "after": "Hamstring injury - 75% chance of playing"
         }
       }
     },
     {
-      "player_id": 137,
-      "player": "Tzimas",
-      "team_id": 5,
-      "changes": {
-        "chance_of_playing_next_round": {
-          "before": 25,
-          "after": 50
-        },
-        "news": {
-          "before": "Lack of match fitness - 25% chance of playing",
-          "after": "Lack of match fitness - 50% chance of playing"
-        }
-      }
-    },
-    {
-      "player_id": 253,
-      "player": "Andersen",
-      "team_id": 10,
+      "player_id": 596,
+      "player": "Ruggeri",
+      "team_id": 2,
       "changes": {
         "status": {
           "before": "i",
@@ -49,72 +45,206 @@
           "after": 100
         },
         "news": {
-          "before": "Unspecified injury - Unknown return date",
+          "before": "Hamstring injury - Expected back 13 Dec",
           "after": ""
         }
       }
     },
     {
-      "player_id": 268,
-      "player": "King",
-      "team_id": 10,
+      "player_id": 84,
+      "player": "Collins",
+      "team_id": 4,
       "changes": {
-        "status": {
-          "before": "d",
-          "after": "i"
-        },
-        "chance_of_playing_next_round": {
-          "before": 75,
-          "after": 0
-        },
         "news": {
-          "before": "Ankle injury - 75% chance of playing",
-          "after": "Ankle injury - Expected back 16 Jan"
+          "before": "Knee injury - Expected back 12 Dec",
+          "after": "Knee injury - Expected back 19 Dec"
         }
       }
     },
     {
-      "player_id": 269,
-      "player": "Sessegnon",
-      "team_id": 10,
+      "player_id": 90,
+      "player": "Hickey",
+      "team_id": 4,
       "changes": {
-        "status": {
-          "before": "d",
-          "after": "i"
-        },
-        "chance_of_playing_next_round": {
-          "before": 75,
-          "after": 0
-        },
         "news": {
-          "before": "Thigh injury - 75% chance of playing",
-          "after": "Thigh injury - Unknown return date"
+          "before": "Hamstring injury - Expected back 12 Dec",
+          "after": "Hamstring injury - Expected back 19 Dec"
         }
       }
     },
     {
-      "player_id": 635,
-      "player": "Larsson",
+      "player_id": 93,
+      "player": "Schuster",
+      "team_id": 4,
+      "changes": {
+        "status": {
+          "before": "a",
+          "after": "i"
+        },
+        "chance_of_playing_next_round": {
+          "before": 100,
+          "after": 0
+        },
+        "news": {
+          "before": "",
+          "after": "Knock - Unknown return date"
+        },
+        "news_added": {
+          "before": "2026-10-10T18:00:10.423378Z",
+          "after": "2026-12-11T15:00:06.153300Z"
+        }
+      }
+    },
+    {
+      "player_id": 99,
+      "player": "Milambo",
+      "team_id": 4,
+      "changes": {
+        "news": {
+          "before": "Lack of match fitness - Expected back 12 Dec",
+          "after": "Lack of match fitness - Expected back 19 Dec"
+        }
+      }
+    },
+    {
+      "player_id": 107,
+      "player": "Furo",
+      "team_id": 4,
+      "changes": {
+        "status": {
+          "before": "i",
+          "after": "d"
+        },
+        "chance_of_playing_next_round": {
+          "before": 0,
+          "after": 25
+        },
+        "news": {
+          "before": "Unspecified injury - Unknown return date",
+          "after": "Foot injury - 25% chance of playing"
+        }
+      }
+    },
+    {
+      "player_id": 108,
+      "player": "Wilson",
+      "team_id": 4,
+      "changes": {
+        "news": {
+          "before": "Ankle injury - Expected back 12 Dec",
+          "after": "Ankle injury - Expected back 19 Dec"
+        }
+      }
+    },
+    {
+      "player_id": 116,
+      "player": "Dunk",
+      "team_id": 5,
+      "changes": {
+        "news": {
+          "before": "Unspecified injury - Unknown return date",
+          "after": "Hip injury - Unknown return date"
+        }
+      }
+    },
+    {
+      "player_id": 605,
+      "player": "Yalcouyé",
+      "team_id": 5,
+      "changes": {
+        "news": {
+          "before": "Unspecified injury - Unknown return date",
+          "after": "Knee injury - Unknown return date"
+        }
+      }
+    },
+    {
+      "player_id": 200,
+      "player": "Lacroix",
+      "team_id": 6,
+      "changes": {
+        "status": {
+          "before": "i",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 0,
+          "after": 100
+        },
+        "news": {
+          "before": "Hamstring injury - Unknown return date",
+          "after": ""
+        }
+      }
+    },
+    {
+      "player_id": 182,
+      "player": "Amenda",
+      "team_id": 7,
+      "changes": {
+        "status": {
+          "before": "i",
+          "after": "d"
+        },
+        "chance_of_playing_next_round": {
+          "before": 0,
+          "after": 75
+        },
+        "news": {
+          "before": "Calf injury - Unknown return date",
+          "after": "Calf injury - 75% chance of playing"
+        }
+      }
+    },
+    {
+      "player_id": 262,
+      "player": "Smith Rowe",
       "team_id": 10,
+      "changes": {
+        "news": {
+          "before": "Hip injury - Expected back 12 Dec",
+          "after": "Hip injury - Unknown return date"
+        }
+      }
+    },
+    {
+      "player_id": 308,
+      "player": "Furlong",
+      "team_id": 12,
       "changes": {
         "status": {
           "before": "d",
           "after": "i"
         },
         "chance_of_playing_next_round": {
-          "before": 75,
+          "before": 50,
           "after": 0
+        },
+        "news": {
+          "before": "Knee injury - 50% chance of playing",
+          "after": "Knee injury - Unknown return date"
+        }
+      }
+    },
+    {
+      "player_id": 419,
+      "player": "Martinez",
+      "team_id": 16,
+      "changes": {
+        "chance_of_playing_next_round": {
+          "before": 75,
+          "after": 25
         },
         "news": {
           "before": "Unspecified injury - 75% chance of playing",
-          "after": "Muscular injury - Expected back 26 Dec"
+          "after": "Unspecified injury - 25% chance of playing"
         }
       }
     },
     {
-      "player_id": 335,
-      "player": "Stach",
-      "team_id": 13,
+      "player_id": 491,
+      "player": "Igor Jesus",
+      "team_id": 18,
       "changes": {
         "status": {
           "before": "a",
@@ -126,132 +256,52 @@
         },
         "news": {
           "before": "",
-          "after": "Hip injury - 75% chance of playing"
-        },
-        "news_added": {
-          "before": "2026-11-05T18:30:07.925529Z",
-          "after": "2026-12-11T13:30:06.379440Z"
-        }
-      }
-    },
-    {
-      "player_id": 336,
-      "player": "Okafor",
-      "team_id": 13,
-      "changes": {
-        "status": {
-          "before": "d",
-          "after": "i"
-        },
-        "chance_of_playing_next_round": {
-          "before": 75,
-          "after": 0
-        },
-        "news": {
-          "before": "Knock - 75% chance of playing",
-          "after": "Thigh injury - Expected back 1 Jan"
-        }
-      }
-    },
-    {
-      "player_id": 337,
-      "player": "Aaronson",
-      "team_id": 13,
-      "changes": {
-        "status": {
-          "before": "a",
-          "after": "i"
-        },
-        "chance_of_playing_next_round": {
-          "before": null,
-          "after": 0
-        },
-        "news": {
-          "before": "",
-          "after": "Foot injury - Unknown return date"
-        },
-        "news_added": {
-          "before": null,
-          "after": "2026-12-11T13:30:06.410658Z"
-        }
-      }
-    },
-    {
-      "player_id": 343,
-      "player": "James",
-      "team_id": 13,
-      "changes": {
-        "status": {
-          "before": "i",
-          "after": "d"
-        },
-        "chance_of_playing_next_round": {
-          "before": 0,
-          "after": 50
-        },
-        "news": {
-          "before": "Hamstring injury - Unknown return date",
-          "after": "Hamstring injury - 50% chance of playing"
-        }
-      }
-    },
-    {
-      "player_id": 347,
-      "player": "Nmecha",
-      "team_id": 13,
-      "changes": {
-        "status": {
-          "before": "a",
-          "after": "d"
-        },
-        "chance_of_playing_next_round": {
-          "before": null,
-          "after": 75
-        },
-        "news": {
-          "before": "",
           "after": "Illness - 75% chance of playing"
         },
         "news_added": {
-          "before": null,
-          "after": "2026-12-11T13:30:06.448669Z"
+          "before": "2026-10-09T14:30:11.491800Z",
+          "after": "2026-12-11T15:00:06.525441Z"
         }
       }
     },
     {
-      "player_id": 356,
-      "player": "Virgil",
-      "team_id": 14,
+      "player_id": 542,
+      "player": "E.Le Fée",
+      "team_id": 20,
+      "changes": {
+        "news": {
+          "before": "Knee injury - Expected back 13 Dec",
+          "after": "Knee injury - Unknown return date"
+        }
+      }
+    },
+    {
+      "player_id": 543,
+      "player": "Diarra",
+      "team_id": 20,
       "changes": {
         "chance_of_playing_next_round": {
-          "before": 75,
-          "after": 50
+          "before": 50,
+          "after": 75
         },
         "news": {
-          "before": "Knee injury - 75% chance of playing",
-          "after": "Knee injury - 50% chance of playing"
+          "before": "Muscular injury - 50% chance of playing",
+          "after": "Muscular injury - 75% chance of playing"
         }
       }
     },
     {
-      "player_id": 360,
-      "player": "Bradley",
-      "team_id": 14,
+      "player_id": 552,
+      "player": "Brobbey",
+      "team_id": 20,
       "changes": {
+        "chance_of_playing_next_round": {
+          "before": 50,
+          "after": 75
+        },
         "news": {
-          "before": "Knee injury - Expected back 12 Dec",
-          "after": "Knee injury - Unknown return date"
-        }
-      }
-    },
-    {
-      "player_id": 363,
-      "player": "Leoni",
-      "team_id": 14,
-      "changes": {
-        "news": {
-          "before": "Knee injury - Expected back 12 Dec",
-          "after": "Knee injury - Unknown return date"
+          "before": "Muscular injury - 50% chance of playing",
+          "after": "Muscular injury - 75% chance of playing"
         }
       }
     }
