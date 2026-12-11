@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-10T19:44:30.322212+00:00",
+  "updated_at": "2026-12-11T01:57:45.188631+00:00",
   "players": {
     "1": {
       "id": 1,
@@ -3060,7 +3060,7 @@
       "form": "1.0",
       "expected_goals": "0.20",
       "expected_assists": "0.46",
-      "now_cost": 48
+      "now_cost": 47
     },
     "145": {
       "id": 145,
@@ -4302,7 +4302,7 @@
       "form": "2.2",
       "expected_goals": "0.26",
       "expected_assists": "0.13",
-      "now_cost": 49
+      "now_cost": 48
     },
     "203": {
       "id": 203,
@@ -11924,11 +11924,11 @@
       "first_name": "Noah",
       "second_name": "Sadiki",
       "web_name": "Sadiki",
-      "status": "a",
-      "chance_of_playing_next_round": null,
+      "status": "d",
+      "chance_of_playing_next_round": 75,
       "chance_of_playing_this_round": null,
-      "news": "",
-      "news_added": null,
+      "news": "Unspecified injury - 75% chance of playing",
+      "news_added": "2026-12-10T21:30:06.667726Z",
       "minutes": 1195,
       "starts": 14,
       "form": "3.2",

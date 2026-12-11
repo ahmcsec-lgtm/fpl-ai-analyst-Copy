@@ -1,132 +1,26 @@
 {
-  "updated_at": "2026-12-10T19:44:30.322212+00:00",
+  "updated_at": "2026-12-11T01:57:45.188631+00:00",
   "changes": [
     {
-      "player_id": 204,
-      "player": "Mitchell",
-      "team_id": 8,
-      "changes": {
-        "news": {
-          "before": "Unspecified injury - 75% chance of playing",
-          "after": "Knee injury - 75% chance of playing"
-        }
-      }
-    },
-    {
-      "player_id": 577,
-      "player": "Tomiyasu",
-      "team_id": 8,
-      "changes": {
-        "status": {
-          "before": "d",
-          "after": "a"
-        },
-        "chance_of_playing_next_round": {
-          "before": 50,
-          "after": 100
-        },
-        "news": {
-          "before": "Calf injury - 50% chance of playing",
-          "after": ""
-        }
-      }
-    },
-    {
-      "player_id": 643,
-      "player": "Chilwell",
-      "team_id": 8,
+      "player_id": 545,
+      "player": "Sadiki",
+      "team_id": 20,
       "changes": {
         "status": {
           "before": "a",
           "after": "d"
         },
         "chance_of_playing_next_round": {
-          "before": 100,
+          "before": null,
           "after": 75
         },
         "news": {
           "before": "",
-          "after": "Illness - 75% chance of playing"
+          "after": "Unspecified injury - 75% chance of playing"
         },
         "news_added": {
-          "before": "2026-10-15T20:30:08.876514Z",
-          "after": "2026-12-10T18:30:06.374420Z"
-        }
-      }
-    },
-    {
-      "player_id": 340,
-      "player": "Gelhardt",
-      "team_id": 11,
-      "changes": {
-        "status": {
-          "before": "i",
-          "after": "d"
-        },
-        "chance_of_playing_next_round": {
-          "before": 0,
-          "after": 50
-        },
-        "news": {
-          "before": "Thigh injury - Expected back 14 Dec",
-          "after": "Thigh injury - 50% chance of playing"
-        }
-      }
-    },
-    {
-      "player_id": 576,
-      "player": "Stroud",
-      "team_id": 11,
-      "changes": {
-        "status": {
-          "before": "d",
-          "after": "i"
-        },
-        "chance_of_playing_next_round": {
-          "before": 25,
-          "after": 0
-        },
-        "news": {
-          "before": "Calf injury - 25% chance of playing",
-          "after": "Calf injury - Unknown return date"
-        }
-      }
-    },
-    {
-      "player_id": 450,
-      "player": "Livramento",
-      "team_id": 17,
-      "changes": {
-        "status": {
-          "before": "d",
-          "after": "i"
-        },
-        "chance_of_playing_next_round": {
-          "before": 75,
-          "after": 0
-        },
-        "news": {
-          "before": "Hamstring injury - 75% chance of playing",
-          "after": "Hamstring injury - Unknown return date"
-        }
-      }
-    },
-    {
-      "player_id": 514,
-      "player": "Tel",
-      "team_id": 19,
-      "changes": {
-        "status": {
-          "before": "i",
-          "after": "a"
-        },
-        "chance_of_playing_next_round": {
-          "before": 0,
-          "after": 100
-        },
-        "news": {
-          "before": "Ankle injury - Unknown return date",
-          "after": ""
+          "before": null,
+          "after": "2026-12-10T21:30:06.667726Z"
         }
       }
     }
