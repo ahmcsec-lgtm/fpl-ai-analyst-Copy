@@ -1,4 +1,245 @@
 {
-  "updated_at": "2026-12-12T01:54:45.660479+00:00",
-  "changes": []
+  "updated_at": "2026-12-12T19:29:04.045724+00:00",
+  "changes": [
+    {
+      "player_id": 87,
+      "player": "Ajer",
+      "team_id": 4,
+      "changes": {
+        "status": {
+          "before": "a",
+          "after": "d"
+        },
+        "chance_of_playing_next_round": {
+          "before": null,
+          "after": 75
+        },
+        "news": {
+          "before": "",
+          "after": "Illness - 75% chance of playing"
+        },
+        "news_added": {
+          "before": null,
+          "after": "2026-12-12T14:30:05.953302Z"
+        }
+      }
+    },
+    {
+      "player_id": 99,
+      "player": "Milambo",
+      "team_id": 4,
+      "changes": {
+        "status": {
+          "before": "i",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 0,
+          "after": 100
+        },
+        "news": {
+          "before": "Lack of match fitness - Expected back 19 Dec",
+          "after": ""
+        }
+      }
+    },
+    {
+      "player_id": 102,
+      "player": "Yarmoliuk",
+      "team_id": 4,
+      "changes": {
+        "status": {
+          "before": "a",
+          "after": "d"
+        },
+        "chance_of_playing_next_round": {
+          "before": 100,
+          "after": 75
+        },
+        "news": {
+          "before": "",
+          "after": "Concussion - 75% chance of playing"
+        },
+        "news_added": {
+          "before": "2026-11-28T21:00:05.558457Z",
+          "after": "2026-12-12T17:30:05.296008Z"
+        }
+      }
+    },
+    {
+      "player_id": 170,
+      "player": "Emegha",
+      "team_id": 6,
+      "changes": {
+        "status": {
+          "before": "a",
+          "after": "d"
+        },
+        "chance_of_playing_next_round": {
+          "before": 100,
+          "after": 75
+        },
+        "news": {
+          "before": "",
+          "after": "Thigh injury - 75% chance of playing"
+        },
+        "news_added": {
+          "before": "2026-09-09T15:00:09.063849Z",
+          "after": "2026-12-12T18:00:05.679898Z"
+        }
+      }
+    },
+    {
+      "player_id": 257,
+      "player": "Bassey",
+      "team_id": 10,
+      "changes": {
+        "status": {
+          "before": "s",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 0,
+          "after": 100
+        },
+        "news": {
+          "before": "Suspended until 19 Dec",
+          "after": ""
+        }
+      }
+    },
+    {
+      "player_id": 335,
+      "player": "Stach",
+      "team_id": 13,
+      "changes": {
+        "status": {
+          "before": "d",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 75,
+          "after": 100
+        },
+        "news": {
+          "before": "Hip injury - 75% chance of playing",
+          "after": ""
+        }
+      }
+    },
+    {
+      "player_id": 343,
+      "player": "James",
+      "team_id": 13,
+      "changes": {
+        "status": {
+          "before": "d",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 50,
+          "after": 100
+        },
+        "news": {
+          "before": "Hamstring injury - 50% chance of playing",
+          "after": ""
+        }
+      }
+    },
+    {
+      "player_id": 347,
+      "player": "Nmecha",
+      "team_id": 13,
+      "changes": {
+        "status": {
+          "before": "d",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 75,
+          "after": 100
+        },
+        "news": {
+          "before": "Illness - 75% chance of playing",
+          "after": ""
+        }
+      }
+    },
+    {
+      "player_id": 372,
+      "player": "Mac Allister",
+      "team_id": 14,
+      "changes": {
+        "status": {
+          "before": "s",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 0,
+          "after": 100
+        },
+        "news": {
+          "before": "Suspended until 19 Dec",
+          "after": ""
+        }
+      }
+    },
+    {
+      "player_id": 627,
+      "player": "Barcola",
+      "team_id": 14,
+      "changes": {
+        "status": {
+          "before": "s",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 0,
+          "after": 100
+        },
+        "news": {
+          "before": "Suspended until 19 Dec",
+          "after": ""
+        }
+      }
+    },
+    {
+      "player_id": 462,
+      "player": "Steur",
+      "team_id": 17,
+      "changes": {
+        "status": {
+          "before": "d",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 75,
+          "after": 100
+        },
+        "news": {
+          "before": "Illness - 75% chance of playing",
+          "after": ""
+        }
+      }
+    },
+    {
+      "player_id": 593,
+      "player": "Dedić",
+      "team_id": 17,
+      "changes": {
+        "status": {
+          "before": "s",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 0,
+          "after": 100
+        },
+        "news": {
+          "before": "Suspended until 19 Dec",
+          "after": ""
+        }
+      }
+    }
+  ]
 }
