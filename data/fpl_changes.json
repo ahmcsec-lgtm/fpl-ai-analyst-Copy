@@ -1,64 +1,79 @@
 {
-  "updated_at": "2026-12-13T01:57:29.885401+00:00",
+  "updated_at": "2026-12-13T13:41:18.232408+00:00",
   "changes": [
     {
-      "player_id": 170,
-      "player": "Emegha",
-      "team_id": 6,
+      "player_id": 126,
+      "player": "O'Riley",
+      "team_id": 5,
       "changes": {
+        "status": {
+          "before": "d",
+          "after": "a"
+        },
         "chance_of_playing_next_round": {
           "before": 75,
-          "after": 50
+          "after": 100
         },
         "news": {
-          "before": "Thigh injury - 75% chance of playing",
-          "after": "Hamstring injury - 50% chance of playing"
+          "before": "Ankle injury - 75% chance of playing",
+          "after": ""
         }
       }
     },
     {
-      "player_id": 454,
-      "player": "Elanga",
-      "team_id": 17,
+      "player_id": 536,
+      "player": "Reinildo",
+      "team_id": 20,
       "changes": {
         "status": {
-          "before": "a",
-          "after": "d"
+          "before": "d",
+          "after": "a"
         },
         "chance_of_playing_next_round": {
-          "before": 100,
-          "after": 75
+          "before": 75,
+          "after": 100
         },
         "news": {
-          "before": "",
-          "after": "Illness - 75% chance of playing"
-        },
-        "news_added": {
-          "before": "2026-09-14T20:00:09.505598Z",
-          "after": "2026-12-12T21:00:05.776843Z"
+          "before": "Unspecified injury - 75% chance of playing",
+          "after": ""
         }
       }
     },
     {
-      "player_id": 460,
-      "player": "Willock",
-      "team_id": 17,
+      "player_id": 543,
+      "player": "Diarra",
+      "team_id": 20,
       "changes": {
         "status": {
-          "before": "a",
-          "after": "d"
+          "before": "d",
+          "after": "a"
         },
         "chance_of_playing_next_round": {
-          "before": null,
-          "after": 75
+          "before": 75,
+          "after": 100
         },
         "news": {
-          "before": "",
-          "after": "Illness - 75% chance of playing"
+          "before": "Muscular injury - 75% chance of playing",
+          "after": ""
+        }
+      }
+    },
+    {
+      "player_id": 552,
+      "player": "Brobbey",
+      "team_id": 20,
+      "changes": {
+        "status": {
+          "before": "d",
+          "after": "a"
         },
-        "news_added": {
-          "before": null,
-          "after": "2026-12-12T21:00:05.788155Z"
+        "chance_of_playing_next_round": {
+          "before": 75,
+          "after": 100
+        },
+        "news": {
+          "before": "Muscular injury - 75% chance of playing",
+          "after": ""
         }
       }
     }
