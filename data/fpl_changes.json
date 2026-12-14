@@ -1,180 +1,12 @@
 {
-  "updated_at": "2026-12-13T19:27:43.566790+00:00",
+  "updated_at": "2026-12-14T01:57:42.602836+00:00",
   "changes": [
     {
-      "player_id": 37,
-      "player": "Lindelöf",
-      "team_id": 2,
-      "changes": {
-        "status": {
-          "before": "a",
-          "after": "d"
-        },
-        "chance_of_playing_next_round": {
-          "before": 100,
-          "after": 75
-        },
-        "news": {
-          "before": "",
-          "after": "Hamstring injury - 75% chance of playing"
-        },
-        "news_added": {
-          "before": "2026-11-21T14:30:05.829063Z",
-          "after": "2026-12-13T18:00:05.153898Z"
-        }
-      }
-    },
-    {
-      "player_id": 160,
-      "player": "Garnacho",
-      "team_id": 2,
-      "changes": {
-        "status": {
-          "before": "a",
-          "after": "n"
-        },
-        "chance_of_playing_next_round": {
-          "before": null,
-          "after": 0
-        },
-        "news": {
-          "before": "",
-          "after": "Ineligible to face parent club - Expected back 21 Dec"
-        },
-        "news_added": {
-          "before": null,
-          "after": "2026-12-13T19:00:06.022981Z"
-        }
-      }
-    },
-    {
-      "player_id": 618,
-      "player": "Goretzka",
-      "team_id": 2,
-      "changes": {
-        "status": {
-          "before": "a",
-          "after": "d"
-        },
-        "chance_of_playing_next_round": {
-          "before": 100,
-          "after": 75
-        },
-        "news": {
-          "before": "",
-          "after": "Unspecified injury - 75% chance of playing"
-        },
-        "news_added": {
-          "before": "2026-09-09T09:30:08.229436Z",
-          "after": "2026-12-13T17:00:05.801147Z"
-        }
-      }
-    },
-    {
-      "player_id": 639,
-      "player": "Andrés",
-      "team_id": 5,
-      "changes": {
-        "status": {
-          "before": "s",
-          "after": "a"
-        },
-        "chance_of_playing_next_round": {
-          "before": 0,
-          "after": 100
-        },
-        "news": {
-          "before": "Suspended until 20 Dec",
-          "after": ""
-        }
-      }
-    },
-    {
-      "player_id": 159,
-      "player": "Caicedo",
-      "team_id": 6,
-      "changes": {
-        "status": {
-          "before": "a",
-          "after": "d"
-        },
-        "chance_of_playing_next_round": {
-          "before": 100,
-          "after": 75
-        },
-        "news": {
-          "before": "",
-          "after": "Back injury - 75% chance of playing"
-        },
-        "news_added": {
-          "before": "2026-11-21T16:30:05.451902Z",
-          "after": "2026-12-13T14:00:06.087368Z"
-        }
-      }
-    },
-    {
-      "player_id": 182,
-      "player": "Amenda",
-      "team_id": 7,
-      "changes": {
-        "status": {
-          "before": "d",
-          "after": "a"
-        },
-        "chance_of_playing_next_round": {
-          "before": 75,
-          "after": 100
-        },
-        "news": {
-          "before": "Calf injury - 75% chance of playing",
-          "after": ""
-        }
-      }
-    },
-    {
-      "player_id": 575,
-      "player": "Yirenkyi",
-      "team_id": 7,
-      "changes": {
-        "status": {
-          "before": "d",
-          "after": "a"
-        },
-        "chance_of_playing_next_round": {
-          "before": 75,
-          "after": 100
-        },
-        "news": {
-          "before": "Unspecified injury - 75% chance of playing",
-          "after": ""
-        }
-      }
-    },
-    {
-      "player_id": 643,
-      "player": "Chilwell",
+      "player_id": 207,
+      "player": "Mingueza",
       "team_id": 8,
       "changes": {
         "status": {
-          "before": "d",
-          "after": "a"
-        },
-        "chance_of_playing_next_round": {
-          "before": 75,
-          "after": 100
-        },
-        "news": {
-          "before": "Illness - 75% chance of playing",
-          "after": ""
-        }
-      }
-    },
-    {
-      "player_id": 416,
-      "player": "De Ligt",
-      "team_id": 16,
-      "changes": {
-        "status": {
           "before": "a",
           "after": "d"
         },
@@ -187,111 +19,19 @@
           "after": "Unspecified injury - 75% chance of playing"
         },
         "news_added": {
-          "before": "2026-07-23T12:01:23.690880Z",
-          "after": "2026-12-13T19:00:06.276940Z"
+          "before": "2026-11-21T17:30:05.672662Z",
+          "after": "2026-12-13T21:00:06.471328Z"
         }
       }
     },
     {
-      "player_id": 428,
-      "player": "Cunha",
+      "player_id": 421,
+      "player": "Heaven",
       "team_id": 16,
       "changes": {
-        "status": {
-          "before": "a",
-          "after": "d"
-        },
-        "chance_of_playing_next_round": {
-          "before": null,
-          "after": 75
-        },
-        "news": {
-          "before": "",
-          "after": "Unspecified injury - 75% chance of playing"
-        },
         "news_added": {
-          "before": null,
-          "after": "2026-12-13T19:00:06.308632Z"
-        }
-      }
-    },
-    {
-      "player_id": 429,
-      "player": "Rashford",
-      "team_id": 16,
-      "changes": {
-        "status": {
-          "before": "d",
-          "after": "a"
-        },
-        "chance_of_playing_next_round": {
-          "before": 75,
-          "after": 100
-        },
-        "news": {
-          "before": "Hip injury - 75% chance of playing",
-          "after": ""
-        }
-      }
-    },
-    {
-      "player_id": 432,
-      "player": "Mainoo",
-      "team_id": 16,
-      "changes": {
-        "status": {
-          "before": "d",
-          "after": "a"
-        },
-        "chance_of_playing_next_round": {
-          "before": 75,
-          "after": 100
-        },
-        "news": {
-          "before": "Illness - 75% chance of playing",
-          "after": ""
-        }
-      }
-    },
-    {
-      "player_id": 472,
-      "player": "Murillo",
-      "team_id": 18,
-      "changes": {
-        "status": {
-          "before": "a",
-          "after": "s"
-        },
-        "chance_of_playing_next_round": {
-          "before": 100,
-          "after": 0
-        },
-        "news": {
-          "before": "",
-          "after": "Suspended until 27 Dec"
-        },
-        "news_added": {
-          "before": "2026-07-23T12:01:23.801183Z",
-          "after": "2026-12-13T16:00:05.631403Z"
-        }
-      }
-    },
-    {
-      "player_id": 541,
-      "player": "Meunier",
-      "team_id": 20,
-      "changes": {
-        "status": {
-          "before": "s",
-          "after": "a"
-        },
-        "chance_of_playing_next_round": {
-          "before": 0,
-          "after": 100
-        },
-        "news": {
-          "before": "Suspended until 20 Dec",
-          "after": ""
+          "before": "2026-11-20T17:30:06.088714Z",
+          "after": "2026-12-13T20:30:06.295758Z"
         }
       }
     },
@@ -300,44 +40,9 @@
       "player": "Talbi",
       "team_id": 20,
       "changes": {
-        "status": {
-          "before": "a",
-          "after": "d"
-        },
-        "chance_of_playing_next_round": {
-          "before": null,
-          "after": 75
-        },
         "news": {
-          "before": "",
-          "after": "Thigh injury - 75% chance of playing"
-        },
-        "news_added": {
-          "before": null,
-          "after": "2026-12-13T15:00:06.260755Z"
-        }
-      }
-    },
-    {
-      "player_id": 553,
-      "player": "Isidor",
-      "team_id": 20,
-      "changes": {
-        "status": {
-          "before": "a",
-          "after": "d"
-        },
-        "chance_of_playing_next_round": {
-          "before": 100,
-          "after": 75
-        },
-        "news": {
-          "before": "",
+          "before": "Thigh injury - 75% chance of playing",
           "after": "Hamstring injury - 75% chance of playing"
-        },
-        "news_added": {
-          "before": "2026-10-15T16:30:07.851112Z",
-          "after": "2026-12-13T16:30:05.980255Z"
         }
       }
     }
