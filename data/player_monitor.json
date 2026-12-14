@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-14T01:57:42.602836+00:00",
+  "updated_at": "2026-12-14T19:39:21.193438+00:00",
   "players": {
     "1": {
       "id": 1,
@@ -6380,10 +6380,10 @@
       "first_name": "Joe",
       "second_name": "Gelhardt",
       "web_name": "Gelhardt",
-      "status": "d",
-      "chance_of_playing_next_round": 50,
+      "status": "a",
+      "chance_of_playing_next_round": 100,
       "chance_of_playing_this_round": 50,
-      "news": "Thigh injury - 50% chance of playing",
+      "news": "",
       "news_added": "2026-11-23T12:00:05.467109Z",
       "minutes": 128,
       "starts": 1,

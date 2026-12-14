@@ -1,48 +1,22 @@
 {
-  "updated_at": "2026-12-14T01:57:42.602836+00:00",
+  "updated_at": "2026-12-14T19:39:21.193438+00:00",
   "changes": [
     {
-      "player_id": 207,
-      "player": "Mingueza",
-      "team_id": 8,
+      "player_id": 340,
+      "player": "Gelhardt",
+      "team_id": 11,
       "changes": {
         "status": {
-          "before": "a",
-          "after": "d"
+          "before": "d",
+          "after": "a"
         },
         "chance_of_playing_next_round": {
-          "before": 100,
-          "after": 75
+          "before": 50,
+          "after": 100
         },
         "news": {
-          "before": "",
-          "after": "Unspecified injury - 75% chance of playing"
-        },
-        "news_added": {
-          "before": "2026-11-21T17:30:05.672662Z",
-          "after": "2026-12-13T21:00:06.471328Z"
-        }
-      }
-    },
-    {
-      "player_id": 421,
-      "player": "Heaven",
-      "team_id": 16,
-      "changes": {
-        "news_added": {
-          "before": "2026-11-20T17:30:06.088714Z",
-          "after": "2026-12-13T20:30:06.295758Z"
-        }
-      }
-    },
-    {
-      "player_id": 549,
-      "player": "Talbi",
-      "team_id": 20,
-      "changes": {
-        "news": {
-          "before": "Thigh injury - 75% chance of playing",
-          "after": "Hamstring injury - 75% chance of playing"
+          "before": "Thigh injury - 50% chance of playing",
+          "after": ""
         }
       }
     }
