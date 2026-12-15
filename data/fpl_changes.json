@@ -1,22 +1,95 @@
 {
-  "updated_at": "2026-12-14T19:39:21.193438+00:00",
+  "updated_at": "2026-12-15T01:56:15.818091+00:00",
   "changes": [
     {
-      "player_id": 340,
-      "player": "Gelhardt",
+      "player_id": 295,
+      "player": "McBurnie",
       "team_id": 11,
       "changes": {
         "status": {
-          "before": "d",
-          "after": "a"
+          "before": "a",
+          "after": "d"
         },
         "chance_of_playing_next_round": {
-          "before": 50,
-          "after": 100
+          "before": 100,
+          "after": 75
         },
         "news": {
-          "before": "Thigh injury - 50% chance of playing",
-          "after": ""
+          "before": "",
+          "after": "Thigh injury - 75% chance of playing"
+        },
+        "news_added": {
+          "before": "2026-12-02T21:30:06.230465Z",
+          "after": "2026-12-14T21:30:06.231567Z"
+        }
+      }
+    },
+    {
+      "player_id": 112,
+      "player": "Van Hecke",
+      "team_id": 19,
+      "changes": {
+        "status": {
+          "before": "a",
+          "after": "d"
+        },
+        "chance_of_playing_next_round": {
+          "before": 100,
+          "after": 75
+        },
+        "news": {
+          "before": "",
+          "after": "Illness - 75% chance of playing"
+        },
+        "news_added": {
+          "before": "2026-09-30T16:00:09.552205Z",
+          "after": "2026-12-14T20:30:05.420710Z"
+        }
+      }
+    },
+    {
+      "player_id": 147,
+      "player": "Tosin",
+      "team_id": 19,
+      "changes": {
+        "status": {
+          "before": "a",
+          "after": "d"
+        },
+        "chance_of_playing_next_round": {
+          "before": 100,
+          "after": 75
+        },
+        "news": {
+          "before": "",
+          "after": "Unspecified injury - 75% chance of playing"
+        },
+        "news_added": {
+          "before": "2026-11-20T15:30:06.265590Z",
+          "after": "2026-12-14T21:30:06.083509Z"
+        }
+      }
+    },
+    {
+      "player_id": 455,
+      "player": "Tonali",
+      "team_id": 19,
+      "changes": {
+        "status": {
+          "before": "a",
+          "after": "d"
+        },
+        "chance_of_playing_next_round": {
+          "before": 100,
+          "after": 75
+        },
+        "news": {
+          "before": "",
+          "after": "Unspecified injury - 75% chance of playing"
+        },
+        "news_added": {
+          "before": "2026-11-21T16:30:05.729405Z",
+          "after": "2026-12-14T20:30:05.733564Z"
         }
       }
     }
