@@ -1,49 +1,37 @@
 {
-  "updated_at": "2026-12-15T01:56:15.818091+00:00",
+  "updated_at": "2026-12-15T19:41:27.848206+00:00",
   "changes": [
     {
-      "player_id": 295,
-      "player": "McBurnie",
-      "team_id": 11,
+      "player_id": 363,
+      "player": "Leoni",
+      "team_id": 14,
       "changes": {
-        "status": {
-          "before": "a",
-          "after": "d"
-        },
-        "chance_of_playing_next_round": {
-          "before": 100,
-          "after": 75
-        },
         "news": {
-          "before": "",
-          "after": "Thigh injury - 75% chance of playing"
-        },
-        "news_added": {
-          "before": "2026-12-02T21:30:06.230465Z",
-          "after": "2026-12-14T21:30:06.231567Z"
+          "before": "Knee injury - Unknown return date",
+          "after": "Knee injury - Expected back 30 Dec"
         }
       }
     },
     {
-      "player_id": 112,
-      "player": "Van Hecke",
-      "team_id": 19,
+      "player_id": 374,
+      "player": "Endo",
+      "team_id": 14,
       "changes": {
         "status": {
           "before": "a",
-          "after": "d"
+          "after": "i"
         },
         "chance_of_playing_next_round": {
           "before": 100,
-          "after": 75
+          "after": 0
         },
         "news": {
           "before": "",
-          "after": "Illness - 75% chance of playing"
+          "after": "Muscular injury - Expected back 30 Jan"
         },
         "news_added": {
-          "before": "2026-09-30T16:00:09.552205Z",
-          "after": "2026-12-14T20:30:05.420710Z"
+          "before": "2026-07-23T12:01:23.612529Z",
+          "after": "2026-12-15T15:30:05.386794Z"
         }
       }
     },
@@ -52,44 +40,54 @@
       "player": "Tosin",
       "team_id": 19,
       "changes": {
-        "status": {
-          "before": "a",
-          "after": "d"
-        },
-        "chance_of_playing_next_round": {
-          "before": 100,
-          "after": 75
-        },
         "news": {
-          "before": "",
-          "after": "Unspecified injury - 75% chance of playing"
-        },
-        "news_added": {
-          "before": "2026-11-20T15:30:06.265590Z",
-          "after": "2026-12-14T21:30:06.083509Z"
+          "before": "Unspecified injury - 75% chance of playing",
+          "after": "Calf injury - 75% chance of playing"
         }
       }
     },
     {
-      "player_id": 455,
-      "player": "Tonali",
-      "team_id": 19,
+      "player_id": 532,
+      "player": "Ballard",
+      "team_id": 20,
+      "changes": {
+        "news": {
+          "before": "Hamstring injury - Unknown return date",
+          "after": "Hamstring injury - Expected back 2 Jan"
+        }
+      }
+    },
+    {
+      "player_id": 547,
+      "player": "Mundle",
+      "team_id": 20,
+      "changes": {
+        "news": {
+          "before": "Knee injury - Unknown return date",
+          "after": "Knee injury - Expected back 2 Jan"
+        }
+      }
+    },
+    {
+      "player_id": 673,
+      "player": "Browne",
+      "team_id": 20,
       "changes": {
         "status": {
           "before": "a",
-          "after": "d"
+          "after": "i"
         },
         "chance_of_playing_next_round": {
-          "before": 100,
-          "after": 75
+          "before": null,
+          "after": 0
         },
         "news": {
           "before": "",
-          "after": "Unspecified injury - 75% chance of playing"
+          "after": "Ankle injury - Unknown return date"
         },
         "news_added": {
-          "before": "2026-11-21T16:30:05.729405Z",
-          "after": "2026-12-14T20:30:05.733564Z"
+          "before": null,
+          "after": "2026-12-15T19:00:06.448648Z"
         }
       }
     }
