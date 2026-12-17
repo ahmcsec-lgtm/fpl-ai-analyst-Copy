@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-17T17:56:04.556217+00:00",
+  "updated_at": "2026-12-17T22:07:26.870515+00:00",
   "players": {
     "1": {
       "id": 1,
@@ -6056,11 +6056,11 @@
       "first_name": "Ryan",
       "second_name": "Giles",
       "web_name": "Giles",
-      "status": "a",
-      "chance_of_playing_next_round": 100,
+      "status": "i",
+      "chance_of_playing_next_round": 0,
       "chance_of_playing_this_round": 100,
-      "news": "",
-      "news_added": "2026-12-03T20:00:06.178533Z",
+      "news": "Calf injury - Expected back 26 Dec",
+      "news_added": "2026-12-17T22:00:06.258956Z",
       "minutes": 934,
       "starts": 10,
       "form": "3.6",

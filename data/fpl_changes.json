@@ -1,201 +1,26 @@
 {
-  "updated_at": "2026-12-17T17:56:04.556217+00:00",
+  "updated_at": "2026-12-17T22:07:26.870515+00:00",
   "changes": [
     {
-      "player_id": 159,
-      "player": "Caicedo",
-      "team_id": 6,
-      "changes": {
-        "status": {
-          "before": "d",
-          "after": "a"
-        },
-        "chance_of_playing_next_round": {
-          "before": 75,
-          "after": 100
-        },
-        "news": {
-          "before": "Back injury - 75% chance of playing",
-          "after": ""
-        }
-      }
-    },
-    {
-      "player_id": 165,
-      "player": "João Pedro",
-      "team_id": 6,
-      "changes": {
-        "status": {
-          "before": "i",
-          "after": "d"
-        },
-        "chance_of_playing_next_round": {
-          "before": 0,
-          "after": 75
-        },
-        "news": {
-          "before": "Thigh injury - Unknown return date",
-          "after": "Thigh injury - 75% chance of playing"
-        }
-      }
-    },
-    {
-      "player_id": 170,
-      "player": "Emegha",
-      "team_id": 6,
-      "changes": {
-        "status": {
-          "before": "d",
-          "after": "i"
-        },
-        "chance_of_playing_next_round": {
-          "before": 50,
-          "after": 0
-        },
-        "news": {
-          "before": "Hamstring injury - 50% chance of playing",
-          "after": "Hamstring injury - Unknown return date"
-        }
-      }
-    },
-    {
-      "player_id": 262,
-      "player": "Smith Rowe",
-      "team_id": 10,
-      "changes": {
-        "status": {
-          "before": "i",
-          "after": "d"
-        },
-        "chance_of_playing_next_round": {
-          "before": 0,
-          "after": 75
-        },
-        "news": {
-          "before": "Hip injury - Unknown return date",
-          "after": "Hip injury - 75% chance of playing"
-        }
-      }
-    },
-    {
-      "player_id": 635,
-      "player": "Larsson",
-      "team_id": 10,
-      "changes": {
-        "status": {
-          "before": "i",
-          "after": "d"
-        },
-        "chance_of_playing_next_round": {
-          "before": 0,
-          "after": 75
-        },
-        "news": {
-          "before": "Muscular injury - Expected back 26 Dec",
-          "after": "Muscular injury - 75% chance of playing"
-        }
-      }
-    },
-    {
-      "player_id": 295,
-      "player": "McBurnie",
+      "player_id": 282,
+      "player": "Giles",
       "team_id": 11,
       "changes": {
         "status": {
-          "before": "d",
+          "before": "a",
           "after": "i"
         },
         "chance_of_playing_next_round": {
-          "before": 75,
+          "before": 100,
           "after": 0
         },
         "news": {
-          "before": "Thigh injury - 75% chance of playing",
-          "after": "Thigh injury - Unknown return date"
-        }
-      }
-    },
-    {
-      "player_id": 331,
-      "player": "Gudmundsson",
-      "team_id": 13,
-      "changes": {
-        "status": {
-          "before": "a",
-          "after": "d"
-        },
-        "chance_of_playing_next_round": {
-          "before": 100,
-          "after": 75
-        },
-        "news": {
           "before": "",
-          "after": "Knock - 75% chance of playing"
+          "after": "Calf injury - Expected back 26 Dec"
         },
         "news_added": {
-          "before": "2026-12-02T19:30:06.084503Z",
-          "after": "2026-12-17T15:30:05.729988Z"
-        }
-      }
-    },
-    {
-      "player_id": 332,
-      "player": "Justin",
-      "team_id": 13,
-      "changes": {
-        "status": {
-          "before": "a",
-          "after": "d"
-        },
-        "chance_of_playing_next_round": {
-          "before": null,
-          "after": 75
-        },
-        "news": {
-          "before": "",
-          "after": "Knock - 75% chance of playing"
-        },
-        "news_added": {
-          "before": null,
-          "after": "2026-12-17T15:30:05.741703Z"
-        }
-      }
-    },
-    {
-      "player_id": 346,
-      "player": "Calvert-Lewin",
-      "team_id": 13,
-      "changes": {
-        "status": {
-          "before": "a",
-          "after": "d"
-        },
-        "chance_of_playing_next_round": {
-          "before": 100,
-          "after": 75
-        },
-        "news": {
-          "before": "",
-          "after": "Knock - 75% chance of playing"
-        },
-        "news_added": {
-          "before": "2026-11-05T18:30:07.960444Z",
-          "after": "2026-12-17T15:30:05.764040Z"
-        }
-      }
-    },
-    {
-      "player_id": 553,
-      "player": "Isidor",
-      "team_id": 20,
-      "changes": {
-        "chance_of_playing_next_round": {
-          "before": 50,
-          "after": 75
-        },
-        "news": {
-          "before": "Hamstring injury - 50% chance of playing",
-          "after": "Hamstring injury - 75% chance of playing"
+          "before": "2026-12-03T20:00:06.178533Z",
+          "after": "2026-12-17T22:00:06.258956Z"
         }
       }
     }
