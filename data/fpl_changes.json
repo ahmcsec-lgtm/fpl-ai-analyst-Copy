@@ -1,22 +1,60 @@
 {
-  "updated_at": "2026-12-17T01:13:15.317520+00:00",
+  "updated_at": "2026-12-17T07:14:06.264762+00:00",
   "changes": [
     {
-      "player_id": 207,
-      "player": "Mingueza",
-      "team_id": 8,
+      "player_id": 548,
+      "player": "Rigg",
+      "team_id": 20,
+      "changes": {
+        "status": {
+          "before": "a",
+          "after": "d"
+        },
+        "chance_of_playing_next_round": {
+          "before": null,
+          "after": 75
+        },
+        "news": {
+          "before": "",
+          "after": "Unspecified injury - 75% chance of playing"
+        },
+        "news_added": {
+          "before": null,
+          "after": "2026-12-17T06:00:06.941588Z"
+        }
+      }
+    },
+    {
+      "player_id": 549,
+      "player": "Talbi",
+      "team_id": 20,
       "changes": {
         "status": {
           "before": "d",
-          "after": "a"
+          "after": "i"
         },
         "chance_of_playing_next_round": {
           "before": 75,
-          "after": 100
+          "after": 0
         },
         "news": {
-          "before": "Unspecified injury - 75% chance of playing",
-          "after": ""
+          "before": "Hamstring injury - 75% chance of playing",
+          "after": "Hamstring injury - Expected back 16 Jan"
+        }
+      }
+    },
+    {
+      "player_id": 553,
+      "player": "Isidor",
+      "team_id": 20,
+      "changes": {
+        "chance_of_playing_next_round": {
+          "before": 75,
+          "after": 50
+        },
+        "news": {
+          "before": "Hamstring injury - 75% chance of playing",
+          "after": "Hamstring injury - 50% chance of playing"
         }
       }
     }
