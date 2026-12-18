@@ -1,28 +1,4 @@
 {
-  "updated_at": "2026-12-17T22:07:26.870515+00:00",
-  "changes": [
-    {
-      "player_id": 282,
-      "player": "Giles",
-      "team_id": 11,
-      "changes": {
-        "status": {
-          "before": "a",
-          "after": "i"
-        },
-        "chance_of_playing_next_round": {
-          "before": 100,
-          "after": 0
-        },
-        "news": {
-          "before": "",
-          "after": "Calf injury - Expected back 26 Dec"
-        },
-        "news_added": {
-          "before": "2026-12-03T20:00:06.178533Z",
-          "after": "2026-12-17T22:00:06.258956Z"
-        }
-      }
-    }
-  ]
+  "updated_at": "2026-12-18T05:25:52.484809+00:00",
+  "changes": []
 }
