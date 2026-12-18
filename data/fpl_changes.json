@@ -1,4 +1,58 @@
 {
-  "updated_at": "2026-12-18T05:25:52.484809+00:00",
-  "changes": []
+  "updated_at": "2026-12-18T12:49:28.207242+00:00",
+  "changes": [
+    {
+      "player_id": 406,
+      "player": "Kovačić",
+      "team_id": 15,
+      "changes": {
+        "status": {
+          "before": "d",
+          "after": "i"
+        },
+        "chance_of_playing_next_round": {
+          "before": 75,
+          "after": 0
+        },
+        "news": {
+          "before": "Unspecified injury - 75% chance of playing",
+          "after": "Unspecified injury - Unknown return date"
+        }
+      }
+    },
+    {
+      "player_id": 419,
+      "player": "Martinez",
+      "team_id": 16,
+      "changes": {
+        "chance_of_playing_next_round": {
+          "before": 25,
+          "after": 50
+        },
+        "news": {
+          "before": "Unspecified injury - 25% chance of playing",
+          "after": "Unspecified injury - 50% chance of playing"
+        }
+      }
+    },
+    {
+      "player_id": 542,
+      "player": "E.Le Fée",
+      "team_id": 20,
+      "changes": {
+        "status": {
+          "before": "i",
+          "after": "d"
+        },
+        "chance_of_playing_next_round": {
+          "before": 0,
+          "after": 50
+        },
+        "news": {
+          "before": "Knee injury - Unknown return date",
+          "after": "Knee injury - 50% chance of playing"
+        }
+      }
+    }
+  ]
 }
