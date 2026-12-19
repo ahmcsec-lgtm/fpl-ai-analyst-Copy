@@ -1,5 +1,14 @@
 {
-  "updated_at": "2026-12-09T19:21:09.692258+00:00",
+  "updated_at": "2026-12-19T12:12:24.256138+00:00",
   "status": "review_only",
-  "candidates": []
+  "candidates": [
+    {
+      "player_id": 558,
+      "title": "Xaver Schlager: ‘We train our body every day but we should also train our mind’",
+      "url": "https://www.theguardian.com/football/2026/dec/19/xaver-schlager-interview-nottingham-forest-football",
+      "published_at": "2026-12-19T08:00:32+00:00",
+      "verification": "unverified_candidate",
+      "note": "Headline alone must NOT affect xP or availability"
+    }
+  ]
 }

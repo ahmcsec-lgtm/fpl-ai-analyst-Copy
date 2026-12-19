@@ -1,4 +1,76 @@
 {
-  "updated_at": "2026-12-19T05:15:28.917655+00:00",
-  "changes": []
+  "updated_at": "2026-12-19T12:12:24.256138+00:00",
+  "changes": [
+    {
+      "player_id": 90,
+      "player": "Hickey",
+      "team_id": 4,
+      "changes": {
+        "news": {
+          "before": "Hamstring injury - Expected back 19 Dec",
+          "after": "Hamstring injury - Unknown return date"
+        }
+      }
+    },
+    {
+      "player_id": 93,
+      "player": "Schuster",
+      "team_id": 4,
+      "changes": {
+        "news": {
+          "before": "Knock - Unknown return date",
+          "after": "Ankle injury - Unknown return date"
+        }
+      }
+    },
+    {
+      "player_id": 108,
+      "player": "Wilson",
+      "team_id": 4,
+      "changes": {
+        "news": {
+          "before": "Ankle injury - Expected back 19 Dec",
+          "after": "Hamstring injury - Unknown return date"
+        }
+      }
+    },
+    {
+      "player_id": 454,
+      "player": "Elanga",
+      "team_id": 17,
+      "changes": {
+        "status": {
+          "before": "d",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 75,
+          "after": 100
+        },
+        "news": {
+          "before": "Illness - 75% chance of playing",
+          "after": ""
+        }
+      }
+    },
+    {
+      "player_id": 460,
+      "player": "Willock",
+      "team_id": 17,
+      "changes": {
+        "status": {
+          "before": "d",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 75,
+          "after": 100
+        },
+        "news": {
+          "before": "Illness - 75% chance of playing",
+          "after": ""
+        }
+      }
+    }
+  ]
 }
