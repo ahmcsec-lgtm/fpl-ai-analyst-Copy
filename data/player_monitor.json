@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-18T22:00:20.918591+00:00",
+  "updated_at": "2026-12-19T05:15:28.917655+00:00",
   "players": {
     "1": {
       "id": 1,
@@ -900,7 +900,7 @@
       "form": "4.8",
       "expected_goals": "2.67",
       "expected_assists": "1.98",
-      "now_cost": 63
+      "now_cost": 62
     },
     "54": {
       "id": 54,
@@ -1602,7 +1602,7 @@
       "form": "3.8",
       "expected_goals": "6.07",
       "expected_assists": "1.38",
-      "now_cost": 67
+      "now_cost": 68
     },
     "80": {
       "id": 80,
@@ -2106,7 +2106,7 @@
       "form": "2.2",
       "expected_goals": "5.90",
       "expected_assists": "1.30",
-      "now_cost": 77
+      "now_cost": 78
     },
     "107": {
       "id": 107,
@@ -2484,7 +2484,7 @@
       "form": "4.4",
       "expected_goals": "4.51",
       "expected_assists": "3.64",
-      "now_cost": 63
+      "now_cost": 64
     },
     "125": {
       "id": 125,
@@ -2754,7 +2754,7 @@
       "form": "3.8",
       "expected_goals": "1.58",
       "expected_assists": "0.43",
-      "now_cost": 55
+      "now_cost": 56
     },
     "594": {
       "id": 594,
@@ -5616,7 +5616,7 @@
       "form": "2.2",
       "expected_goals": "2.38",
       "expected_assists": "1.39",
-      "now_cost": 52
+      "now_cost": 51
     },
     "269": {
       "id": 269,
@@ -7488,7 +7488,7 @@
       "form": "4.2",
       "expected_goals": "1.40",
       "expected_assists": "0.71",
-      "now_cost": 57
+      "now_cost": 56
     },
     "337": {
       "id": 337,
@@ -7974,7 +7974,7 @@
       "form": "2.6",
       "expected_goals": "0.75",
       "expected_assists": "0.52",
-      "now_cost": 65
+      "now_cost": 64
     },
     "357": {
       "id": 357,
@@ -8766,7 +8766,7 @@
       "form": "0.0",
       "expected_goals": "0.17",
       "expected_assists": "0.03",
-      "now_cost": 43
+      "now_cost": 42
     },
     "396": {
       "id": 396,
@@ -9306,7 +9306,7 @@
       "form": "1.4",
       "expected_goals": "0.37",
       "expected_assists": "1.15",
-      "now_cost": 47
+      "now_cost": 46
     },
     "418": {
       "id": 418,
@@ -10962,7 +10962,7 @@
       "form": "3.0",
       "expected_goals": "1.81",
       "expected_assists": "0.90",
-      "now_cost": 53
+      "now_cost": 52
     },
     "147": {
       "id": 147,
