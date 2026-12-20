@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-20T05:04:14.437830+00:00",
+  "updated_at": "2026-12-20T12:20:26.056448+00:00",
   "players": {
     "1": {
       "id": 1,
@@ -8386,7 +8386,7 @@
       "minutes": 1229,
       "starts": 15,
       "form": "2.5",
-      "expected_goals": "8.21",
+      "expected_goals": "8.16",
       "expected_assists": "0.65",
       "now_cost": 92
     },
@@ -11031,7 +11031,7 @@
       "news_added": "2026-12-14T20:30:05.733564Z",
       "minutes": 1237,
       "starts": 14,
-      "form": "1.8",
+      "form": "1.7",
       "expected_goals": "1.45",
       "expected_assists": "1.97",
       "now_cost": 52
@@ -11392,7 +11392,7 @@
       "minutes": 565,
       "starts": 7,
       "form": "5.2",
-      "expected_goals": "2.08",
+      "expected_goals": "1.95",
       "expected_assists": "1.10",
       "now_cost": 62
     },
@@ -11590,7 +11590,7 @@
       "minutes": 908,
       "starts": 10,
       "form": "2.5",
-      "expected_goals": "4.40",
+      "expected_goals": "4.39",
       "expected_assists": "0.37",
       "now_cost": 58
     },

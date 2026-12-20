@@ -1,28 +1,4 @@
 {
-  "updated_at": "2026-12-20T05:04:14.437830+00:00",
-  "changes": [
-    {
-      "player_id": 593,
-      "player": "Dedić",
-      "team_id": 17,
-      "changes": {
-        "status": {
-          "before": "a",
-          "after": "d"
-        },
-        "chance_of_playing_next_round": {
-          "before": 100,
-          "after": 75
-        },
-        "news": {
-          "before": "",
-          "after": "Hamstring injury - 75% chance of playing"
-        },
-        "news_added": {
-          "before": "2026-12-06T15:00:05.854343Z",
-          "after": "2026-12-19T21:30:07.421023Z"
-        }
-      }
-    }
-  ]
+  "updated_at": "2026-12-20T12:20:26.056448+00:00",
+  "changes": []
 }
