@@ -1,4 +1,39 @@
 {
-  "updated_at": "2026-12-21T05:42:55.542775+00:00",
-  "changes": []
+  "updated_at": "2026-12-21T15:27:02.385323+00:00",
+  "changes": [
+    {
+      "player_id": 305,
+      "player": "Davis",
+      "team_id": 12,
+      "changes": {
+        "news": {
+          "before": "Unspecified injury - 75% chance of playing",
+          "after": "Illness - 75% chance of playing"
+        }
+      }
+    },
+    {
+      "player_id": 318,
+      "player": "Philogene",
+      "team_id": 12,
+      "changes": {
+        "status": {
+          "before": "a",
+          "after": "d"
+        },
+        "chance_of_playing_next_round": {
+          "before": 100,
+          "after": 75
+        },
+        "news": {
+          "before": "",
+          "after": "Illness - 75% chance of playing"
+        },
+        "news_added": {
+          "before": "2026-08-25T11:30:07.532993Z",
+          "after": "2026-12-21T10:30:07.302825Z"
+        }
+      }
+    }
+  ]
 }
