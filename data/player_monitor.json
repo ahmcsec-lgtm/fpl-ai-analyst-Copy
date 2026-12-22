@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-22T00:38:34.069276+00:00",
+  "updated_at": "2026-12-22T14:04:49.096964+00:00",
   "players": {
     "1": {
       "id": 1,
@@ -880,7 +880,7 @@
       "minutes": 663,
       "starts": 8,
       "form": "8.4",
-      "expected_goals": "2.74",
+      "expected_goals": "2.57",
       "expected_assists": "0.21",
       "now_cost": 50
     },
@@ -899,7 +899,7 @@
       "starts": 12,
       "form": "6.8",
       "expected_goals": "2.69",
-      "expected_assists": "2.29",
+      "expected_assists": "2.16",
       "now_cost": 62
     },
     "54": {
@@ -988,8 +988,8 @@
       "minutes": 1185,
       "starts": 15,
       "form": "5.4",
-      "expected_goals": "6.58",
-      "expected_assists": "1.42",
+      "expected_goals": "6.60",
+      "expected_assists": "1.39",
       "now_cost": 71
     },
     "582": {
@@ -2932,7 +2932,7 @@
       "minutes": 1420,
       "starts": 16,
       "form": "3.8",
-      "expected_goals": "4.03",
+      "expected_goals": "4.02",
       "expected_assists": "2.23",
       "now_cost": 80
     },
@@ -2968,7 +2968,7 @@
       "minutes": 400,
       "starts": 4,
       "form": "1.4",
-      "expected_goals": "0.59",
+      "expected_goals": "0.67",
       "expected_assists": "0.20",
       "now_cost": 57
     },
@@ -3130,7 +3130,7 @@
       "minutes": 1230,
       "starts": 14,
       "form": "3.6",
-      "expected_goals": "1.71",
+      "expected_goals": "1.69",
       "expected_assists": "0.37",
       "now_cost": 48
     },
@@ -3202,7 +3202,7 @@
       "minutes": 1348,
       "starts": 15,
       "form": "3.4",
-      "expected_goals": "3.64",
+      "expected_goals": "3.65",
       "expected_assists": "1.90",
       "now_cost": 95
     },
@@ -3220,8 +3220,8 @@
       "minutes": 1206,
       "starts": 14,
       "form": "6.2",
-      "expected_goals": "2.19",
-      "expected_assists": "2.85",
+      "expected_goals": "2.28",
+      "expected_assists": "2.86",
       "now_cost": 66
     },
     "157": {
@@ -3238,7 +3238,7 @@
       "minutes": 380,
       "starts": 3,
       "form": "4.0",
-      "expected_goals": "0.78",
+      "expected_goals": "0.83",
       "expected_assists": "0.94",
       "now_cost": 63
     },
@@ -3346,7 +3346,7 @@
       "minutes": 549,
       "starts": 6,
       "form": "0.2",
-      "expected_goals": "3.09",
+      "expected_goals": "3.08",
       "expected_assists": "0.31",
       "now_cost": 75
     },
@@ -3472,7 +3472,7 @@
       "minutes": 141,
       "starts": 1,
       "form": "1.0",
-      "expected_goals": "0.75",
+      "expected_goals": "0.87",
       "expected_assists": "0.30",
       "now_cost": 53
     },
