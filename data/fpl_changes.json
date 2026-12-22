@@ -1,21 +1,75 @@
 {
-  "updated_at": "2026-12-21T15:27:02.385323+00:00",
+  "updated_at": "2026-12-22T00:38:34.069276+00:00",
   "changes": [
     {
-      "player_id": 305,
-      "player": "Davis",
-      "team_id": 12,
+      "player_id": 54,
+      "player": "Gomes",
+      "team_id": 2,
       "changes": {
+        "status": {
+          "before": "a",
+          "after": "s"
+        },
+        "chance_of_playing_next_round": {
+          "before": 100,
+          "after": 0
+        },
         "news": {
-          "before": "Unspecified injury - 75% chance of playing",
-          "after": "Illness - 75% chance of playing"
+          "before": "",
+          "after": "Suspended until 2 Jan"
+        },
+        "news_added": {
+          "before": "2026-09-16T19:30:08.742410Z",
+          "after": "2026-12-21T21:30:05.731548Z"
         }
       }
     },
     {
-      "player_id": 318,
-      "player": "Philogene",
-      "team_id": 12,
+      "player_id": 160,
+      "player": "Garnacho",
+      "team_id": 2,
+      "changes": {
+        "status": {
+          "before": "n",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 0,
+          "after": 100
+        },
+        "news": {
+          "before": "Ineligible to face parent club - Expected back 21 Dec",
+          "after": ""
+        }
+      }
+    },
+    {
+      "player_id": 149,
+      "player": "Colwill",
+      "team_id": 6,
+      "changes": {
+        "status": {
+          "before": "a",
+          "after": "s"
+        },
+        "chance_of_playing_next_round": {
+          "before": null,
+          "after": 0
+        },
+        "news": {
+          "before": "",
+          "after": "Suspended until 30 Dec"
+        },
+        "news_added": {
+          "before": null,
+          "after": "2026-12-21T21:00:06.900717Z"
+        }
+      }
+    },
+    {
+      "player_id": 158,
+      "player": "Gittens",
+      "team_id": 6,
       "changes": {
         "status": {
           "before": "a",
@@ -27,11 +81,30 @@
         },
         "news": {
           "before": "",
-          "after": "Illness - 75% chance of playing"
+          "after": "Unspecified injury - 75% chance of playing"
         },
         "news_added": {
-          "before": "2026-08-25T11:30:07.532993Z",
-          "after": "2026-12-21T10:30:07.302825Z"
+          "before": "2026-09-26T05:30:09.245832Z",
+          "after": "2026-12-21T19:00:07.036652Z"
+        }
+      }
+    },
+    {
+      "player_id": 165,
+      "player": "João Pedro",
+      "team_id": 6,
+      "changes": {
+        "status": {
+          "before": "d",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 75,
+          "after": 100
+        },
+        "news": {
+          "before": "Thigh injury - 75% chance of playing",
+          "after": ""
         }
       }
     }
