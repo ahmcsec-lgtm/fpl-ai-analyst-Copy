@@ -1,4 +1,77 @@
 {
-  "updated_at": "2026-12-23T06:03:03.599996+00:00",
-  "changes": []
+  "updated_at": "2026-12-23T13:51:59.669652+00:00",
+  "changes": [
+    {
+      "player_id": 280,
+      "player": "Coyle",
+      "team_id": 11,
+      "changes": {
+        "status": {
+          "before": "a",
+          "after": "i"
+        },
+        "chance_of_playing_next_round": {
+          "before": 100,
+          "after": 0
+        },
+        "news": {
+          "before": "",
+          "after": "Concussion - Expected back 29 Dec"
+        },
+        "news_added": {
+          "before": "2026-11-29T22:30:05.487081Z",
+          "after": "2026-12-23T12:00:06.636171Z"
+        }
+      }
+    },
+    {
+      "player_id": 282,
+      "player": "Giles",
+      "team_id": 11,
+      "changes": {
+        "status": {
+          "before": "i",
+          "after": "d"
+        },
+        "chance_of_playing_next_round": {
+          "before": 0,
+          "after": 50
+        },
+        "news": {
+          "before": "Calf injury - Expected back 26 Dec",
+          "after": "Calf injury - 50% chance of playing"
+        }
+      }
+    },
+    {
+      "player_id": 147,
+      "player": "Tosin",
+      "team_id": 19,
+      "changes": {
+        "news": {
+          "before": "Calf injury - Unknown return date",
+          "after": "Calf injury - Expected back 6 Jan"
+        }
+      }
+    },
+    {
+      "player_id": 601,
+      "player": "Williams-Barnett",
+      "team_id": 19,
+      "changes": {
+        "status": {
+          "before": "i",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 0,
+          "after": 100
+        },
+        "news": {
+          "before": "Fatigue - Expected back 26 Dec",
+          "after": ""
+        }
+      }
+    }
+  ]
 }
