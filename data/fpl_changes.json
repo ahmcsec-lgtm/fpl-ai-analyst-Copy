@@ -1,4 +1,81 @@
 {
-  "updated_at": "2026-12-24T06:08:22.807856+00:00",
-  "changes": []
+  "updated_at": "2026-12-24T22:57:20.407333+00:00",
+  "changes": [
+    {
+      "player_id": 262,
+      "player": "Smith Rowe",
+      "team_id": 10,
+      "changes": {
+        "status": {
+          "before": "d",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 75,
+          "after": 100
+        },
+        "news": {
+          "before": "Hip injury - 75% chance of playing",
+          "after": ""
+        }
+      }
+    },
+    {
+      "player_id": 635,
+      "player": "Larsson",
+      "team_id": 10,
+      "changes": {
+        "status": {
+          "before": "d",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 75,
+          "after": 100
+        },
+        "news": {
+          "before": "Muscular injury - 75% chance of playing",
+          "after": ""
+        }
+      }
+    },
+    {
+      "player_id": 305,
+      "player": "Davis",
+      "team_id": 12,
+      "changes": {
+        "status": {
+          "before": "d",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 75,
+          "after": 100
+        },
+        "news": {
+          "before": "Illness - 75% chance of playing",
+          "after": ""
+        }
+      }
+    },
+    {
+      "player_id": 318,
+      "player": "Philogene",
+      "team_id": 12,
+      "changes": {
+        "status": {
+          "before": "d",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 75,
+          "after": 100
+        },
+        "news": {
+          "before": "Illness - 75% chance of playing",
+          "after": ""
+        }
+      }
+    }
+  ]
 }
