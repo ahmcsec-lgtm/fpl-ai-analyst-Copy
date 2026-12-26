@@ -1,4 +1,66 @@
 {
-  "updated_at": "2026-12-26T05:55:38.599149+00:00",
-  "changes": []
+  "updated_at": "2026-12-26T13:07:25.103332+00:00",
+  "changes": [
+    {
+      "player_id": 52,
+      "player": "Alysson",
+      "team_id": 2,
+      "changes": {
+        "status": {
+          "before": "a",
+          "after": "d"
+        },
+        "chance_of_playing_next_round": {
+          "before": 100,
+          "after": 75
+        },
+        "news": {
+          "before": "",
+          "after": "Unspecified injury - 75% chance of playing"
+        },
+        "news_added": {
+          "before": "2026-09-19T11:30:09.355376Z",
+          "after": "2026-12-26T12:00:06.193144Z"
+        }
+      }
+    },
+    {
+      "player_id": 336,
+      "player": "Okafor",
+      "team_id": 13,
+      "changes": {
+        "status": {
+          "before": "d",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 50,
+          "after": 100
+        },
+        "news": {
+          "before": "Thigh injury - 50% chance of playing",
+          "after": ""
+        }
+      }
+    },
+    {
+      "player_id": 648,
+      "player": "Bahoya",
+      "team_id": 13,
+      "changes": {
+        "status": {
+          "before": "d",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 75,
+          "after": 100
+        },
+        "news": {
+          "before": "Groin injury - 75% chance of playing",
+          "after": ""
+        }
+      }
+    }
+  ]
 }
