@@ -1,12 +1,20 @@
 {
-  "updated_at": "2026-12-24T13:55:23.747865+00:00",
+  "updated_at": "2026-12-26T21:51:33.582842+00:00",
   "status": "review_only",
   "candidates": [
     {
-      "player_id": 367,
-      "title": "Cody Gakpo divides opinion but he is an effective player for Liverpool",
-      "url": "https://www.theguardian.com/football/2026/dec/23/cody-gakpo-liverpool-spurs-forward-player",
-      "published_at": "2026-12-23T19:00:40+00:00",
+      "player_id": 277,
+      "title": "Andoni Iraola left fuming as John Egan earns Hull point with controversial goal",
+      "url": "https://www.theguardian.com/football/2026/dec/26/hull-liverpool-premier-league-match-report",
+      "published_at": "2026-12-26T19:41:09+00:00",
+      "verification": "unverified_candidate",
+      "note": "Headline alone must NOT affect xP or availability"
+    },
+    {
+      "player_id": 123,
+      "title": "Jack Hinshelwood double keeps Brighton riding high and Fulham in tailspin",
+      "url": "https://www.theguardian.com/football/2026/dec/26/fulham-brighton-premier-league-match-report",
+      "published_at": "2026-12-26T17:13:45+00:00",
       "verification": "unverified_candidate",
       "note": "Headline alone must NOT affect xP or availability"
     }
