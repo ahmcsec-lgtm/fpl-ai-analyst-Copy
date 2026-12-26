@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-25T06:03:24.931369+00:00",
+  "updated_at": "2026-12-26T05:55:38.599149+00:00",
   "players": {
     "1": {
       "id": 1,
@@ -720,7 +720,7 @@
       "form": "2.6",
       "expected_goals": "2.15",
       "expected_assists": "1.80",
-      "now_cost": 57
+      "now_cost": 56
     },
     "44": {
       "id": 44,
@@ -1926,7 +1926,7 @@
       "form": "2.0",
       "expected_goals": "3.82",
       "expected_assists": "0.78",
-      "now_cost": 58
+      "now_cost": 57
     },
     "95": {
       "id": 95,
@@ -4104,7 +4104,7 @@
       "form": "0.0",
       "expected_goals": "2.90",
       "expected_assists": "0.05",
-      "now_cost": 54
+      "now_cost": 53
     },
     "575": {
       "id": 575,
@@ -8658,7 +8658,7 @@
       "form": "3.2",
       "expected_goals": "0.95",
       "expected_assists": "0.93",
-      "now_cost": 59
+      "now_cost": 58
     },
     "389": {
       "id": 389,
@@ -10026,7 +10026,7 @@
       "form": "2.4",
       "expected_goals": "1.21",
       "expected_assists": "0.87",
-      "now_cost": 60
+      "now_cost": 59
     },
     "456": {
       "id": 456,
