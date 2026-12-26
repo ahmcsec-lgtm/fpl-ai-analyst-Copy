@@ -1,7 +1,7 @@
 {
   "schema": "v81-lag2-single-gw-1",
-  "version": "20261125T202723425626Z",
-  "trained_utc": "2026-11-25T20:27:23.984315+00:00",
+  "version": "20261226T063956984681Z",
+  "trained_utc": "2026-12-26T06:39:57.369068+00:00",
   "features": [
     "position",
     "history_count",
