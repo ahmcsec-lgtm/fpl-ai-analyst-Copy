@@ -1,79 +1,171 @@
 {
-  "updated_at": "2026-12-27T13:20:45.118956+00:00",
+  "updated_at": "2026-12-27T22:18:23.640481+00:00",
   "changes": [
     {
-      "player_id": 158,
-      "player": "Gittens",
+      "player_id": 149,
+      "player": "Colwill",
       "team_id": 6,
       "changes": {
         "status": {
-          "before": "d",
+          "before": "s",
           "after": "a"
         },
         "chance_of_playing_next_round": {
-          "before": 75,
+          "before": 0,
           "after": 100
         },
         "news": {
-          "before": "Unspecified injury - 75% chance of playing",
+          "before": "Suspended until 30 Dec",
           "after": ""
         }
       }
     },
     {
-      "player_id": 183,
-      "player": "Rudoni",
-      "team_id": 7,
-      "changes": {
-        "status": {
-          "before": "d",
-          "after": "a"
-        },
-        "chance_of_playing_next_round": {
-          "before": 75,
-          "after": 100
-        },
-        "news": {
-          "before": "Shoulder injury - 75% chance of playing",
-          "after": ""
-        }
-      }
-    },
-    {
-      "player_id": 416,
-      "player": "De Ligt",
-      "team_id": 16,
-      "changes": {
-        "chance_of_playing_next_round": {
-          "before": 75,
-          "after": 25
-        },
-        "news": {
-          "before": "Unspecified injury - 75% chance of playing",
-          "after": "Unspecified injury - 25% chance of playing"
-        }
-      }
-    },
-    {
-      "player_id": 445,
-      "player": "Thiaw",
-      "team_id": 17,
+      "player_id": 165,
+      "player": "João Pedro",
+      "team_id": 6,
       "changes": {
         "status": {
           "before": "a",
           "after": "d"
         },
         "chance_of_playing_next_round": {
-          "before": null,
+          "before": 100,
           "after": 75
         },
         "news": {
           "before": "",
-          "after": "Head injury - 75% chance of playing"
+          "after": "Knee injury - 75% chance of playing"
         },
         "news_added": {
-          "before": null,
-          "after": "2026-12-27T08:30:06.152378Z"
+          "before": "2026-10-24T16:30:09.687729Z",
+          "after": "2026-12-27T15:30:06.955008Z"
+        }
+      }
+    },
+    {
+      "player_id": 575,
+      "player": "Yirenkyi",
+      "team_id": 7,
+      "changes": {
+        "status": {
+          "before": "a",
+          "after": "s"
+        },
+        "chance_of_playing_next_round": {
+          "before": 100,
+          "after": 0
+        },
+        "news": {
+          "before": "",
+          "after": "Suspended until 2 Jan"
+        },
+        "news_added": {
+          "before": "2026-11-19T19:00:05.972580Z",
+          "after": "2026-12-27T16:00:07.032676Z"
+        }
+      }
+    },
+    {
+      "player_id": 204,
+      "player": "Mitchell",
+      "team_id": 8,
+      "changes": {
+        "status": {
+          "before": "d",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 50,
+          "after": 100
+        },
+        "news": {
+          "before": "Knee injury - 50% chance of playing",
+          "after": ""
+        }
+      }
+    },
+    {
+      "player_id": 222,
+      "player": "Strand Larsen",
+      "team_id": 8,
+      "changes": {
+        "status": {
+          "before": "d",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 75,
+          "after": 100
+        },
+        "news": {
+          "before": "Ankle injury - 75% chance of playing",
+          "after": ""
+        }
+      }
+    },
+    {
+      "player_id": 415,
+      "player": "Dorgu",
+      "team_id": 16,
+      "changes": {
+        "status": {
+          "before": "a",
+          "after": "d"
+        },
+        "chance_of_playing_next_round": {
+          "before": 100,
+          "after": 75
+        },
+        "news": {
+          "before": "",
+          "after": "Knock - 75% chance of playing"
+        },
+        "news_added": {
+          "before": "2026-11-14T10:00:05.646862Z",
+          "after": "2026-12-27T20:30:06.417195Z"
+        }
+      }
+    },
+    {
+      "player_id": 428,
+      "player": "Cunha",
+      "team_id": 16,
+      "changes": {
+        "status": {
+          "before": "a",
+          "after": "d"
+        },
+        "chance_of_playing_next_round": {
+          "before": 100,
+          "after": 75
+        },
+        "news": {
+          "before": "",
+          "after": "Unspecified injury - 75% chance of playing"
+        },
+        "news_added": {
+          "before": "2026-12-13T19:00:06.308632Z",
+          "after": "2026-12-27T16:30:06.882567Z"
+        }
+      }
+    },
+    {
+      "player_id": 486,
+      "player": "McAtee",
+      "team_id": 18,
+      "changes": {
+        "status": {
+          "before": "d",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 75,
+          "after": 100
+        },
+        "news": {
+          "before": "Hamstring injury - 75% chance of playing",
+          "after": ""
         }
       }
     }
