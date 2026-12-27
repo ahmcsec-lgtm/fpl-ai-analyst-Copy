@@ -1,45 +1,79 @@
 {
-  "updated_at": "2026-12-27T05:47:53.756376+00:00",
+  "updated_at": "2026-12-27T13:20:45.118956+00:00",
   "changes": [
     {
-      "player_id": 238,
-      "player": "Grealish",
-      "team_id": 9,
+      "player_id": 158,
+      "player": "Gittens",
+      "team_id": 6,
       "changes": {
         "status": {
-          "before": "a",
-          "after": "n"
+          "before": "d",
+          "after": "a"
         },
         "chance_of_playing_next_round": {
-          "before": 100,
-          "after": 0
+          "before": 75,
+          "after": 100
         },
         "news": {
-          "before": "",
-          "after": "Ineligible to face parent club - Expected back 1 Jan"
-        },
-        "news_added": {
-          "before": "2026-10-24T14:30:09.610430Z",
-          "after": "2026-12-26T22:30:05.992933Z"
+          "before": "Unspecified injury - 75% chance of playing",
+          "after": ""
         }
       }
     },
     {
-      "player_id": 464,
-      "player": "Wissa",
-      "team_id": 17,
+      "player_id": 183,
+      "player": "Rudoni",
+      "team_id": 7,
       "changes": {
         "status": {
-          "before": "s",
+          "before": "d",
           "after": "a"
         },
         "chance_of_playing_next_round": {
-          "before": 0,
+          "before": 75,
           "after": 100
         },
         "news": {
-          "before": "Suspended until 30 Dec",
+          "before": "Shoulder injury - 75% chance of playing",
           "after": ""
+        }
+      }
+    },
+    {
+      "player_id": 416,
+      "player": "De Ligt",
+      "team_id": 16,
+      "changes": {
+        "chance_of_playing_next_round": {
+          "before": 75,
+          "after": 25
+        },
+        "news": {
+          "before": "Unspecified injury - 75% chance of playing",
+          "after": "Unspecified injury - 25% chance of playing"
+        }
+      }
+    },
+    {
+      "player_id": 445,
+      "player": "Thiaw",
+      "team_id": 17,
+      "changes": {
+        "status": {
+          "before": "a",
+          "after": "d"
+        },
+        "chance_of_playing_next_round": {
+          "before": null,
+          "after": 75
+        },
+        "news": {
+          "before": "",
+          "after": "Head injury - 75% chance of playing"
+        },
+        "news_added": {
+          "before": null,
+          "after": "2026-12-27T08:30:06.152378Z"
         }
       }
     }
