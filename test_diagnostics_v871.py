@@ -54,6 +54,11 @@ class DiagnosticsTests(unittest.TestCase):
         return {'seasons': {'2026-27': {'live': live or copy.deepcopy(empty), 'replay': replay or copy.deepcopy(empty)}}}
     def test_missing_report(self):
         self.assertIn('Collecting data', ' '.join(self.render(None).messages))
+    def test_reference_squad_limit_is_explicit(self):
+        messages = ' '.join(self.render(self.report()).messages)
+        self.assertIn('hypothetical squad', messages)
+        self.assertIn('not your personal FPL team', messages)
+        self.assertIn('reconstructs appearance inputs', messages)
     def test_empty_seasons(self):
         self.assertIn('No frozen decisions', ' '.join(self.render({'seasons': {}}).messages))
     def test_empty_live(self):
