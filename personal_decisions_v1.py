@@ -24,6 +24,39 @@ def _unique_ids(values, label: str) -> list[int]:
     return ids
 
 
+def _validate_path_squads(paths: dict, starting_ids: list[int]) -> None:
+    """Ensure every frozen weekly lineup matches the squad after that week's moves."""
+    for name, rows in paths.items():
+        current = set(starting_ids)
+        previous_gw = 0
+        for row in rows:
+            gw = int(row["gw"])
+            if gw <= previous_gw:
+                raise ValueError(f"{name} path Gameweeks must be strictly increasing.")
+            previous_gw = gw
+            seen_out, seen_in = set(), set()
+            for move in row.get("moves", []):
+                outgoing, incoming = int(move["out"]), int(move["in"])
+                if outgoing in seen_out or incoming in seen_in:
+                    raise ValueError(f"{name} path contains conflicting transfers in one Gameweek.")
+                if outgoing not in current or incoming in current:
+                    raise ValueError(f"{name} path transfers do not match the squad carried from the prior Gameweek.")
+                seen_out.add(outgoing)
+                seen_in.add(incoming)
+                current.remove(outgoing)
+                current.add(incoming)
+            lineup = set(int(pid) for pid in row.get("xi", [])) | set(
+                int(pid) for pid in row.get("bench", [])
+            )
+            if len(lineup) != 15 or lineup != current:
+                raise ValueError(
+                    f"{name} path GW{gw} lineup does not match the squad after its recorded transfers."
+                )
+            hits = int(row.get("hits", 0))
+            if hits < 0 or hits % 4:
+                raise ValueError(f"{name} path GW{gw} has an invalid transfer-hit cost.")
+
+
 def build_snapshot(*, team_id: int, season: str, gw: int, deadline_utc: str,
                    squad: list[dict], bank: int, free_transfers: int,
                    strategy: str, horizon: int, allow_hits: bool,
@@ -42,6 +75,7 @@ def build_snapshot(*, team_id: int, season: str, gw: int, deadline_utc: str,
     paths = advice["decision_audit"].get("paths") or {}
     if not {"auto", "best_roll", "no_transfers"}.issubset(paths):
         raise ValueError("Decision audit is missing the recommended or roll comparison paths.")
+    _validate_path_squads(paths, squad_ids)
 
     involved = set(squad_ids)
     for path in paths.values():
@@ -173,4 +207,5 @@ def validate_snapshot(snapshot: dict) -> dict:
         raise ValueError("Snapshot contains duplicate starting-squad players.")
     if not {"auto", "best_roll", "no_transfers"}.issubset(snapshot.get("paths", {})):
         raise ValueError("Snapshot is missing required comparison paths.")
+    _validate_path_squads(snapshot["paths"], [int(p["id"]) for p in snapshot["squad"]])
     return snapshot
