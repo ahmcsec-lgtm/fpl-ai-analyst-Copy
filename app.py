@@ -2785,7 +2785,6 @@ elif page == "Smart Transfers":
                             if snapshot_data["season"] != season_id:
                                 st.warning(f"{uploaded_snapshot.name}: season does not match the current FPL season.")
                                 continue
-                            event_lookup = {int(e["id"]): e for e in events}
                             requested_gws = sorted({
                                 int(row["gw"])
                                 for path_rows in snapshot_data["paths"].values()
