@@ -2686,6 +2686,19 @@ elif page == "Smart Transfers":
                             st.write(f"GW {week['gw']} · {moves} · {week['hits']} hit pts · "
                                      f"{ft_before_week} FT before → {ft_after_week} FT next GW · "
                                      f"Bank {money(week['bank'])}")
+                        # Expose the existing ranking components so users can compare
+                        # projected points with the model's non-points trade-offs.
+                        score_parts = []
+                        if plan.get("decision_score") is not None:
+                            score_parts.append(f"Decision score {float(plan['decision_score']):+.2f}")
+                        if plan.get("future_ft_option_value") is not None:
+                            score_parts.append(f"Future FT flexibility {float(plan['future_ft_option_value']):.2f}")
+                        if plan.get("short_term_reversal_cost") is not None:
+                            score_parts.append(f"Reversal cost {float(plan['short_term_reversal_cost']):.2f}")
+                        if plan.get("premature_commitment_cost") is not None:
+                            score_parts.append(f"Early-commitment cost {float(plan['premature_commitment_cost']):.2f}")
+                        if score_parts:
+                            st.caption(" · ".join(score_parts) + " (decision-score units, not FPL points).")
                         if st.button(f"Apply Plan {plan['plan_number']} to draft", key=f"v831_apply_{plan['plan_number']}", use_container_width=True):
                             apply_first_week_of_plan(plan)
 
