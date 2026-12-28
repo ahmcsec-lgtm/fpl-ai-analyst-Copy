@@ -57,10 +57,10 @@ class PersonalDecisionResultsTests(unittest.TestCase):
 
     def test_carded_zero_minute_substitute_counts_as_played(self):
         live = copy.deepcopy(self.live)
-        live[5]["stats"]["minutes"] = 0
+        live["elements"][5]["stats"]["minutes"] = 0
         live[5]["stats"]["yellow_cards"] = 1
         live[5]["stats"]["total_points"] = 1
-        live[2]["stats"]["minutes"] = 0
+        live["elements"][2]["stats"]["minutes"] = 0
         live[2]["stats"]["total_points"] = 0
         result = score_lineup(self.row, self.market, live)
         self.assertEqual(result["autosubs"][0]["in"], 6)
