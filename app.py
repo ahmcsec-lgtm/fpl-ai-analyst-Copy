@@ -210,7 +210,7 @@ a { color:#7ce6c0 !important; }
 }
 .st-key-ajk_click_pitch [data-testid="stButton"] button,
 .st-key-ajk_click_bench [data-testid="stButton"] button {
-  width:100%; min-height:94px !important; height:auto !important; padding:5px 3px !important;
+  position:relative !important; width:100%; min-height:94px !important; height:auto !important; padding:5px 3px !important;
   border:1px solid rgba(225,255,239,.25) !important; border-radius:9px !important;
   background:rgba(7,40,33,.88) !important; color:#f4fff9 !important;
   box-shadow:none !important; white-space:normal !important; line-height:1.25 !important;
@@ -492,7 +492,6 @@ def attach_recent_minutes_for_session(squad: list[dict], players: list[dict],
 
     if saved and saved.get("signature") == signature:
         evidence_by_id = saved.get("players", {})
-        keys = ("_ajk_recent_minutes", "_ajk_recent_matches", "_ajk_recent_played")
         for player in players:
             evidence = evidence_by_id.get(int(player["id"]))
             if evidence:
@@ -505,9 +504,10 @@ def attach_recent_minutes_for_session(squad: list[dict], players: list[dict],
 
     updated, requested = attach_recent_minutes(squad, players, fixture_rows, events)
     evidence_by_id = {}
+    squad_id_set = {player_id for player_id, _team in squad_ids}
     for player in players:
         pid = int(player["id"])
-        if pid not in {player_id for player_id, _team in squad_ids}:
+        if pid not in squad_id_set:
             continue
         evidence = {
             key: player[key] for key in
