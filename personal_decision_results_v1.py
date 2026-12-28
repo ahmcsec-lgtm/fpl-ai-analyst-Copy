@@ -126,9 +126,12 @@ def official_manager_event(event_picks: dict) -> dict:
         raise ValueError("FPL manager picks response has no event history summary.")
     history = event_picks["entry_history"]
     try:
+        gross_points = int(history["points"])
+        hit_cost = int(history.get("event_transfers_cost", 0))
         return {
-            "official_manager_event_points": int(history["points"]),
-            "official_transfer_hit_cost": int(history.get("event_transfers_cost", 0)),
+            "official_manager_event_points": gross_points,
+            "official_transfer_hit_cost": hit_cost,
+            "official_manager_net_points": gross_points - hit_cost,
             "official_transfers": int(history.get("event_transfers", 0)),
             "official_points_on_bench": int(history.get("points_on_bench", 0)),
             "official_chip": event_picks.get("active_chip"),
