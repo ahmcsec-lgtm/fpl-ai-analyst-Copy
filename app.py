@@ -462,6 +462,18 @@ a {color:#167a56!important;}
   background:#e7f3ed!important;border-color:#c8e1d2!important;color:#126b4b!important;
 }
 .st-key-v831_navbar [role="radiogroup"]>label p {color:inherit!important;}
+.st-key-v831_navbar [data-testid="stSegmentedControl"] {
+  width:100%!important;background:#e9eee9!important;border:1px solid #dce5dd!important;
+  border-radius:10px!important;padding:3px!important;
+}
+.st-key-v831_navbar [data-testid="stSegmentedControl"] button {
+  min-height:38px!important;border:1px solid transparent!important;border-radius:8px!important;
+  background:transparent!important;color:#687b78!important;font-weight:700!important;box-shadow:none!important;
+}
+.st-key-v831_navbar [data-testid="stSegmentedControl"] button[aria-pressed="true"] {
+  background:#fff!important;border-color:#dfe6df!important;color:#126b4b!important;
+  box-shadow:0 1px 3px rgba(20,50,35,.07)!important;
+}
 /* Compact manager identity / overview */
 .ajk-panel-heading {color:#172b35!important;font-size:16px;font-weight:800;margin:5px 0 10px;}
 .v834-stats {
