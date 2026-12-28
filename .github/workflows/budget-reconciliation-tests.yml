@@ -8,6 +8,7 @@ on:
       - 'rolling_budget.py'
       - 'budget_reconciliation.py'
       - 'fast_greedy_v821.py'
+      - 'milp_v82.py'
       - 'test_budget_reconciliation.py'
       - 'test_rolling_budget.py'
       - 'test_engine.py'
