@@ -1075,8 +1075,8 @@ def optimise_chip_squad(player_pool: list[dict], gameweeks: list[int], fixtures:
         if count != QUOTAS[position]:
             raise ValueError("Unable to assemble a legal squad from candidate shortlist.")
     spent = sum(int(p["now_cost"]) for p in chosen)
-    if spent > budget_tenths:
-        raise ValueError(f"Your budget (£{budget_tenths / 10:.1f}m) is too low for this squad (£{spent / 10:.1f}m).")
+    from budget_reconciliation import validate_squad_cost
+    validate_squad_cost(chosen, budget_tenths, reported_spent=spent)
     # Iteratively choose legal profitable single swaps; score gains against spend.
     for _ in range(35):
         baseline = _evaluate(chosen, gameweeks, fixtures, minutes_overrides)
