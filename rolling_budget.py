@@ -1,7 +1,7 @@
 """Rolling FPL budget accounting.
 
-All prices are integer tenths of £m. Current imported selling prices remain
-authoritative; this module calculates hypothetical future sale values only.
+All prices are integer tenths of £m. Verified private selling prices remain authoritative; unverified values are
+estimated from purchase and market price. Future values are sensitivities only.
 Price scenarios are sensitivities, never price-rise predictions.
 """
 from __future__ import annotations
@@ -13,7 +13,7 @@ def player_price_ledger(player: dict) -> dict:
     """Return distinct purchase, market and verified-current-sale values."""
     market = int(player.get("now_cost", 0))
     purchase = int(player.get("purchase_price", market))
-    verified = bool(player.get("_ajk_selling_price_verified"))
+    verified = bool(player.get("_ajk_selling_price_verified")) and player.get("selling_price") is not None
     sale = sale_price_for_transfer(player)
     if min(market, purchase, sale) < 0:
         raise ValueError("Player prices cannot be negative.")
