@@ -2843,9 +2843,10 @@ elif page == "Smart Transfers":
                         st.caption(
                             "These are counterfactual scores for the saved lineups and transfer paths, "
                             "not proof that those moves were actually made. The roll path is the "
-                            "planner's frozen roll-first alternative. Official chip use, transfers, hit cost "
-                            "and bench points are shown as context; this transfer planner does not simulate chips. "
-                            "Missing alternatives are left blank."
+                            "planner's frozen roll-first alternative. Official gross points are before "
+                            "transfer-hit cost; official net points subtract that cost. AI path points already "
+                            "include their simulated hits. Official chip use and bench points are context only; "
+                            "this transfer planner does not simulate chips. Missing alternatives are left blank."
                         )
 
 
