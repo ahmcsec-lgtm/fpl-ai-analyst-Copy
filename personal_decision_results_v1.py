@@ -1,0 +1,120 @@
+"""Evaluate frozen personal FPL plans against completed official Gameweek data."""
+from __future__ import annotations
+
+from personal_decisions_v1 import validate_snapshot
+
+
+def _live_elements(live: dict) -> dict[int, dict]:
+    if not isinstance(live, dict) or not isinstance(live.get("elements"), list):
+        raise ValueError("FPL live Gameweek data has an unexpected format.")
+    result = {}
+    for item in live["elements"]:
+        try:
+            pid = int(item["id"])
+            stats = item["stats"]
+            result[pid] = {"points": int(stats["total_points"]), "minutes": int(stats["minutes"])}
+        except (KeyError, TypeError, ValueError):
+            raise ValueError("FPL live data is missing a player's points or minutes.")
+    return result
+
+
+def score_lineup(row: dict, players: dict, live: dict) -> dict:
+    """Score a frozen XI using actual points, captaincy and FPL-style autosubs."""
+    stats = _live_elements(live)
+    xi = [int(x) for x in row.get("xi", [])]
+    bench = [int(x) for x in row.get("bench", [])]
+    if len(xi) != 11 or len(bench) != 4 or len(set(xi + bench)) != 15:
+        raise ValueError("Frozen lineup must contain 11 starters and 4 unique substitutes.")
+    missing = set(xi + bench).difference(stats)
+    if missing:
+        raise ValueError("FPL live data is missing one or more players in this saved lineup.")
+    missing_meta = set(xi + bench).difference(int(k) for k in players)
+    if missing_meta:
+        raise ValueError("Snapshot player metadata is incomplete; this lineup cannot be scored.")
+
+    positions = {int(pid): int(players[str(pid)]["position"]) for pid in xi + bench}
+    active = list(xi)
+    substitutions = []
+    absent_gk = next((pid for pid in xi if positions[pid] == 1 and stats[pid]["minutes"] == 0), None)
+    bench_gk = next((pid for pid in bench if positions[pid] == 1 and stats[pid]["minutes"] > 0), None)
+    if absent_gk is not None and bench_gk is not None:
+        active[active.index(absent_gk)] = bench_gk
+        substitutions.append({"out": absent_gk, "in": bench_gk, "type": "goalkeeper"})
+
+    def formation(ids):
+        return {p: sum(1 for pid in ids if positions[pid] == p) for p in (2, 3, 4)}
+
+    absent_outfield = [pid for pid in xi if positions[pid] != 1 and stats[pid]["minutes"] == 0]
+    bench_outfield = [pid for pid in bench if positions[pid] != 1 and stats[pid]["minutes"] > 0]
+    for absent in absent_outfield:
+        for candidate in bench_outfield:
+            if candidate in active:
+                continue
+            proposed = [candidate if pid == absent else pid for pid in active]
+            counts = formation(proposed)
+            if counts[2] >= 3 and counts[3] >= 2 and counts[4] >= 1:
+                active = proposed
+                substitutions.append({"out": absent, "in": candidate, "type": "outfield"})
+                break
+
+    active_points = sum(stats[pid]["points"] for pid in active)
+    captain = int(row.get("captain", 0))
+    vice = int(row.get("vice", 0))
+    captain_used = captain if captain in active and stats[captain]["minutes"] > 0 else (
+        vice if vice in active and stats[vice]["minutes"] > 0 else None
+    )
+    chip = row.get("chip")
+    captain_extra = 0
+    if captain_used is not None:
+        multiplier = 3 if chip == "3xc" else 2
+        captain_extra = stats[captain_used]["points"] * (multiplier - 1)
+    bench_points = sum(stats[pid]["points"] for pid in bench) if chip == "bboost" else 0
+    hits = int(row.get("hits", 0))
+    gross = active_points + captain_extra + bench_points
+    return {
+        "gross_points": gross, "active_xi_points": active_points,
+        "captain_extra": captain_extra, "captain_used": captain_used,
+        "bench_boost_points": bench_points, "hits": hits,
+        "net_points": gross - hits, "autosubs": substitutions,
+        "played_starters": sum(1 for pid in xi if stats[pid]["minutes"] > 0),
+        "actual_minutes": sum(stats[pid]["minutes"] for pid in active),
+    }
+
+
+def evaluate_snapshot(snapshot: dict, live_by_gw: dict, finished_gws: set[int]) -> list[dict]:
+    """Return actual scores only for completed GWs covered by the frozen plan."""
+    snapshot = validate_snapshot(snapshot)
+    results = []
+    for path_name in ("auto", "best_roll", "no_transfers"):
+        for row in snapshot["paths"].get(path_name, []):
+            gw = int(row["gw"])
+            if gw not in finished_gws:
+                continue
+            if gw not in live_by_gw:
+                raise ValueError(f"Completed GW{gw} live data has not been loaded.")
+            score = score_lineup(row, snapshot["players"], live_by_gw[gw])
+            results.append({"path": path_name, "gw": gw, **score,
+                            "projected_net_xp": row.get("projected_net_xp")})
+    return results
+
+
+def compare_results(results: list[dict]) -> list[dict]:
+    """Pair recommended and roll/no-transfer scores by GW without filling gaps."""
+    index = {(r["path"], int(r["gw"])): r for r in results}
+    gameweeks = sorted({int(r["gw"]) for r in results})
+    comparisons = []
+    for gw in gameweeks:
+        recommended = index.get(("auto", gw))
+        roll = index.get(("best_roll", gw))
+        no_transfer = index.get(("no_transfers", gw))
+        if recommended is None:
+            continue
+        comparisons.append({
+            "gw": gw, "recommended_net_points": recommended["net_points"],
+            "roll_net_points": roll["net_points"] if roll else None,
+            "recommended_minus_roll": recommended["net_points"] - roll["net_points"] if roll else None,
+            "no_transfer_net_points": no_transfer["net_points"] if no_transfer else None,
+            "recommended_minus_no_transfer": recommended["net_points"] - no_transfer["net_points"] if no_transfer else None,
+            "recommended_projected_net_xp": recommended.get("projected_net_xp"),
+        })
+    return comparisons
