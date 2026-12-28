@@ -41,7 +41,7 @@ class MinimalUIContract(unittest.TestCase):
         self.assertEqual([ast.unparse(x) for x in node.args], ['squad', 'players', 'gws', 'fixture_map', 'bank'])
         self.assertEqual({k.arg: ast.unparse(k.value) for k in node.keywords}, {
             'free_transfers':'ft', 'strategy':'strategy', 'minutes_overrides':'minutes_overrides',
-            'allow_hits':'allow_hits', 'max_transfers':'max_transfers'})
+            'allow_hits':'allow_hits', 'max_transfers':'max_transfers', 'decision_audit':'True'})
 
     def test_recommendation_parity(self):
         # Execute the exact call expression wired into the new UI, and compare
