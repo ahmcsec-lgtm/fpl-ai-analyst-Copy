@@ -19,8 +19,8 @@ class PersonalDecisionResultsTests(unittest.TestCase):
                            "now_cost": 50}
             for p in self.players
         }
-        self.row = {"gw": 18, "xi": list(range(1, 12)), "bench": [12, 13, 14, 15],
-                    "captain": 3, "vice": 4, "hits": 4, "chip": None,
+        self.row = {"gw": 18, "xi": [1, 3, 4, 5, 8, 9, 10, 11, 13, 14, 15],
+                    "bench": [2, 6, 7, 12], "captain": 8, "vice": 9, "hits": 4, "chip": None,
                     "moves": [], "projected_net_xp": 55.5}
         self.live = {"elements": [
             {"id": pid, "stats": {"total_points": pid, "minutes": 90}}
@@ -29,27 +29,27 @@ class PersonalDecisionResultsTests(unittest.TestCase):
 
     def test_scores_xi_captain_and_hits(self):
         result = score_lineup(self.row, self.market, self.live)
-        self.assertEqual(result["active_xi_points"], sum(range(1, 12)))
-        self.assertEqual(result["captain_extra"], 3)
+        self.assertEqual(result["active_xi_points"], sum([1, 3, 4, 5, 8, 9, 10, 11, 13, 14, 15]))
+        self.assertEqual(result["captain_extra"], 8)
         self.assertEqual(result["net_points"], sum(range(1, 12)) + 3 - 4)
 
     def test_captain_falls_back_to_vice(self):
         live = copy.deepcopy(self.live)
-        live["elements"][2]["stats"]["minutes"] = 0
+        live["elements"][7]["stats"]["minutes"] = 0
         result = score_lineup(self.row, self.market, live)
-        self.assertEqual(result["captain_used"], 4)
-        self.assertEqual(result["captain_extra"], 4)
+        self.assertEqual(result["captain_used"], 9)
+        self.assertEqual(result["captain_extra"], 9)
 
     def test_outfield_autosub_respects_formation(self):
         live = copy.deepcopy(self.live)
-        live["elements"][1]["stats"]["minutes"] = 0
+        live["elements"][2]["stats"]["minutes"] = 0
         result = score_lineup(self.row, self.market, live)
-        self.assertEqual(result["autosubs"][0]["in"], 12)
-        self.assertEqual(result["autosubs"][0]["out"], 2)
+        self.assertEqual(result["autosubs"][0]["in"], 6)
+        self.assertEqual(result["autosubs"][0]["out"], 3)
 
     def test_bench_boost_counts_all_bench_points(self):
         result = score_lineup({**self.row, "chip": "bboost"}, self.market, self.live)
-        self.assertEqual(result["bench_boost_points"], sum(range(12, 16)))
+        self.assertEqual(result["bench_boost_points"], sum([2, 6, 7, 12]))
 
     def test_evaluation_ignores_unfinished_gameweeks(self):
         advice = {
