@@ -79,7 +79,9 @@ class PersonalDecisionSnapshotTests(unittest.TestCase):
         next_row["vice"] = 3
         next_row["moves"] = [{"out": 1, "in": 16}]
         advice["decision_audit"]["paths"] = {
-            name: [self.row, next_row] for name in ("auto", "best_roll", "no_transfers")
+            "auto": [self.row, next_row],
+            "best_roll": [self.row, next_row],
+            "no_transfers": [self.row, {**self.row, "gw": 19}],
         }
         snapshot = build_snapshot(team_id=1645144, season="2026-27", gw=18,
             deadline_utc="2026-12-30T18:00:00Z", squad=self.players, bank=4,
