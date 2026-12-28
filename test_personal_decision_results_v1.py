@@ -155,7 +155,8 @@ class PersonalDecisionResultsTests(unittest.TestCase):
             "official_points_on_bench": 8, "official_chip": "bboost"}}
         result = compare_to_official_manager(rows, manager)
         self.assertEqual(result[0]["official_manager_event_points"], 55)
-        self.assertEqual(result[0]["recommended_minus_official_manager"], 6)
+        self.assertEqual(result[0]["official_manager_net_points"], 51)
+        self.assertEqual(result[0]["recommended_minus_official_manager"], 10)
         self.assertEqual(result[0]["official_transfer_hit_cost"], 4)
         self.assertEqual(result[0]["official_transfers"], 2)
         self.assertEqual(result[0]["official_points_on_bench"], 8)
@@ -165,6 +166,7 @@ class PersonalDecisionResultsTests(unittest.TestCase):
         rows = [{"gw":19,"recommended_net_points":61}]
         result = compare_to_official_manager(rows, {})
         self.assertIsNone(result[0]["official_manager_event_points"])
+        self.assertIsNone(result[0]["official_manager_net_points"])
         self.assertIsNone(result[0]["recommended_minus_official_manager"])
 
 
