@@ -35,29 +35,32 @@ def score_lineup(row: dict, players: dict, live: dict) -> dict:
     positions = {int(pid): int(players[str(pid)]["position"]) for pid in xi + bench}
     active = list(xi)
     substitutions = []
-    absent_gk = next((pid for pid in xi if positions[pid] == 1 and stats[pid]["minutes"] == 0), None)
-    bench_gk = next((pid for pid in bench if positions[pid] == 1 and stats[pid]["minutes"] > 0), None)
-    if absent_gk is not None and bench_gk is not None:
-        active[active.index(absent_gk)] = bench_gk
-        substitutions.append({"out": absent_gk, "in": bench_gk, "type": "goalkeeper"})
+    # Bench Boost scores the original 15-player squad directly. Applying
+    # autosubs as well would count an incoming substitute twice.
+    if row.get("chip") != "bboost":
+        absent_gk = next((pid for pid in xi if positions[pid] == 1 and stats[pid]["minutes"] == 0), None)
+        bench_gk = next((pid for pid in bench if positions[pid] == 1 and stats[pid]["minutes"] > 0), None)
+        if absent_gk is not None and bench_gk is not None:
+            active[active.index(absent_gk)] = bench_gk
+            substitutions.append({"out": absent_gk, "in": bench_gk, "type": "goalkeeper"})
 
-    def formation(ids):
-        return {p: sum(1 for pid in ids if positions[pid] == p) for p in (2, 3, 4)}
+        def formation(ids):
+            return {p: sum(1 for pid in ids if positions[pid] == p) for p in (2, 3, 4)}
 
-    absent_outfield = [pid for pid in xi if positions[pid] != 1 and stats[pid]["minutes"] == 0]
-    bench_outfield = [pid for pid in bench if positions[pid] != 1 and stats[pid]["minutes"] > 0]
-    # FPL processes eligible outfield substitutes in the manager's bench order.
-    for candidate in bench_outfield:
-        for absent in absent_outfield:
-            if absent in active:
-                proposed = [candidate if pid == absent else pid for pid in active]
-                counts = formation(proposed)
-                legal = (3 <= counts[2] <= 5 and 2 <= counts[3] <= 5
-                         and 1 <= counts[4] <= 3)
-                if legal:
-                    active = proposed
-                    substitutions.append({"out": absent, "in": candidate, "type": "outfield"})
-                    break
+        absent_outfield = [pid for pid in xi if positions[pid] != 1 and stats[pid]["minutes"] == 0]
+        bench_outfield = [pid for pid in bench if positions[pid] != 1 and stats[pid]["minutes"] > 0]
+        # FPL processes eligible outfield substitutes in the manager's bench order.
+        for candidate in bench_outfield:
+            for absent in absent_outfield:
+                if absent in active:
+                    proposed = [candidate if pid == absent else pid for pid in active]
+                    counts = formation(proposed)
+                    legal = (3 <= counts[2] <= 5 and 2 <= counts[3] <= 5
+                             and 1 <= counts[4] <= 3)
+                    if legal:
+                        active = proposed
+                        substitutions.append({"out": absent, "in": candidate, "type": "outfield"})
+                        break
 
     active_points = sum(stats[pid]["points"] for pid in active)
     captain = int(row.get("captain", 0))
