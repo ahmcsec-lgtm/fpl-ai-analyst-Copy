@@ -30,6 +30,10 @@ class FinalLayoutTests(unittest.TestCase):
         self.assertIn('max-width:460px!important', SOURCE)
         self.assertIn('key="v83_apply"', SOURCE)
         self.assertIn('Alternative plans & weekly schedule', SOURCE)
+    def test_transfer_card_explains_free_transfer_usage(self):
+        self.assertIn('ft_used = min(count, ft_before)', SOURCE)
+        self.assertIn('FTs used', SOURCE)
+        self.assertIn('FT before →', SOURCE)
     def test_chip_toolbar(self):
         self.assertIn('chip_budget_col.markdown', SOURCE)
         self.assertIn('chip_action_col.button', SOURCE)
