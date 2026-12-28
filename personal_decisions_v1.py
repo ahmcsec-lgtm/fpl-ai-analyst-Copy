@@ -153,6 +153,15 @@ def validate_snapshot(snapshot: dict) -> dict:
         raise ValueError("Unsupported personal decision snapshot schema.")
     if snapshot.get("kind") != "personal_fpl_decision":
         raise ValueError("This file is not a personal FPL decision snapshot.")
+    try:
+        deadline_dt = datetime.fromisoformat(str(snapshot["deadline_utc"]).replace("Z", "+00:00"))
+        captured_dt = datetime.fromisoformat(str(snapshot["captured_utc"]).replace("Z", "+00:00"))
+    except (KeyError, TypeError, ValueError):
+        raise ValueError("Snapshot capture/deadline timestamps are missing or invalid.")
+    if deadline_dt.tzinfo is None or captured_dt.tzinfo is None:
+        raise ValueError("Snapshot timestamps must include an explicit timezone.")
+    if captured_dt.astimezone(timezone.utc) >= deadline_dt.astimezone(timezone.utc):
+        raise ValueError("Snapshot was not captured before its Gameweek deadline.")
     expected = snapshot.get("snapshot_sha256")
     payload = {k: v for k, v in snapshot.items() if k != "snapshot_sha256"}
     actual = hashlib.sha256(_canonical(payload)).hexdigest()
