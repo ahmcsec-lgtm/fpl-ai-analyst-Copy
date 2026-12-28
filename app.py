@@ -2552,69 +2552,83 @@ elif page == "Smart Transfers":
     transfer_title, transfer_action = st.columns([4, 1], gap="small", vertical_alignment="center")
     transfer_title.subheader("Transfers")
 
-    with st.expander("🎯 Target Player — build a route to a player you want", expanded=False):
-        target_options = [int(p["id"]) for p in players if int(p.get("now_cost", 0)) > 0]
-        target_id = st.selectbox(
-            "Select your target player", options=target_options,
-            format_func=lambda pid: (
-                f"{player_by_id[pid].get('web_name', 'Player')} · "
-                f"{POSITION_NAMES[int(player_by_id[pid]['element_type'])]} · "
-                f"{money(player_by_id[pid].get('now_cost', 0))}"
-            ), key="v_target_player_id",
+    with st.expander("🎯 Target & Avoid Players — build your preferred squad route", expanded=False):
+        player_options = [int(p["id"]) for p in players if int(p.get("now_cost", 0)) > 0]
+        player_label = lambda pid: (
+            f"{player_by_id[pid].get('web_name', 'Player')} · "
+            f"{POSITION_NAMES[int(player_by_id[pid]['element_type'])]} · "
+            f"{money(player_by_id[pid].get('now_cost', 0))}"
         )
-        target_owned = any(int(p["id"]) == int(target_id) for p in squad)
-        st.caption("Already in your squad." if target_owned else
-                   "The AI will require this player in the first Gameweek plan, search legal funding combinations up to your transfer limit, and protect him from being sold later.")
-        if st.button("Build target transfer route", type="primary", use_container_width=True,
-                     key="v_target_route_build", disabled=target_owned):
+        target_ids = st.multiselect(
+            "Players I want in my squad", options=player_options,
+            format_func=player_label, key="v_target_player_ids",
+            help="Select one or more players. The AI will include every selected player in the first Gameweek route and keep them in your squad.",
+        )
+        excluded_ids = st.multiselect(
+            "Players I do NOT want in my squad", options=player_options,
+            format_func=player_label, key="v_excluded_player_ids",
+            help="Selected players already in your squad will be sold in the first Gameweek route. They will not be considered as incoming transfers.",
+        )
+        overlap = set(target_ids) & set(excluded_ids)
+        if overlap:
+            st.error("A player cannot be both wanted and excluded.")
+        elif target_ids or excluded_ids:
+            target_names = [player_by_id[pid].get("web_name", "Player") for pid in target_ids]
+            excluded_names = [player_by_id[pid].get("web_name", "Player") for pid in excluded_ids]
+            st.caption(
+                (f"Must include: {', '.join(target_names)}. " if target_names else "") +
+                (f"Must avoid: {', '.join(excluded_names)}. " if excluded_names else "") +
+                "The AI will search legal transfer combinations within your budget, free transfers and configured transfer limit."
+            )
+        route_signature = (tuple(sorted(target_ids)), tuple(sorted(excluded_ids)))
+        if st.button("Build squad preference route", type="primary", use_container_width=True,
+                     key="v_target_route_build", disabled=bool(overlap) or not (target_ids or excluded_ids)):
             st.session_state.pop("v_target_route_result", None)
             try:
-                with st.spinner("Finding legal funding and transfer combinations for your target..."):
-                    target_candidates = set(transfer_history_candidates(
+                with st.spinner("Finding legal transfers for all your squad preferences..."):
+                    route_candidates = set(transfer_history_candidates(
                         squad, players, gws, fixture_map, bank,
                         minutes_overrides=minutes_overrides, max_candidates=32,
                     ))
-                    target_candidates.add(int(target_id))
-                    attach_recent_minutes(squad, players, fixture_rows, events, target_candidates)
-                    target_result = targeted_transfer_plan(
-                        squad, players, gws, fixture_map, bank, int(target_id),
+                    route_candidates.update(target_ids)
+                    attach_recent_minutes(squad, players, fixture_rows, events, route_candidates)
+                    route_result = targeted_transfer_plan(
+                        squad, players, gws, fixture_map, bank, target_ids,
                         free_transfers=ft, strategy=strategy,
                         minutes_overrides=minutes_overrides, allow_hits=allow_hits,
-                        max_transfers=max_transfers,
+                        max_transfers=max_transfers, excluded_player_ids=excluded_ids,
                     )
                     st.session_state["v_target_route_result"] = {
-                        "target_id": int(target_id), "result": target_result,
+                        "signature": route_signature, "result": route_result,
                     }
             except (KeyError, ValueError, TypeError) as exc:
-                st.error(f"Could not build a target route: {exc}")
-        target_saved = st.session_state.get("v_target_route_result")
-        if target_saved and int(target_saved.get("target_id", -1)) == int(target_id):
-            target_result = target_saved["result"]
-            target_player = player_by_id[int(target_id)]
-            st.markdown(f"**Target:** {html.escape(str(target_player.get('web_name', 'Player')))}")
-            for target_plan in target_result.get("ranked_plans", []):
+                st.error(f"Could not build this squad preference route: {exc}")
+        route_saved = st.session_state.get("v_target_route_result")
+        if route_saved and route_saved.get("signature") == route_signature:
+            route_result = route_saved["result"]
+            for route_plan in route_result.get("ranked_plans", []):
                 with st.container(border=True):
-                    st.markdown(f"**Route {target_plan['plan_number']}**" + (" · AI preferred" if target_plan["recommended"] else ""))
-                    st.write(f"{target_plan['planned_net_xp']:.1f} net xP across {len(target_plan['plan'])} GW · "
-                             f"{target_plan['total_hits']} total hit points · final bank {money(target_plan['final_bank'])}")
-                    for week in target_plan["plan"]:
+                    st.markdown(f"**Route {route_plan['plan_number']}**" + (" · AI preferred" if route_plan["recommended"] else ""))
+                    st.write(f"{route_plan['planned_net_xp']:.1f} net xP across {len(route_plan['plan'])} GW · "
+                             f"{route_plan['total_hits']} total hit points · final bank {money(route_plan['final_bank'])}")
+                    for week in route_plan["plan"]:
                         moves_text = "; ".join(
                             f"{move['out_name']} → {move['in_name']}" for move in week["moves"]
                         ) or "Roll / no transfers"
                         st.write(f"GW {week['gw']} · {moves_text} · {week['hits']} hit pts · "
                                  f"{week['free_transfers_before']} FT → {week['free_transfers_after']} FT · "
                                  f"Bank {money(week['bank'])}")
-                    if st.button(f"Apply Route {target_plan['plan_number']} to draft",
-                                 key=f"v_target_apply_{target_plan['plan_number']}",
+                    if st.button(f"Apply Route {route_plan['plan_number']} to draft",
+                                 key=f"v_target_apply_{route_plan['plan_number']}",
                                  use_container_width=True):
                         try:
                             proposed, draft_bank, plan_state = build_applied_plan_preview(
-                                target_plan, squad, bank, player_by_id, int(st.session_state.loaded_id)
+                                route_plan, squad, bank, player_by_id, int(st.session_state.loaded_id)
                             )
                             st.session_state.draft = proposed
                             st.session_state.bank = draft_bank
                             st.session_state.applied_advisor_plan = plan_state
-                            st.session_state.setdefault("draft_moves", []).extend(target_plan["first_moves"])
+                            st.session_state.setdefault("draft_moves", []).extend(route_plan["first_moves"])
                             st.session_state.manual_xi = []
                             st.session_state.manual_captain = None
                             st.session_state.manual_xi_by_gw = {}
@@ -2627,7 +2641,7 @@ elif page == "Smart Transfers":
                             st.session_state.v831_show_team = True
                             st.rerun()
                         except (ValueError, StopIteration, KeyError, TypeError) as exc:
-                            st.error(f"Could not apply target route: {exc}")
+                            st.error(f"Could not apply preference route: {exc}")
     settings_key = (st.session_state.loaded_id, tuple(sorted(int(p["id"]) for p in squad)),
                     bank, ft, tuple(gws), strategy, allow_hits, max_transfers, "v84", tuple(sorted(minutes_overrides.items())),
                     tuple(sorted((int(p["id"]), p.get("selling_price"),
