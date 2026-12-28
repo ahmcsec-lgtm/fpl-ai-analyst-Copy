@@ -2645,6 +2645,25 @@ elif page == "Smart Transfers":
                 if dynamic.get("explanation"):
                     st.write(dynamic["explanation"])
                     st.caption("Decision evidence: " + dynamic["confidence"] + " · experimental, not a calibrated probability.")
+                # Separate forecast points from the optimiser's decision-score
+                # margin. The latter includes heuristic flexibility/risk costs
+                # and must never be presented as FPL points or a probability.
+                audit = advice.get("long_term_audit", {})
+                decision_margin = audit.get("recommended_vs_roll_decision_margin")
+                if decision_margin is not None:
+                    st.caption(
+                        f"Decision-score margin versus the best roll-first plan: "
+                        f"{decision_margin:+.2f} score units. This is a ranking "
+                        "margin, not FPL points or a calibrated probability."
+                    )
+                holding_weeks = audit.get("holding_view_gameweeks", [])
+                if holding_weeks:
+                    st.caption(
+                        "Longer-term holding check also considers GW "
+                        + ", ".join(map(str, holding_weeks))
+                        + " when fixture data is available; these weeks are not "
+                        "included in the displayed horizon net xP."
+                    )
                 mc = advice.get("monte_carlo", {})
                 if mc.get("status") == "active":
                     st.caption("10,000 paired simulations informed the decision margin. Risk estimates are experimental, not calibrated probabilities.")
