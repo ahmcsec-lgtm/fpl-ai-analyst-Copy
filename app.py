@@ -52,7 +52,7 @@ from fpl_engine import (
     availability_explanation,
 )
 from personal_decisions_v1 import build_snapshot, validate_snapshot
-from personal_decision_results_v1 import evaluate_snapshot, compare_results, official_manager_event
+from personal_decision_results_v1 import evaluate_snapshot, compare_results, official_manager_event, compare_to_official_manager
 
 API = "https://fantasy.premierleague.com/api"
 HEADERS = {"User-Agent": "AJK-Bola-Wawei-AI/6.0"}
@@ -2809,10 +2809,11 @@ elif page == "Smart Transfers":
                                 except (requests.RequestException, ValueError, KeyError) as exc:
                                     st.warning(f"GW{gw}: your official manager event summary could not be loaded ({type(exc).__name__}).")
                             evaluated = evaluate_snapshot(snapshot_data, live_by_gw, finished_gws.intersection(live_by_gw))
-                            comparisons = compare_results(evaluated)
+                            comparisons = compare_to_official_manager(
+                                compare_results(evaluated), manager_by_gw
+                            )
                             all_comparisons.extend([
-                                {"Snapshot": f"GW{snapshot_data['gw']}",
-                                 **item, **manager_by_gw.get(int(item["gw"]), {})}
+                                {"Snapshot": f"GW{snapshot_data['gw']}", **item}
                                 for item in comparisons
                             ])
                             all_path_scores.extend([
@@ -2827,7 +2828,7 @@ elif page == "Smart Transfers":
                         except (ValueError, KeyError, TypeError, UnicodeDecodeError) as exc:
                             st.error(f"{uploaded_snapshot.name}: snapshot could not be evaluated — {exc}")
                     if all_comparisons:
-                        st.markdown("**Recommended plan vs alternatives — actual points**")
+                        st.markdown("**Recommended plan vs alternatives and your official score — actual points**")
                         st.dataframe(pd.DataFrame(all_comparisons), hide_index=True, use_container_width=True)
                         st.markdown("**Detailed path scores**")
                         st.dataframe(pd.DataFrame(all_path_scores), hide_index=True, use_container_width=True)
