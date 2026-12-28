@@ -51,6 +51,39 @@ class PersonalDecisionSnapshotTests(unittest.TestCase):
                 max_transfers=3, advice=self.advice, players=self.players,
                 captured_utc="2026-12-29T00:00:01Z")
 
+    def test_future_lineup_must_match_recorded_transfer(self):
+        advice = copy.deepcopy(self.advice)
+        next_row = copy.deepcopy(self.row)
+        next_row["gw"] = 19
+        next_row["moves"] = [{"out": 1, "in": 16}]
+        advice["decision_audit"]["paths"] = {
+            name: [self.row, next_row] for name in ("auto", "best_roll", "no_transfers")
+        }
+        with self.assertRaisesRegex(ValueError, "lineup does not match"):
+            build_snapshot(team_id=1645144, season="2026-27", gw=18,
+                deadline_utc="2026-12-30T18:00:00Z", squad=self.players, bank=4,
+                free_transfers=4, strategy="Auto AI", horizon=2, allow_hits=True,
+                max_transfers=3, advice=advice, players=self.players)
+
+    def test_future_lineup_accepts_transfer_and_updated_squad(self):
+        advice = copy.deepcopy(self.advice)
+        market = self.players + [
+            {"id": 16, "web_name": "P16", "element_type": 1, "team": 17, "now_cost": 50}
+        ]
+        next_row = copy.deepcopy(self.row)
+        next_row["gw"] = 19
+        next_row["xi"] = [16] + list(range(2, 12))
+        next_row["moves"] = [{"out": 1, "in": 16}]
+        advice["decision_audit"]["paths"] = {
+            name: [self.row, next_row] for name in ("auto", "best_roll", "no_transfers")
+        }
+        snapshot = build_snapshot(team_id=1645144, season="2026-27", gw=18,
+            deadline_utc="2026-12-30T18:00:00Z", squad=self.players, bank=4,
+            free_transfers=4, strategy="Auto AI", horizon=2, allow_hits=True,
+            max_transfers=3, advice=advice, players=market)
+        self.assertIn("16", snapshot["players"])
+        self.assertEqual(snapshot["paths"]["auto"][1]["moves"], [{"out": 1, "in": 16}])
+
     def test_missing_comparison_path_is_rejected(self):
         advice = copy.deepcopy(self.advice)
         advice["decision_audit"]["paths"].pop("best_roll")
