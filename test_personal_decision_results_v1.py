@@ -1,7 +1,7 @@
 import copy
 import unittest
 
-from personal_decision_results_v1 import score_lineup, evaluate_snapshot, compare_results, official_manager_event, compare_to_official_manager
+from personal_decision_results_v1 import score_lineup, evaluate_snapshot, compare_results, official_manager_event, compare_to_official_manager, finalized_gameweeks
 from personal_decisions_v1 import build_snapshot
 
 
@@ -115,6 +115,14 @@ class PersonalDecisionResultsTests(unittest.TestCase):
         self.assertEqual(result["bench_boost_points"], expected_bench)
         self.assertEqual(result["gross_points"], expected_original_xi + expected_bench + 8)
         self.assertEqual(result["autosubs"], [])
+
+    def test_only_fully_finalized_gameweeks_are_scored(self):
+        events = [
+            {"id": 18, "finished": True, "data_checked": True},
+            {"id": 19, "finished": True, "data_checked": False},
+            {"id": 20, "finished": False, "data_checked": True},
+        ]
+        self.assertEqual(finalized_gameweeks(events, {18, 19, 20, 21}), {18})
 
     def test_evaluation_ignores_unfinished_gameweeks(self):
         no_transfer_row = {**self.row, "hits": 0}
