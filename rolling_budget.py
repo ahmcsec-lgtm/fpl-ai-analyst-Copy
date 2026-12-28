@@ -6,6 +6,8 @@ Price scenarios are sensitivities, never price-rise predictions.
 """
 from __future__ import annotations
 
+from budget_reconciliation import fpl_selling_price
+
 
 def fpl_selling_price(purchase_price: int, market_price: int) -> int:
     """FPL sale value: half profit rounded down; full loss passed to manager."""
@@ -33,6 +35,7 @@ def player_price_ledger(player: dict) -> dict:
         "market_price": market,
         "current_selling_price": sale,
         "verified": verified,
+        "purchase_price_verified": bool(player.get("_ajk_purchase_price_verified")),
         "unrealised_value": market - purchase,
         "locked_value": sale - purchase,
     }
@@ -83,6 +86,7 @@ def future_liquidation_scenarios(squad: list[dict], bank_tenths: int,
             "player_id": pid,
             "market_price": market,
             "future_selling_price": fpl_selling_price(purchase, market),
+            "purchase_price_verified": bool(player.get("_ajk_purchase_price_verified")),
         })
     sale_value = sum(row["future_selling_price"] for row in rows)
     return {
