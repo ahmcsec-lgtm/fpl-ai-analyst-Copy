@@ -886,6 +886,54 @@ div[data-testid="stRadio"] div[role="radiogroup"] label p{font-weight:700}
 @media (min-width:850px){
   [data-testid="stExpander"] [data-testid="stForm"]{padding-bottom:0!important}
 }
+
+/* v8.9 — rolling budget dashboard: clear hierarchy, compact cards, responsive table */
+.ajk-budget-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:3px 0 12px}
+.ajk-budget-eyebrow{font-size:9px;font-weight:850;letter-spacing:.16em;color:#79d9bd;margin-bottom:4px}
+.ajk-budget-title{font-size:19px;line-height:1.2;font-weight:800;letter-spacing:-.025em;color:#f2fbff}
+.ajk-budget-status{flex:none;border-radius:999px;padding:6px 10px;font-size:10px;font-weight:750;letter-spacing:.02em}
+.ajk-budget-status.is-verified{color:#9af0ce;background:rgba(27,153,108,.15);border:1px solid rgba(69,212,155,.34)}
+.ajk-budget-status.is-estimated{color:#f5d58c;background:rgba(181,127,37,.13);border:1px solid rgba(235,184,86,.3)}
+.ajk-budget-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.ajk-budget-card{min-width:0;padding:13px 14px 12px;border-radius:13px;border:1px solid rgba(109,179,183,.20);
+ background:linear-gradient(145deg,rgba(13,42,59,.96),rgba(7,29,45,.96));box-shadow:0 6px 16px rgba(0,0,0,.10)}
+.ajk-budget-card span{display:block;font-size:10px;color:#a9c9d0;font-weight:650;line-height:1.3}
+.ajk-budget-card strong{display:block;font-size:clamp(18px,2vw,25px);font-weight:850;letter-spacing:-.045em;color:#f3fffc;margin:5px 0 2px;white-space:nowrap}
+.ajk-budget-card small{display:block;font-size:10px;color:#83a9b2;line-height:1.35}
+.ajk-budget-subhead{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:14px 0 9px}
+.ajk-budget-subhead strong{display:block;font-size:13px;color:#eaf9f8;font-weight:800}
+.ajk-budget-subhead span{display:block;font-size:10px;color:#91b4bf;margin-top:2px}
+.ajk-budget-scenarios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.ajk-budget-scenario{padding:11px 13px;border-radius:12px;background:rgba(7,29,44,.78);border:1px solid rgba(107,174,179,.18);min-width:0}
+.ajk-budget-scenario>span{display:block;font-size:10px;font-weight:750;color:#b8d2d7}
+.ajk-budget-scenario strong{display:block;font-size:20px;letter-spacing:-.035em;color:#f2fffb;margin:4px 0 1px}
+.ajk-budget-scenario small{display:block;font-size:10px;color:#86aab4}
+.ajk-budget-scenario.caution{border-color:rgba(225,177,91,.30);background:linear-gradient(140deg,rgba(80,57,26,.23),rgba(7,29,44,.78))}
+.ajk-budget-scenario.caution strong{color:#f3d18b}
+.ajk-budget-scenario.upside{border-color:rgba(55,190,143,.24)}
+.ajk-budget-scenario.upside strong{color:#8be6bf}
+.ajk-budget-note{font-size:10px;line-height:1.45;color:#87a9b4;margin:8px 1px 13px}
+.ajk-budget-table-wrap{overflow-x:auto;border:1px solid rgba(109,179,183,.18);border-radius:11px}
+.ajk-budget-table{width:100%;border-collapse:collapse;min-width:580px;background:rgba(5,23,37,.38)}
+.ajk-budget-table th{padding:9px 11px;text-align:left;background:rgba(24,66,77,.46);color:#a9cbd0;font-size:9px;font-weight:800;letter-spacing:.04em;white-space:nowrap}
+.ajk-budget-table td{padding:10px 11px;border-top:1px solid rgba(109,179,183,.12);color:#d9eeee;font-size:11px;white-space:nowrap}
+.ajk-budget-table td:first-child{font-weight:750;color:#f1fffa}
+@media(max-width:900px){.ajk-budget-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+ .ajk-budget-head{align-items:flex-start;flex-direction:column;gap:7px}
+ .ajk-budget-title{font-size:17px}
+ .ajk-budget-grid{gap:7px;margin-bottom:12px}
+ .ajk-budget-card{padding:10px 9px}
+ .ajk-budget-card strong{font-size:19px}
+ .ajk-budget-card small{font-size:9px}
+ .ajk-budget-scenarios{gap:6px}
+ .ajk-budget-scenario{padding:9px 7px}
+ .ajk-budget-scenario>span{font-size:9px}
+ .ajk-budget-scenario strong{font-size:16px}
+ .ajk-budget-scenario small{font-size:9px}
+ .ajk-budget-subhead{margin-top:12px}
+}
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -2709,47 +2757,91 @@ elif page == "Smart Transfers":
                     st.error(f"Could not apply transfers: {exc}")
 
             recommended = plans[0]
-            # Rolling-budget view separates bank, squad sale value and
-            # hypothetical future price sensitivity from the points ranking.
+            # Compact budget dashboard: key numbers first, scenarios second,
+            # with the points-first recommendation left completely untouched.
             budget_view = advice.get("rolling_budget") or {}
             starting_budget = budget_view.get("starting") or {}
             recommended_budget = budget_view.get("recommended") or {}
-            with st.expander("💷 Rolling Budget & Squad Value", expanded=True):
-                budget_cols = st.columns(5)
-                budget_cols[0].metric("Bank", money(starting_budget.get("bank", bank)))
-                budget_cols[1].metric("Market value", money(starting_budget.get("market_value", 0)))
-                budget_cols[2].metric("Selling value", money(starting_budget.get("selling_value", 0)))
-                budget_cols[3].metric("Liquidation value", money(starting_budget.get("liquidation_value", bank)))
-                budget_cols[4].metric(
-                    "Verified prices",
-                    f"{starting_budget.get('verified_players', 0)}/15"
+            with st.expander("💷 Rolling Budget", expanded=True):
+                verified = bool(starting_budget.get("exact_selling_values"))
+                status_label = "15/15 prices verified" if verified else (
+                    f"{int(starting_budget.get('verified_players', 0))}/15 prices verified"
                 )
-                if starting_budget.get("exact_selling_values"):
-                    st.caption("Current squad sale values and bank are verified from your private FPL import.")
-                else:
-                    st.warning("Some current selling values are estimated. Refresh the private FPL import for an exact budget ledger.")
+                status_class = "is-verified" if verified else "is-estimated"
+                budget_cards = [
+                    ("Available bank", money(starting_budget.get("bank", bank)), "Ready for transfers"),
+                    ("Squad selling value", money(starting_budget.get("selling_value", 0)), "What your squad can be sold for"),
+                    ("Squad market value", money(starting_budget.get("market_value", 0)), "Current player prices"),
+                    ("Total squad funds", money(starting_budget.get("liquidation_value", bank)), "Bank + selling value"),
+                ]
+                cards_html = "".join(
+                    f'<div class="ajk-budget-card"><span>{html.escape(label)}</span>'
+                    f'<strong>{html.escape(str(value))}</strong><small>{html.escape(note)}</small></div>'
+                    for label, value, note in budget_cards
+                )
+                st.markdown(
+                    f'<div class="ajk-budget-head"><div><div class="ajk-budget-eyebrow">SQUAD FINANCIAL OVERVIEW</div>'
+                    f'<div class="ajk-budget-title">Your budget at a glance</div></div>'
+                    f'<span class="ajk-budget-status {status_class}">{html.escape(status_label)}</span></div>'
+                    f'<div class="ajk-budget-grid">{cards_html}</div>',
+                    unsafe_allow_html=True,
+                )
+                if not verified:
+                    st.caption("Selling values are estimates for players without verified private FPL data. Refresh your private squad import for the most accurate figures.")
                 if recommended_budget:
-                    scenario_cols = st.columns(3)
-                    scenario_cols[0].metric("Recommended bank", money(recommended_budget["bank"]))
-                    scenario_cols[1].metric("No-change liquidation", money(recommended_budget["no_change_liquidation_value"]))
-                    scenario_cols[2].metric("Adverse stress", money(recommended_budget["adverse_one_tick_liquidation_value"]))
-                    st.caption(
-                        recommended_budget.get("scenario_label", "Future price sensitivity only.")
-                        + ". This is not a prediction and does not alter projected points or the transfer ranking."
+                    st.markdown(
+                        '<div class="ajk-budget-subhead"><div><strong>Future budget resilience</strong>'
+                        '<span>How your recommended squad holds up if prices move</span></div></div>',
+                        unsafe_allow_html=True,
                     )
-                st.markdown("**Compare budget outcomes by transfer strategy**")
-                rows = []
+                    scenario_items = [
+                        ("Stable prices", recommended_budget.get("no_change_liquidation_value"), "No price movement", "stable"),
+                        ("Price pressure", recommended_budget.get("adverse_one_tick_liquidation_value"), "Every player −£0.1m", "caution"),
+                        ("Price upside", recommended_budget.get("favourable_one_tick_liquidation_value"), "Every player +£0.1m", "upside"),
+                    ]
+                    scenario_html = "".join(
+                        f'<div class="ajk-budget-scenario {tone}"><span>{html.escape(label)}</span>'
+                        f'<strong>{html.escape(money(value if value is not None else 0))}</strong>'
+                        f'<small>{html.escape(note)}</small></div>'
+                        for label, value, note, tone in scenario_items
+                    )
+                    st.markdown(
+                        f'<div class="ajk-budget-scenarios">{scenario_html}</div>'
+                        '<div class="ajk-budget-note">Illustrative stress tests only — not price predictions. '
+                        'They do not change projected points or the Smart Transfer ranking.</div>',
+                        unsafe_allow_html=True,
+                    )
+                budget_rows = []
                 for action, outcome in (budget_view.get("by_action") or {}).items():
-                    rows.append({
-                        "First-GW action": action,
+                    label = {
+                        "ROLL": "Roll transfers",
+                        "TRANSFER": "Make transfers",
+                        "TRANSFER_1": "1 transfer",
+                        "TRANSFER_2": "2 transfers",
+                        "TRANSFER_3": "3 transfers",
+                    }.get(str(action).upper(), str(action).replace("_", " ").title())
+                    budget_rows.append({
+                        "Transfer approach": label,
                         "Bank": money(outcome["bank"]),
-                        "Squad market value": money(outcome["current_market_value"]),
-                        "No-change liquidation": money(outcome["no_change_liquidation_value"]),
-                        "Adverse stress": money(outcome["adverse_one_tick_liquidation_value"]),
-                        "Favourable stress": money(outcome["favourable_one_tick_liquidation_value"]),
+                        "Selling value after moves": money(outcome["no_change_liquidation_value"] - outcome["bank"]),
+                        "Stable funds": money(outcome["no_change_liquidation_value"]),
+                        "Under price pressure": money(outcome["adverse_one_tick_liquidation_value"]),
                     })
-                if rows:
-                    st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+                if budget_rows:
+                    st.markdown(
+                        '<div class="ajk-budget-subhead ajk-budget-compare"><div><strong>Compare transfer approaches</strong>'
+                        '<span>Budget outcomes after each first-week decision</span></div></div>',
+                        unsafe_allow_html=True,
+                    )
+                    table_html = '<div class="ajk-budget-table-wrap"><table class="ajk-budget-table"><thead><tr>' + ''.join(
+                        f'<th>{html.escape(str(key))}</th>' for key in budget_rows[0]
+                    ) + '</tr></thead><tbody>'
+                    for row in budget_rows:
+                        table_html += '<tr>' + ''.join(
+                            f'<td>{html.escape(str(value))}</td>' for value in row.values()
+                        ) + '</tr>'
+                    table_html += '</tbody></table></div>'
+                    st.markdown(table_html, unsafe_allow_html=True)
             count = len(recommended["first_moves"])
             first_week = recommended["plan"][0] if recommended.get("plan") else {}
             ft_before = int(first_week.get("free_transfers_before", ft))
