@@ -40,6 +40,15 @@ class PersonalDecisionResultsTests(unittest.TestCase):
         self.assertEqual(result["captain_used"], 9)
         self.assertEqual(result["captain_extra"], 9)
 
+    def test_carded_zero_minute_captain_keeps_captaincy(self):
+        live = copy.deepcopy(self.live)
+        live["elements"][7]["stats"]["minutes"] = 0
+        live["elements"][7]["stats"]["red_cards"] = 1
+        live["elements"][7]["stats"]["total_points"] = -2
+        result = score_lineup(self.row, self.market, live)
+        self.assertEqual(result["captain_used"], 8)
+        self.assertEqual(result["captain_extra"], -2)
+
     def test_outfield_autosub_respects_formation(self):
         live = copy.deepcopy(self.live)
         live["elements"][2]["stats"]["minutes"] = 0
