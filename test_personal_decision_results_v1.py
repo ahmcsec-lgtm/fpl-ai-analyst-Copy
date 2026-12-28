@@ -51,6 +51,18 @@ class PersonalDecisionResultsTests(unittest.TestCase):
         result = score_lineup({**self.row, "chip": "bboost"}, self.market, self.live)
         self.assertEqual(result["bench_boost_points"], sum([2, 6, 7, 12]))
 
+    def test_bench_boost_does_not_double_count_autosubbed_player(self):
+        live = copy.deepcopy(self.live)
+        live["elements"][2]["stats"]["minutes"] = 0
+        row = {**self.row, "chip": "bboost"}
+        result = score_lineup(row, self.market, live)
+        expected_original_xi = sum(pid for pid in row["xi"] if pid != 3)
+        expected_bench = sum(row["bench"])
+        self.assertEqual(result["active_xi_points"], expected_original_xi)
+        self.assertEqual(result["bench_boost_points"], expected_bench)
+        self.assertEqual(result["gross_points"], expected_original_xi + expected_bench + 8)
+        self.assertEqual(result["autosubs"], [])
+
     def test_evaluation_ignores_unfinished_gameweeks(self):
         advice = {
             "decision_audit": {"paths": {"auto":[self.row], "best_roll":[self.row],
