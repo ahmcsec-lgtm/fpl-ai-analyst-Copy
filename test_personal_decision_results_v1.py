@@ -89,9 +89,10 @@ class PersonalDecisionResultsTests(unittest.TestCase):
         self.assertEqual(result["autosubs"], [])
 
     def test_evaluation_ignores_unfinished_gameweeks(self):
+        no_transfer_row = {**self.row, "hits": 0}
         advice = {
-            "decision_audit": {"paths": {"auto":[self.row], "best_roll":[self.row],
-                "no_transfers":[self.row]}, "risk_pairs":[], "risk_status":"inactive"},
+            "decision_audit": {"paths": {"auto":[no_transfer_row], "best_roll":[no_transfer_row],
+                "no_transfers":[no_transfer_row]}, "risk_pairs":[], "risk_status":"inactive"},
             "action":"ROLL", "recommended_option":"ROLL", "first_moves":[],
             "planned_net_xp":55.5, "roll_first_net_xp":55.5,
             "transfer_first_net_xp":54.0, "decision_margin":0.0,
