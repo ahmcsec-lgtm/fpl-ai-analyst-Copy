@@ -1526,8 +1526,8 @@ def smart_transfer_plan(squad: list[dict], player_pool: list[dict], gameweeks: l
             counts = Counter(clubs[pid] for pid in ids)
             rough = []
             for old in ids:
-                if required_player_id is not None and old == required_player_id:
-                    continue
+                if old in required_ids:
+                    continue  # Never sell a player the manager explicitly wants.
                 sale = sales.get(old, prices[old])
                 budget = bank + sale
                 for incoming in eligible_by_pos[positions[old]]:
