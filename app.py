@@ -83,981 +83,275 @@ if not st.session_state.get("_ajk_authenticated", False):
 
 st.markdown("""
 <style>
-.block-container{max-width:1150px;padding-top:1.5rem;padding-bottom:4rem}
-[data-testid="stMetric"]{padding:14px;border-radius:14px;border:1px solid rgba(120,120,120,.22)}
-.pitch{background:linear-gradient(180deg,#08754d,#084f3c);color:white;border-radius:16px;
-  border:1px solid #54a982;padding:13px 5px;margin:12px 0}
-.pitch-row{display:flex;justify-content:space-evenly;gap:5px;margin:15px 0}
-.pitch-player{min-width:0;width:19%;max-width:160px;border-radius:10px;text-align:center;
-  background:rgba(0,0,0,.28);padding:9px 3px;font-size:12px}
-.pitch-player strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pitch-player small{display:block;opacity:.85}
-.player-portrait{width:60px;height:68px;max-width:94%;object-fit:contain;object-position:bottom;
-  display:block;margin:0 auto 5px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25))}
-.portrait-shell{width:64px;height:72px;max-width:95%;margin:0 auto 5px;display:flex;
-  align-items:end;justify-content:center;border-radius:12px 12px 6px 6px;
-  background:rgba(255,255,255,.11);overflow:hidden}
-.portrait-fallback{position:absolute;align-self:center;font-size:22px;color:white;opacity:.8}
-.portrait-shell{position:relative}
-.portrait-shell img{position:relative;z-index:1}
-.transfer-faces{display:flex;gap:12px;justify-content:center;align-items:center;
-  padding:12px 8px;border:1px solid rgba(120,120,120,.22);border-radius:15px;margin:10px 0}
-.transfer-person{flex:1;min-width:0;text-align:center}
-.transfer-person img{width:85px;height:94px;max-width:100%;object-fit:contain;object-position:bottom}
-.transfer-person strong{display:block;overflow-wrap:anywhere}
-.transfer-person small{display:block;opacity:.75}
-.transfer-arrow{font-size:25px;opacity:.8}
-@media(max-width:550px){.pitch-player{padding:6px 2px;font-size:10px}
-  .pitch-row{gap:3px;margin:10px 0}.portrait-shell{height:50px;width:50px}
-  .player-portrait{height:48px;width:48px}.pitch-player small{font-size:9px}
-  .transfer-person img{width:65px;height:75px}}
-
-/* v5.2 premium styling; keeps native Streamlit controls usable */
-:root{--ajk-green:#20d99a;--ajk-border:rgba(143,179,171,.19)}
-[data-testid="stAppViewContainer"]{background:radial-gradient(ellipse at 85% 0%,rgba(32,217,154,.085),transparent 34%),#0c151a;color:#eaf6f1}
-[data-testid="stHeader"]{background:transparent}
-.block-container{max-width:1160px;padding-top:1.15rem;padding-bottom:4rem}
-h1,h2,h3{letter-spacing:-.035em}
-[data-testid="stMetric"]{background:linear-gradient(135deg,rgba(26,51,53,.9),rgba(12,30,35,.95));border:1px solid var(--ajk-border)!important;border-radius:18px!important;padding:16px!important}
-[data-testid="stMetricLabel"]{color:#a6c3b9}
-[data-testid="stMetricValue"]{font-weight:750;letter-spacing:-.04em}
-[data-testid="stExpander"]{background:rgba(18,34,39,.85);border:1px solid var(--ajk-border);border-radius:16px;margin-bottom:12px}
-[data-testid="stButton"] button[kind="primary"], [data-testid="stFormSubmitButton"] button[kind="primary"]{background:linear-gradient(100deg,#11a977,#21cb91);border:0;color:#061b17;border-radius:12px;font-weight:750}
-[data-testid="stButton"] button{border-radius:12px}
-.ajk-hero{background:linear-gradient(115deg,#133b36,#14232d 65%,#16242a);padding:20px 24px;border:1px solid #285c53;border-radius:22px;margin-bottom:14px;position:relative;overflow:hidden}
-.ajk-hero:before{content:"";position:absolute;right:-45px;top:-75px;height:190px;width:190px;border:1px solid rgba(60,235,165,.22);border-radius:50%}
-.ajk-kicker{color:#76e7bf;font-size:11px;letter-spacing:.18em;font-weight:800;margin-bottom:5px}
-.ajk-hero h1{font-size:clamp(27px,4vw,41px);margin:0;color:#f3fff9;line-height:1.15}
-.ajk-hero p{color:#bbd8cd;font-size:14px;margin:8px 0 0}
-.ajk-rating{display:flex;align-items:center;gap:24px;justify-content:space-between;padding:17px 22px;border-radius:20px;background:linear-gradient(110deg,#12382f,#122630);border:1px solid rgba(55,190,140,.32);margin:12px 0}
-.ajk-rating .main{font-size:31px;font-weight:850;letter-spacing:-1px;color:white}.ajk-rating .sub{color:#a9c9bc;font-size:12px}.ajk-rating .eyebrow{color:#77e5ba;font-size:11px;letter-spacing:1.6px;font-weight:800}
-.ajk-rating .circle{width:100px;height:100px;border-radius:50%;display:grid;place-items:center;flex:none}
-.ajk-rating .inner{width:77px;height:77px;background:#132d2a;border-radius:50%;display:grid;place-items:center;color:#e8fff7;font-size:23px;font-weight:850}
-.ajk-verdict{background:linear-gradient(110deg,rgba(27,77,65,.72),rgba(17,40,48,.95));border-left:4px solid #27d69b;border-radius:15px;padding:16px 19px;margin:12px 0 16px;color:#e5fff4}
-.ajk-verdict .eyebrow{font-size:11px;font-weight:800;color:#71e4b8;letter-spacing:1.4px;margin-bottom:6px}
-.ajk-verdict .explain{color:#b7d3c8;font-size:12px;margin-top:6px}
-.pitch{position:relative;background:repeating-linear-gradient(180deg,rgba(255,255,255,.035) 0,rgba(255,255,255,.035) 76px,transparent 76px,transparent 152px),linear-gradient(150deg,#0e8157,#075943)!important;border:1px solid rgba(122,233,182,.5)!important;border-radius:22px!important;padding:20px 7px!important;overflow:hidden}
-.pitch:before{content:"";pointer-events:none;position:absolute;inset:11px;border:1px solid rgba(255,255,255,.27);border-radius:5px}
-.pitch:after{content:"";pointer-events:none;position:absolute;top:50%;left:50%;width:85px;height:85px;border:1px solid rgba(255,255,255,.2);border-radius:50%;transform:translate(-50%,-50%)}
-.pitch-row{position:relative;z-index:2;margin:17px 0!important}
-.pitch-player{background:rgba(3,39,29,.55)!important;border:1px solid rgba(217,255,231,.20);box-shadow:0 7px 15px rgba(0,0,0,.12);backdrop-filter:blur(4px);padding:8px 3px!important;border-radius:13px!important}
-.pitch-player strong{font-size:12px;color:#fff}.pitch-player small{color:#d4ffea;opacity:.94}
-.pitch-player .portrait-shell{background:rgba(203,255,222,.15)}
-.pitch-player .captain-marker{display:inline-block;background:#eaffab;color:#1e4935;font-size:9px;font-weight:900;border-radius:5px;padding:2px 4px;vertical-align:middle;margin-left:3px}
-.transfer-faces{background:linear-gradient(100deg,rgba(14,47,51,.85),rgba(18,36,44,.96));border:1px solid rgba(47,200,150,.25)!important;border-radius:18px!important;margin:10px 0!important}
-.transfer-person{padding:8px}.transfer-person strong{color:#f2fff8}.transfer-person small{color:#a8cbbf}.transfer-arrow{color:#33e4a5;font-size:30px!important;font-weight:800}
-@media(max-width:640px){.ajk-hero{padding:17px}.ajk-rating{gap:10px;padding:12px}.ajk-rating .main{font-size:24px}.ajk-rating .circle{width:75px;height:75px}.ajk-rating .inner{width:56px;height:56px;font-size:18px}.pitch-row{margin:11px 0!important}.pitch-player strong{font-size:10px}}
-
-/* v5.3 portrait-first squad pitch: familiar rows without replacing faces */
-.squad-view{margin:14px 0 19px;color:#f8fffa}
-.squad-field{position:relative;isolation:isolate;overflow:hidden;border-radius:18px 18px 4px 4px;
-  background:repeating-linear-gradient(180deg,#008f57 0,#008f57 86px,#009d60 86px,#009d60 172px);
-  padding:40px 9px 22px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
-.squad-field:before{content:"";position:absolute;inset:45px 10px 8px;border:2px solid rgba(255,255,255,.58);pointer-events:none;z-index:0}
-.squad-pitch-topline{position:absolute;top:7px;left:12px;right:12px;display:flex;justify-content:space-between;
-  font-size:12px;font-weight:800;z-index:3;color:#edfff5;text-shadow:0 1px 3px #06412f}
-.squad-goal{position:absolute;top:45px;left:39%;width:22%;height:23px;border:2px solid rgba(255,255,255,.65);border-top:0}
-.squad-penalty{position:absolute;top:45px;left:27%;width:46%;height:76px;border:2px solid rgba(255,255,255,.53);border-top:0}
-.squad-centreline{position:absolute;top:52%;left:10px;right:10px;border-top:2px solid rgba(255,255,255,.45)}
-.squad-centrecircle{position:absolute;top:52%;left:50%;width:110px;height:110px;transform:translate(-50%,-50%);
-  border:2px solid rgba(255,255,255,.45);border-radius:50%}
-.squad-formation-row{position:relative;z-index:1;display:flex;justify-content:space-evenly;align-items:start;
-  gap:clamp(2px,.9vw,10px);margin:12px auto 25px;min-height:123px}
-.squad-formation-row.pos-1{margin-top:0}
-.squad-formation-row.pos-4{margin-bottom:0}
-.squad-player{position:relative;flex:0 1 120px;min-width:0;max-width:140px;text-align:center}
-.squad-photo{position:relative;display:flex;justify-content:center}
-.squad-player .portrait-shell{width:70px;height:75px;margin:0 auto -4px;
-  background:rgba(2,62,45,.32);border:1px solid rgba(235,255,246,.22);border-radius:10px 10px 0 0}
-.squad-player .player-portrait{width:68px;height:73px;object-fit:contain}
-.squad-player-label{position:relative;background:#f8fffa;color:#171e29;border-radius:5px;
-  border:1px solid rgba(5,52,35,.15);box-shadow:0 3px 9px rgba(0,0,0,.18);
-  padding:4px 2px;min-height:37px}
-.squad-player-label strong{display:block;font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.squad-player-label small{display:block;color:#1d654b;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.squad-player .captain-marker{display:inline-block;background:#39205c;color:white;border-radius:4px;
-  font-size:9px;margin-left:3px;padding:1px 3px}
-.squad-warning{position:absolute;top:0;right:5%;font-size:16px;line-height:1;
-  display:flex;align-items:center;justify-content:center;width:23px;height:23px;
-  border-radius:50%;background:rgba(9,34,28,.92);border:1px solid rgba(255,255,255,.75);
-  box-shadow:0 2px 7px rgba(0,0,0,.35);z-index:6}
-.squad-bench{background:#153a32;border:1px solid #315a4b;border-top:0;border-radius:0 0 17px 17px;padding:12px 10px 14px}
-.squad-bench-heading{display:flex;justify-content:space-between;gap:8px;align-items:center;margin:0 2px 12px}
-.squad-bench-heading strong{font-size:12px;letter-spacing:.08em}
-.squad-bench-heading span{font-size:10px;color:#acd7c3}
-.squad-bench-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;justify-items:center}
-.squad-bench-row .squad-player{width:100%;max-width:130px}
-.bench-number{position:absolute;left:1px;top:0;background:#dcfce7;color:#123c2d;border-radius:5px;
-  padding:1px 4px;font-weight:800;font-size:10px;z-index:3}
-@media(max-width:640px){
- .squad-field{padding:34px 4px 14px}.squad-field:before{inset:41px 4px 7px}
- .squad-formation-row{gap:2px;margin:7px auto 15px;min-height:89px}
- .squad-player .portrait-shell{width:48px;height:52px}
- .squad-player .player-portrait{height:51px;width:47px}
- .squad-player-label{padding:3px 1px;min-height:32px}
- .squad-player-label strong{font-size:9px}.squad-player-label small{font-size:8px}
- .squad-bench{padding:10px 5px}.squad-bench-row{gap:4px}
- .squad-warning{right:2%;font-size:13px;width:19px;height:19px}
- .squad-bench-heading span{font-size:9px}
+:root {
+  color-scheme: dark;
+  --ajk-bg: #0b1220;
+  --ajk-panel: #111c2c;
+  --ajk-panel-2: #152337;
+  --ajk-line: #26384b;
+  --ajk-text: #e8f0f7;
+  --ajk-muted: #9aabba;
+  --ajk-green: #39d6a0;
+  --ajk-green-soft: rgba(57,214,160,.12);
+  --ajk-gold: #f1c66d;
 }
-
-/* v5.4 native Streamlit clickable squad cards, with photos retained. */
-.st-key-ajk_click_pitch{padding:15px 8px 12px;border:1px solid #5bc99d;border-radius:18px 18px 4px 4px;
- background:repeating-linear-gradient(180deg,rgba(255,255,255,.045) 0,rgba(255,255,255,.045) 92px,transparent 92px,transparent 184px),linear-gradient(165deg,#008b53,#006d4c)}
-.st-key-ajk_click_pitch .stMarkdown p{margin-bottom:0}
-.st-key-ajk_click_pitch [data-testid="stButton"] button,
-.st-key-ajk_click_bench [data-testid="stButton"] button{
- width:100%;height:auto;min-height:109px;padding:6px 2px;white-space:normal;
- background:rgba(8,53,43,.7);border:1px solid rgba(226,255,240,.30);color:#fff;
- box-shadow:0 3px 10px rgba(0,0,0,.14);line-height:1.22;font-size:11px;}
-.st-key-ajk_click_pitch [data-testid="stButton"] button:hover,
-.st-key-ajk_click_bench [data-testid="stButton"] button:hover{border-color:#a0f7ca;background:rgba(14,92,65,.87)}
-.st-key-ajk_click_pitch [data-testid="stButton"] button[kind="primary"],
-.st-key-ajk_click_bench [data-testid="stButton"] button[kind="primary"]{
- border:2px solid #fdef77!important;background:#154f40!important;color:#fff!important;}
-.st-key-ajk_click_pitch [data-testid="stButton"] button img,
-.st-key-ajk_click_bench [data-testid="stButton"] button img{
- height:57px!important;max-height:none!important;width:auto!important;max-width:90%!important;object-fit:contain;vertical-align:middle;display:block;margin:0 auto 4px;}
-.st-key-ajk_click_pitch [data-testid="stHorizontalBlock"]{gap:clamp(2px,.8vw,12px)}
-.st-key-ajk_click_pitch .stColumn,
-.st-key-ajk_click_bench .stColumn{min-width:0}
-.st-key-ajk_click_bench{padding:12px 8px;background:#123d33;border:1px solid #315a4b;border-radius:0 0 17px 17px}
-@media(max-width:640px){
- .st-key-ajk_click_pitch{padding:9px 3px}
- .st-key-ajk_click_pitch [data-testid="stButton"] button,
- .st-key-ajk_click_bench [data-testid="stButton"] button{font-size:9px;min-height:88px;padding:4px 1px}
- .st-key-ajk_click_pitch [data-testid="stButton"] button img,
- .st-key-ajk_click_bench [data-testid="stButton"] button img{height:43px!important}
+html, body, [data-testid="stApp"], [data-testid="stAppViewContainer"], [data-testid="stMain"] {
+  background: var(--ajk-bg) !important;
+  color: var(--ajk-text) !important;
 }
-
-/* v5.5 premium captain and vice-captain insignia for native clickable cards. */
-.st-key-ajk_click_pitch [class*="st-key-pitch_click_"] button,
-.st-key-ajk_click_bench [class*="st-key-pitch_click_"] button{position:relative;overflow:visible}
-.st-key-ajk_click_pitch [class*="st-key-pitch_click_"][class*="_captain"] button,
-.st-key-ajk_click_bench [class*="st-key-pitch_click_"][class*="_captain"] button{
-  border-color:#f4cb65!important;box-shadow:0 0 0 1px rgba(255,215,114,.33),0 6px 16px rgba(0,0,0,.17)}
-.st-key-ajk_click_pitch [class*="st-key-pitch_click_"][class*="_vice"] button,
-.st-key-ajk_click_bench [class*="st-key-pitch_click_"][class*="_vice"] button{
-  border-color:#b9d8ec!important;box-shadow:0 0 0 1px rgba(197,222,245,.22),0 6px 16px rgba(0,0,0,.14)}
-.st-key-ajk_click_pitch [class*="st-key-pitch_click_"][class*="_captain"] button::after,
-.st-key-ajk_click_bench [class*="st-key-pitch_click_"][class*="_captain"] button::after,
-.st-key-ajk_click_pitch [class*="st-key-pitch_click_"][class*="_vice"] button::after,
-.st-key-ajk_click_bench [class*="st-key-pitch_click_"][class*="_vice"] button::after{
-  position:absolute;top:-9px;right:-5px;z-index:4;display:block;
-  border-radius:999px;padding:3px 7px;font-size:9px;font-weight:900;letter-spacing:.03em;
-  border:1px solid rgba(255,255,255,.52);white-space:nowrap;
-  box-shadow:0 3px 9px rgba(0,0,0,.34)}
-.st-key-ajk_click_pitch [class*="st-key-pitch_click_"][class*="_captain"] button::after,
-.st-key-ajk_click_bench [class*="st-key-pitch_click_"][class*="_captain"] button::after{
-  content:"👑 C";background:linear-gradient(120deg,#fff2a2,#e9b43b);color:#382600}
-.st-key-ajk_click_pitch [class*="st-key-pitch_click_"][class*="_vice"] button::after,
-.st-key-ajk_click_bench [class*="st-key-pitch_click_"][class*="_vice"] button::after{
-  content:"◆ VC";background:linear-gradient(120deg,#eff8ff,#a7c3df);color:#16334c}
-/* Static pitch cards (used elsewhere) receive matching insignia. */
-.squad-player .captain-marker{position:absolute;right:-6px;top:-8px;z-index:5;
-  border-radius:999px;font-size:9px;font-weight:900;padding:3px 6px;
-  border:1px solid #fff7cd;box-shadow:0 3px 8px rgba(0,0,0,.25)}
-.squad-player .captain-marker--c{background:linear-gradient(120deg,#fff2a2,#e9b43b);color:#382600}
-.squad-player .captain-marker--vc{background:linear-gradient(120deg,#eff8ff,#a7c3df);color:#16334c}
-@media(max-width:640px){
- .st-key-ajk_click_pitch [class*="st-key-pitch_click_"][class*="_captain"] button::after,
- .st-key-ajk_click_pitch [class*="st-key-pitch_click_"][class*="_vice"] button::after,
- .st-key-ajk_click_bench [class*="st-key-pitch_click_"][class*="_captain"] button::after,
- .st-key-ajk_click_bench [class*="st-key-pitch_click_"][class*="_vice"] button::after{
-   top:-7px;right:-3px;font-size:8px;padding:2px 4px}
+[data-testid="stAppViewContainer"] { background-image: none !important; }
+[data-testid="stAppViewContainer"]::before,
+[data-testid="stAppViewContainer"]::after { display:none !important; content:none !important; }
+[data-testid="stHeader"] { background:var(--ajk-bg) !important; }
+[data-testid="stMainBlockContainer"], .block-container {
+  width:100% !important; max-width:1440px !important;
+  padding:1.25rem clamp(14px,2.3vw,32px) 2.5rem !important;
 }
-
-/* v6: simple three-tab navigation with a touch-friendly layout */
-[data-testid="stTabs"] [data-baseweb="tab-list"]{gap:8px;overflow-x:auto;padding:5px 0 10px}
-[data-testid="stTabs"] [data-baseweb="tab"]{border-radius:13px;background:rgba(23,48,49,.84);border:1px solid rgba(129,196,170,.20);padding:11px 17px;white-space:nowrap;font-weight:700}
-[data-testid="stTabs"] [aria-selected="true"]{background:rgba(24,125,93,.22);color:#79f0c1;border-color:rgba(50,226,159,.62)}
-[data-testid="stTabs"] [data-baseweb="tab-panel"]{padding-top:14px}
-@media(max-width:600px){[data-testid="stTabs"] [data-baseweb="tab"]{padding:9px 11px;font-size:12px}}
-
-/* AJK v6.3 — stadium-night premium theme, restrained effects and readable controls */
-:root{--ajk-green:#25e0a0;--ajk-border:rgba(100,190,181,.22);--ajk-navy:#061221}
-html,body,[data-testid="stAppViewContainer"]{background-color:#06111e!important}
-[data-testid="stAppViewContainer"]{
-  background-image:
-    radial-gradient(ellipse 55% 24% at 50% 0%,rgba(18,130,121,.22),transparent 75%),
-    radial-gradient(ellipse 42% 28% at 0% 17%,rgba(10,98,137,.16),transparent 85%),
-    radial-gradient(ellipse 36% 32% at 100% 22%,rgba(17,106,130,.12),transparent 90%),
-    linear-gradient(165deg,#061322 0%,#081a2c 44%,#06111d 100%)!important;
-  color:#eefaff!important;
+h1,h2,h3 { color:var(--ajk-text) !important; letter-spacing:-.025em; }
+p,li,label { color:var(--ajk-text); }
+small,[data-testid="stCaption"] { color:var(--ajk-muted); }
+a { color:#7ce6c0 !important; }
+[data-testid="stVerticalBlock"] { gap:.7rem; }
+[data-testid="stMetric"] {
+  background:var(--ajk-panel) !important; border:1px solid var(--ajk-line) !important;
+  border-radius:13px !important; padding:13px 15px !important; box-shadow:none !important;
 }
-[data-testid="stAppViewContainer"]::before{
-  content:"";position:fixed;inset:0;pointer-events:none;opacity:.16;
-  background: repeating-linear-gradient(90deg,transparent 0px,transparent 145px,rgba(58,189,170,.10) 146px,transparent 147px);
-  mask-image:linear-gradient(to bottom,rgba(0,0,0,.7),transparent 58%);
+[data-testid="stMetricLabel"] { color:var(--ajk-muted) !important; }
+[data-testid="stMetricValue"] { color:var(--ajk-text) !important; font-weight:750; }
+[data-testid="stExpander"], [data-testid="stForm"], .ajk-sidecard,
+.ajk-rating, .ajk-verdict, .transfer-faces {
+  background:var(--ajk-panel) !important; border:1px solid var(--ajk-line) !important;
+  border-radius:13px !important; box-shadow:none !important; backdrop-filter:none !important;
 }
-[data-testid="stHeader"]{background:rgba(6,17,30,.4)!important}
-.block-container{max-width:1240px!important;padding-top:1rem!important}
-.ajk-hero{
-  background:
-    radial-gradient(circle at 5% 0%,rgba(73,206,245,.15),transparent 17%),
-    radial-gradient(circle at 95% 4%,rgba(91,204,246,.14),transparent 16%),
-    linear-gradient(104deg,rgba(5,24,43,.98),rgba(9,41,50,.96) 55%,rgba(7,25,45,.99))!important;
-  border:1px solid rgba(70,206,169,.30)!important;border-radius:24px!important;
-  box-shadow:0 14px 34px rgba(0,0,0,.25),inset 0 1px 0 rgba(232,255,255,.06);
-  padding:19px 26px!important;
+[data-testid="stExpander"] summary { min-height:42px; padding:8px 13px; }
+[data-testid="stForm"] { padding:12px 14px !important; }
+[data-testid="stTextInput"] input, [data-testid="stNumberInput"] input,
+[data-baseweb="select"] > div, [data-testid="stDateInput"] input,
+[data-testid="stTextArea"] textarea {
+  background:#0d1928 !important; color:var(--ajk-text) !important;
+  border:1px solid #31465b !important; border-radius:9px !important;
 }
-.ajk-hero:before{
-  content:"";position:absolute;inset:0;right:0;top:0;width:100%;height:100%;border:0;border-radius:0;
-  background:
-    linear-gradient(165deg,transparent 76%,rgba(26,219,145,.12) 77%,transparent 78%),
-    linear-gradient(15deg,transparent 76%,rgba(26,219,145,.10) 77%,transparent 78%);
-  opacity:.7;pointer-events:none;
+[data-testid="stButton"] button, [data-testid="stFormSubmitButton"] button,
+[data-testid="stPopover"] button {
+  border-radius:9px !important; transition:background-color .12s ease,border-color .12s ease;
 }
-.ajk-hero:after{
-  content:"";position:absolute;left:29%;right:8%;bottom:0;height:40%;pointer-events:none;
-  border-top:1px solid rgba(57,212,159,.17);transform:perspective(280px) rotateX(52deg);
-  background:linear-gradient(90deg,transparent 49.85%,rgba(38,226,153,.16) 50%,transparent 50.15%);
+[data-testid="stButton"] button[kind="primary"],
+[data-testid="stFormSubmitButton"] button[kind="primary"] {
+  background:#16845f !important; color:#fff !important;
+  border:1px solid #27a77c !important; font-weight:750 !important; box-shadow:none !important;
 }
-.ajk-brandline{display:flex;gap:19px;align-items:center;position:relative;z-index:1}
-.ajk-logo-mark{display:block;width:90px;height:90px;object-fit:contain;filter:drop-shadow(0 0 15px rgba(44,222,155,.24));flex:none}
-.ajk-brandcopy{min-width:0;flex:1}
-.ajk-kicker{color:#6be1c1!important;letter-spacing:.19em!important}
-.ajk-hero h1{font-size:clamp(26px,4vw,42px)!important;letter-spacing:-.045em;line-height:1.15}
-.ajk-hero h1 span{color:#2be59c}
-.ajk-hero p{color:#a9c9d0!important}
-[data-testid="stMetric"]{
-  background:linear-gradient(135deg,rgba(9,34,49,.96),rgba(8,28,40,.95))!important;
-  border-color:rgba(50,175,155,.24)!important;
-  box-shadow:0 9px 18px rgba(0,0,0,.11);
-}
-[data-testid="stExpander"]{background:rgba(9,29,43,.93)!important;border-color:rgba(84,167,161,.25)!important}
-[data-testid="stTabs"] [data-baseweb="tab-list"]{background:rgba(7,27,42,.67);border-radius:17px;padding:7px;gap:8px!important}
-[data-testid="stTabs"] [data-baseweb="tab"]{background:rgba(12,37,54,.78)!important;border-color:rgba(100,188,173,.24)!important}
-
-.ajk-rating{background:linear-gradient(110deg,#0c2935,#0b2831)!important;border-color:rgba(50,202,152,.28)!important}
-.ajk-rating .inner{background:#0e2732!important}
-.ajk-verdict{background:linear-gradient(110deg,rgba(16,64,63,.83),rgba(9,39,52,.95))!important}
-.st-key-ajk_click_pitch{background:repeating-linear-gradient(180deg,rgba(255,255,255,.035) 0,rgba(255,255,255,.035) 94px,transparent 94px,transparent 188px),linear-gradient(160deg,#008a55,#006943)!important;box-shadow:0 12px 36px rgba(0,0,0,.24),0 0 0 1px rgba(30,221,137,.16)}
-.st-key-ajk_click_bench{background:linear-gradient(110deg,#103a39,#0a2d38)!important}
-@media(max-width:640px){
-  .ajk-hero{padding:13px!important;border-radius:17px!important}
-  .ajk-brandline{gap:9px}.ajk-logo-mark{width:59px;height:59px}
-  .ajk-hero h1{font-size:clamp(20px,5.3vw,27px)!important}
-  .ajk-kicker{font-size:9px}.ajk-hero p{font-size:11px!important}
-  [data-testid="stTabs"] [data-baseweb="tab"]{padding:8px 10px!important}
-}
-@media(prefers-reduced-motion:reduce){.ajk-logo-mark{animation:none!important}}
-
-
-/* v6.4 compact dashboard: bring the interactive pitch into view sooner */
-.block-container{max-width:1160px!important;padding-top:.45rem!important;padding-bottom:2rem!important}
-.ajk-hero{padding:11px 18px!important;border-radius:18px!important;margin-bottom:7px!important}
-.ajk-brandline{gap:12px!important}
-.ajk-logo-mark{width:60px!important;height:60px!important}
-.ajk-kicker{font-size:9px!important;margin-bottom:2px!important;letter-spacing:.13em!important}
-.ajk-hero h1{font-size:clamp(22px,2.8vw,31px)!important;line-height:1.04!important}
-.ajk-hero p{font-size:12px!important;margin:4px 0 0!important}
-.ajk-summary{border:1px solid rgba(50,202,152,.27);border-radius:17px;
-  background:linear-gradient(110deg,rgba(9,37,50,.98),rgba(8,34,42,.97));
-  padding:13px 17px;margin:5px 0 7px;display:flex;align-items:center;gap:18px}
-.ajk-summary-main{flex:1;min-width:0}
-.ajk-summary-head{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.ajk-summary-label{color:#8fe8c8;font-weight:800;font-size:10px;letter-spacing:.13em}
-.ajk-summary-strong{font-size:21px;line-height:1.1;font-weight:850;color:#f5fffa}
-.ajk-summary-desc{font-size:11px;color:#a9cbd2;margin-top:3px}
-.ajk-summary-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.ajk-summary-stat{border:1px solid rgba(65,175,158,.16);background:rgba(2,17,29,.35);border-radius:10px;padding:8px 11px}
-.ajk-summary-stat span{display:block;font-size:11px;color:#a9cbd2}
-.ajk-summary-stat strong{display:block;font-size:21px;letter-spacing:-.04em;color:#fff;line-height:1.25}
-.ajk-summary-gauge{width:82px;height:82px;border-radius:50%;display:grid;place-items:center;flex:none}
-.ajk-summary-gauge .center{width:63px;height:63px;display:flex;flex-direction:column;align-items:center;
- justify-content:center;background:#102b34;border-radius:50%;font-weight:850;font-size:21px;color:#fff}
-.ajk-summary-gauge small{font-size:10px;color:#a7ccbe}
-/* Tighter Streamlit blocks without changing the native controls' behavior */
-[data-testid="stVerticalBlock"]{gap:.55rem}
-[data-testid="stExpander"]{margin-bottom:3px!important}
-[data-testid="stTabs"] [data-baseweb="tab-list"]{padding:4px 5px!important;gap:5px!important}
-[data-testid="stTabs"] [data-baseweb="tab"]{padding:8px 13px!important}
-[data-testid="stTabs"] [data-baseweb="tab-panel"]{padding-top:8px!important}
-/* The GW radio appears as compact selector buttons. */
-div[data-testid="stRadio"] div[role="radiogroup"]{gap:7px;flex-wrap:wrap}
-div[data-testid="stRadio"] div[role="radiogroup"] label{
- border:1px solid rgba(67,184,155,.30);border-radius:9px;background:rgba(10,35,49,.90);
- padding:5px 11px;margin:0;min-height:32px}
-div[data-testid="stRadio"] div[role="radiogroup"] label:has(input:checked){
- border-color:#2bdd9d;background:rgba(22,153,111,.30)}
-div[data-testid="stRadio"] div[role="radiogroup"] label p{font-weight:700}
-@media(max-width:640px){
- .ajk-hero{padding:10px 12px!important}.ajk-brandline{gap:9px!important}
- .ajk-logo-mark{width:46px!important;height:46px!important}.ajk-hero h1{font-size:21px!important}
- .ajk-kicker{font-size:8px!important}.ajk-hero p{font-size:10px!important}
- .ajk-summary{padding:10px;gap:7px}.ajk-summary-head{margin-bottom:7px}
- .ajk-summary-strong{font-size:17px}.ajk-summary-desc{font-size:10px}
- .ajk-summary-stats{gap:5px}.ajk-summary-stat{padding:6px}
- .ajk-summary-stat span{font-size:9px}.ajk-summary-stat strong{font-size:16px}
- .ajk-summary-gauge{width:59px;height:59px}.ajk-summary-gauge .center{width:45px;height:45px;font-size:16px}
- div[data-testid="stRadio"] div[role="radiogroup"]{gap:4px}
- div[data-testid="stRadio"] div[role="radiogroup"] label{padding:4px 7px}
-}
-
-
-/* v6.5 TRUE DASHBOARD: multi-column, restrained stadium atmosphere and usable controls */
-.block-container{max-width:1700px!important;padding-left:clamp(12px,2.4vw,34px)!important;
- padding-right:clamp(12px,2.4vw,34px)!important;padding-top:.45rem!important}
-[data-testid="stAppViewContainer"]{
- background-image:
- radial-gradient(ellipse 33% 15% at 0% 2%,rgba(78,193,230,.20),transparent 75%),
- radial-gradient(ellipse 33% 15% at 100% 2%,rgba(78,193,230,.18),transparent 75%),
- radial-gradient(ellipse 40% 25% at 50% 2%,rgba(16,148,127,.12),transparent 85%),
- linear-gradient(180deg,#041321,#071a2a 55%,#04111e 100%)!important;
-}
-/* a hint of stadium lights without loading large images */
-[data-testid="stAppViewContainer"]:after{content:"";position:fixed;left:0;right:0;top:70px;height:230px;
- pointer-events:none;opacity:.14;background:
- repeating-linear-gradient(165deg,transparent 0px,transparent 46px,rgba(60,222,189,.12) 47px,transparent 49px);
- mask-image:linear-gradient(to bottom,#000,transparent)}
-.ajk-hero{max-width:100%!important}
-.ajk-panel-heading{font-size:14px;font-weight:850;color:#effffb;letter-spacing:.025em;margin:6px 0 9px}
-.ajk-sidecard{background:linear-gradient(140deg,rgba(8,36,54,.97),rgba(5,28,42,.95));
- border:1px solid rgba(45,173,156,.28);border-radius:16px;padding:16px 14px;
- box-shadow:0 14px 25px rgba(0,0,0,.14);margin:0 0 15px}
-.ajk-side-kicker{color:#8ce9cc;font-size:10px;font-weight:800;letter-spacing:.13em;margin-bottom:10px;overflow-wrap:anywhere}
-.ajk-side-rating{font-size:44px;color:#26e3a6;font-weight:850;line-height:1;letter-spacing:-.05em}
-.ajk-side-rating small{font-size:14px;color:#9abfba;margin-left:3px}
-.ajk-side-sub{font-size:13px;color:#c8ece2;margin-top:5px}
-.ajk-side-divider{height:1px;background:rgba(165,232,213,.15);margin:16px 0 7px}
-.ajk-side-metric{padding:11px 0;border-bottom:1px solid rgba(163,215,200,.11);
- display:flex;gap:6px;justify-content:space-between;align-items:center;min-width:0}
-.ajk-side-metric:last-child{border-bottom:0}
-.ajk-side-metric span{font-size:12px;color:#b5d6d5}
-.ajk-side-metric strong{font-size:16px;font-weight:800;color:#f3fffc;text-align:right;overflow-wrap:anywhere}
-.ajk-insight .ajk-side-metric{display:block}
-.ajk-insight .ajk-side-metric strong{display:block;text-align:left;margin-top:5px;color:#3be2a7;font-size:15px}
-.ajk-fixture-row{display:flex;justify-content:space-between;gap:8px;padding:12px 0;
- border-bottom:1px solid rgba(163,215,200,.12);font-size:12px}
-.ajk-fixture-row:last-child{border-bottom:0}
-.ajk-fixture-row strong{color:#e8fff7;white-space:nowrap}
-.ajk-fixture-row span{color:#a9d5ce;text-align:right}
-.ajk-guide>div{margin:0 0 13px}.ajk-guide>div:last-child{margin:0}
-.ajk-guide b{color:#eafff5;font-size:13px;display:block}
-.ajk-guide small{color:#a9cdd0;display:block;margin-top:4px;font-size:12px;line-height:1.4}
-/* preserve portrait readability and formation within the central column */
-.st-key-ajk_click_pitch{padding:12px 5px!important}
-.st-key-ajk_click_bench{padding:10px 6px!important}
-.st-key-ajk_click_pitch .player-portrait,.st-key-ajk_click_bench .player-portrait{max-width:100%}
-[data-testid="stTabs"] [data-baseweb="tab-list"]{justify-content:center;gap:12px!important}
-[data-testid="stTabs"] [data-baseweb="tab"]{min-width:170px;justify-content:center!important}
-@media(max-width:1100px){
- .ajk-sidecard{padding:11px 9px}
- .ajk-side-metric{display:block}
- .ajk-side-metric strong{display:block;text-align:left;margin-top:3px}
- .block-container{padding-left:12px!important;padding-right:12px!important}
-}
-@media(max-width:780px){
- [data-testid="stTabs"] [data-baseweb="tab"]{min-width:0;padding:8px!important}
- .ajk-side-metric{display:flex}.ajk-side-metric strong{margin-top:0}
- .ajk-panel-heading{margin-top:12px}
- .ajk-sidecard{margin-bottom:8px}
-}
-
-
-/* v6.8 — Cinematic Dashboard Edition. All styling; native Streamlit controls remain interactive. */
-:root{--ajk-neon:#20e6a0;--ajk-ice:#d9f8f3;--ajk-gold:#f4c452}
-.block-container{max-width:1660px!important;padding-left:clamp(13px,1.6vw,28px)!important;
- padding-right:clamp(13px,1.6vw,28px)!important;padding-top:.15rem!important}
-.ajk-hero{margin:0 auto 10px!important;max-width:1220px!important;min-height:130px!important;
- padding:18px clamp(18px,4vw,56px)!important;border-radius:20px!important;
- background:linear-gradient(90deg,rgba(2,21,36,.90),rgba(4,29,44,.68) 53%,rgba(5,28,43,.78))!important;
- border:1px solid rgba(46,209,181,.38)!important;box-shadow:0 18px 42px rgba(0,0,0,.22)!important}
-.ajk-hero:before{width:260px!important;height:200px!important;right:10%!important;top:-140px!important;
- border-color:rgba(28,243,167,.28)!important;box-shadow:0 0 85px rgba(22,214,151,.11)}
-.ajk-hero .ajk-brandline{justify-content:center!important;gap:22px!important}
-.ajk-hero .ajk-logo-mark{width:94px!important;height:94px!important;object-fit:contain!important;
- filter:drop-shadow(0 0 13px rgba(27,243,177,.25))}
-.ajk-hero .ajk-brandcopy{text-align:left}
-.ajk-hero h1{font-size:clamp(26px,3.5vw,52px)!important;letter-spacing:-.045em!important;
- font-weight:900!important;line-height:1.05!important}
-.ajk-hero p{font-size:13px!important;letter-spacing:.045em;color:#bbdce3!important;margin-top:9px!important}
-.ajk-hero .ajk-kicker{font-size:10px!important;letter-spacing:.22em!important;color:#88edce!important}
-/* Three substantial nav pills rather than tiny default tabs. */
-[data-testid="stTabs"] [data-baseweb="tab-list"]{
- display:flex!important;justify-content:center!important;gap:12px!important;
- border-bottom:0!important;margin:8px auto 22px!important;max-width:920px;
- padding:6px!important;border-radius:17px;
- background:rgba(3,22,38,.75)!important;border:1px solid rgba(63,177,176,.30)!important;
- box-shadow:0 10px 35px rgba(0,0,0,.15)}
-[data-testid="stTabs"] [data-baseweb="tab"]{
- flex:1!important;min-width:0!important;min-height:52px!important;justify-content:center!important;
- border-radius:12px!important;border:1px solid transparent!important;
- color:#edf9fb!important;font-size:clamp(12px,1vw,17px)!important;font-weight:750!important;
- background:rgba(9,38,58,.63)!important;transition:background .18s ease,box-shadow .18s ease}
-
-[data-testid="stTabs"] [data-baseweb="tab-highlight"],
-[data-testid="stTabs"] [data-baseweb="tab-border"]{display:none!important}
-.ajk-panel-heading{font-size:clamp(13px,1vw,18px)!important;margin:3px 0 12px!important;
- letter-spacing:.014em!important;text-shadow:0 2px 10px rgba(0,0,0,.25)}
-.ajk-sidecard{background:linear-gradient(135deg,rgba(5,29,47,.89),rgba(4,27,43,.91))!important;
- border:1px solid rgba(62,192,182,.37)!important;border-radius:20px!important;
- padding:20px 18px!important;box-shadow:0 12px 31px rgba(0,0,0,.26),inset 0 1px 0 rgba(163,250,234,.07)!important;
- backdrop-filter:blur(7px)}
-.ajk-side-kicker{font-size:11px!important;color:#69eec3!important}
-.ajk-side-metric{padding:13px 0!important}
-.ajk-side-metric span{font-size:13px!important}
-.ajk-side-metric strong{font-size:17px!important}
-.ajk-insight .ajk-side-metric strong{color:#48f7b5!important}
-.ajk-fixture-row{padding:14px 0!important}
-.ajk-guide{border-color:rgba(53,193,170,.3)!important}
-/* Give the pitch the bright stadium turf and clean glowing frame in the approved visual. */
-.st-key-ajk_click_pitch{
- position:relative!important;isolation:isolate!important;overflow:hidden!important;
- border:2px solid #20ea9a!important;border-radius:24px 24px 4px 4px!important;
- padding:12px 10px 24px!important;
- background:repeating-linear-gradient(180deg,rgba(255,255,255,.028) 0,rgba(255,255,255,.028) 120px,
- rgba(0,0,0,.027) 120px,rgba(0,0,0,.027) 240px),linear-gradient(160deg,#048c51,#006e41 85%)!important;
- box-shadow:0 0 0 1px rgba(14,228,143,.17),0 12px 37px rgba(1,14,17,.45),0 0 36px rgba(9,222,138,.15)!important}
-.st-key-ajk_click_pitch:before{content:"";z-index:-1;position:absolute;inset:22px 14px 15px;
- border:2px solid rgba(202,255,224,.42);pointer-events:none}
-.st-key-ajk_click_pitch:after{content:"";z-index:-1;position:absolute;left:28%;width:44%;top:24px;height:62px;
- border:2px solid rgba(211,255,229,.40);border-top:0;pointer-events:none}
-.st-key-ajk_click_pitch [data-testid="stButton"] button{
- background:linear-gradient(160deg,rgba(5,54,44,.90),rgba(4,42,36,.93))!important;
- border:1px solid rgba(191,255,223,.28)!important;border-radius:14px!important;
- box-shadow:0 5px 12px rgba(0,0,0,.13)!important;
- min-height:120px!important;color:#fff!important;overflow:hidden}
-.st-key-ajk_click_pitch [data-testid="stButton"] button:hover{
- border-color:#8dffd3!important;box-shadow:0 0 12px rgba(51,246,154,.31)!important}
-.st-key-ajk_click_pitch [data-testid="stButton"] button[kind="primary"]{
- border-color:#b6ffcf!important;box-shadow:0 0 0 2px rgba(182,255,207,.18)!important}
-.st-key-ajk_click_pitch [data-testid="stButton"] button img{max-height:85px!important;object-fit:contain!important}
-.st-key-ajk_click_pitch [data-testid="stButton"] button p,
-.st-key-ajk_click_bench [data-testid="stButton"] button p{font-weight:700!important;line-height:1.35!important}
-.st-key-ajk_click_bench{border-radius:4px 4px 22px 22px!important;
- border:2px solid #1ee79d!important;border-top:0!important;
- background:linear-gradient(180deg,rgba(0,76,58,.92),rgba(3,40,42,.97))!important;
- box-shadow:0 14px 31px rgba(0,0,0,.24),0 0 28px rgba(8,221,131,.12)!important}
-.st-key-ajk_click_bench [data-testid="stButton"] button{background:rgba(0,45,41,.8)!important;
- border:1px solid rgba(170,255,222,.22)!important;border-radius:13px!important;min-height:112px!important}
-.ajk-best-xi{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;
- border:1px solid rgba(42,228,148,.37);border-radius:13px;
- background:linear-gradient(100deg,rgba(5,96,64,.81),rgba(4,47,50,.82));
- padding:11px 15px;margin:6px 0 9px;color:#d7ffed}
-.ajk-best-xi strong{color:#54ffb9;font-size:17px}
-.ajk-best-xi span{font-size:12px;color:#bcf7de}
-/* Keep form readable on dark artwork, and make the top controls less visually dominant. */
-[data-testid="stTextInput"] input,[data-testid="stSelectbox"] div[data-baseweb="select"]>div{
- border-radius:11px!important;background:rgba(11,27,43,.91)!important;
- border-color:rgba(130,208,199,.23)!important}
-[data-testid="stExpander"]{background:rgba(4,25,40,.79)!important}
-@media(max-width:1100px){
- .ajk-sidecard{padding:13px 11px!important}
- .ajk-hero{min-height:100px!important}.ajk-hero .ajk-logo-mark{width:66px!important;height:66px!important}
- .st-key-ajk_click_pitch [data-testid="stButton"] button{min-height:98px!important}
-}
-@media(max-width:780px){
- .ajk-hero{padding:13px!important;min-height:0!important}
- .ajk-hero .ajk-brandline{gap:10px!important;justify-content:flex-start!important}
- .ajk-hero .ajk-logo-mark{width:52px!important;height:52px!important}
- .ajk-hero h1{font-size:clamp(20px,5.1vw,27px)!important}
- [data-testid="stTabs"] [data-baseweb="tab-list"]{gap:4px!important;padding:4px!important;margin-bottom:13px!important}
- [data-testid="stTabs"] [data-baseweb="tab"]{min-height:40px!important;font-size:11px!important;padding:6px 4px!important}
- .st-key-ajk_click_pitch [data-testid="stButton"] button{min-height:85px!important;padding:5px 2px!important}
- .st-key-ajk_click_pitch{padding:8px 4px 12px!important}
- .st-key-ajk_click_bench{padding:8px 3px!important}
- .st-key-ajk_click_bench [data-testid="stButton"] button{min-height:82px!important}
- .ajk-sidecard{backdrop-filter:none}
-}
-
-
-/* v6.9: mockup-first desktop composition; all original Streamlit interactions remain native. */
-:root{--mock-ink:#041725;--mock-card:rgba(4,24,40,.87);--mock-line:rgba(83,198,203,.30);--mock-mint:#25e5a3}
-.block-container{max-width: min(96vw, 1820px)!important;width:100%!important;padding:0.65rem clamp(12px,1.2vw,25px) 4rem!important}
-[data-testid="stMainBlockContainer"]{max-width:min(96vw,1820px)!important}
-[data-testid="stAppViewContainer"]{background-position:center top!important}
-/* Full-bleed branding and readable technology-meets-stadium look. */
-.ajk-hero{max-width:1440px!important;margin:0 auto 13px!important;background:linear-gradient(90deg,rgba(1,17,33,.55),rgba(2,24,40,.24) 50%,rgba(3,21,37,.55))!important;border:0!important;box-shadow:none!important;padding:12px 25px 19px!important;min-height:142px!important}
-.ajk-hero:before{display:none!important}
-.ajk-hero .ajk-brandline{justify-content:center!important;gap:18px!important}
-.ajk-hero .ajk-logo-mark{width:112px!important;height:112px!important;filter:drop-shadow(0 0 20px rgba(43,237,169,.42))!important}
-.ajk-hero .ajk-kicker{font-size:12px!important;letter-spacing:.27em!important;color:#8bd7e8!important;text-align:center!important}
-.ajk-hero h1{font-size:clamp(34px,4.0vw,68px)!important;letter-spacing:-.04em!important;font-weight:850!important;text-shadow:0 5px 22px rgba(0,0,0,.46)!important}
-.ajk-hero h1 span{color:#26f3a5!important}
-.ajk-hero p{font-size:clamp(11px,.95vw,16px)!important;letter-spacing:.12em!important;text-align:center!important;text-transform:uppercase!important}
-/* Compact team import remains accessible, but no longer dominates the dashboard. */
-[data-testid="stForm"]{background:rgba(2,23,39,.76)!important;border:1px solid var(--mock-line)!important;box-shadow:0 10px 30px rgba(0,0,0,.15)!important;border-radius:15px!important;padding:10px 15px!important}
-[data-testid="stForm"] label{font-size:11px!important}
-[data-testid="stTextInput"] input{min-height:38px!important}
-[data-testid="stSelectbox"] div[data-baseweb="select"]>div{min-height:38px!important}
-[data-testid="stButton"] button[kind="primary"],[data-testid="stFormSubmitButton"] button[kind="primary"]{background:linear-gradient(110deg,#12d897,#039964)!important;color:#05281d!important;font-weight:850!important}
-/* Primary navigation should look like the large game tabs in the reference. */
-[data-testid="stTabs"] [data-baseweb="tab-list"]{width:min(100%,930px)!important;margin:8px auto 22px!important;display:flex!important;justify-content:center!important;gap:0!important;padding:4px!important;background:linear-gradient(120deg,rgba(5,26,44,.95),rgba(6,35,54,.90))!important;border:1px solid rgba(67,173,204,.52)!important;border-radius:19px!important;box-shadow:0 12px 32px rgba(0,0,0,.3)!important}
-[data-testid="stTabs"] [data-baseweb="tab"]{flex:1 1 0!important;display:flex!important;justify-content:center!important;align-items:center!important;border-radius:15px!important;min-height:58px!important;padding:12px 7px!important;font-size:clamp(12px,1.3vw,21px)!important;font-weight:800!important;background:transparent!important;border:0!important;color:#effffb!important}
-
-[data-testid="stTabs"] [data-baseweb="tab-highlight"],[data-testid="stTabs"] [data-baseweb="tab-border"]{display:none!important}
-[data-testid="stTabs"] [data-baseweb="tab-panel"]{padding-top:6px!important}
-/* Side panels: larger typography and softer glass panels. */
-.ajk-panel-heading{font-size:clamp(13px,1.18vw,20px)!important;letter-spacing:0!important;font-weight:850!important;color:#f8ffff!important;margin:8px 0 13px!important}
-.ajk-sidecard{background:var(--mock-card)!important;border:1px solid var(--mock-line)!important;border-radius:20px!important;padding:clamp(12px,1.5vw,22px)!important;box-shadow:0 16px 44px rgba(0,5,15,.38),inset 0 1px rgba(150,238,229,.05)!important;backdrop-filter:blur(8px)!important}
-.ajk-side-kicker{font-size:clamp(10px,.85vw,14px)!important;color:#65f8bc!important}
-.ajk-side-rating{font-size:clamp(30px,2.3vw,46px)!important}
-.ajk-side-metric{padding:clamp(9px,1vw,16px) 0!important}
-.ajk-side-metric span{font-size:clamp(11px,1vw,15px)!important}
-.ajk-side-metric strong{font-size:clamp(13px,1.13vw,19px)!important}
-.ajk-fixture-row{padding:clamp(11px,.9vw,16px) 0!important;font-size:clamp(11px,.9vw,16px)!important}
-/* Put the full squad first: keep gameweek choices compact and let pitch be hero. */
-.ajk-best-xi{border-radius:16px!important;background:linear-gradient(100deg,rgba(0,95,65,.90),rgba(1,57,52,.87))!important;min-height:51px!important}
-.ajk-best-xi strong{color:#6bffc6!important}
-.st-key-ajk_click_pitch{padding:22px 13px 28px!important;border:2px solid #15e995!important;border-radius:25px 25px 0 0!important;box-shadow:0 15px 47px rgba(0,0,0,.36),0 0 40px rgba(13,210,133,.22)!important;background:repeating-linear-gradient(180deg,rgba(255,255,255,.025) 0,rgba(255,255,255,.025) 125px,rgba(0,0,0,.02) 125px,rgba(0,0,0,.02) 250px),linear-gradient(150deg,#07985b,#007846)!important}
-.st-key-ajk_click_pitch [data-testid="stButton"] button{background:linear-gradient(180deg,rgba(5,64,53,.36),rgba(2,36,35,.87))!important;min-height:clamp(122px,10vw,172px)!important;padding:8px 2px!important;border:1px solid rgba(185,255,226,.20)!important;border-radius:13px!important}
-.st-key-ajk_click_pitch [data-testid="stButton"] button img{max-height:clamp(70px,6.5vw,110px)!important;max-width:100%!important}
-.st-key-ajk_click_pitch [data-testid="stButton"] button p{font-size:clamp(9px,.9vw,14px)!important;line-height:1.3!important}
-.st-key-ajk_click_bench{padding:12px!important;background:rgba(2,44,43,.95)!important;border:2px solid #15e995!important;border-top:0!important;border-radius:0 0 24px 24px!important}
-.st-key-ajk_click_bench [data-testid="stButton"] button{min-height:clamp(99px,7.5vw,140px)!important}
-/* At tablet widths, favor native stacking and preserve touch targets. */
-@media(max-width:1100px){.ajk-hero{min-height:98px!important}.ajk-hero .ajk-logo-mark{width:76px!important;height:76px!important}.ajk-hero h1{font-size:clamp(24px,4vw,42px)!important}.ajk-sidecard{padding:12px!important}.st-key-ajk_click_pitch [data-testid="stButton"] button{min-height:102px!important}}
-@media(max-width:700px){.block-container{max-width:100%!important;padding:0.65rem 9px 3rem!important}.ajk-hero{padding:10px 4px!important;min-height:0!important}.ajk-hero .ajk-brandline{justify-content:center!important;gap:9px!important}.ajk-hero .ajk-logo-mark{width:51px!important;height:51px!important}.ajk-hero h1{font-size:clamp(20px,5.2vw,31px)!important}.ajk-hero .ajk-kicker{font-size:8px!important}.ajk-hero p{font-size:9px!important;letter-spacing:0!important}[data-testid="stTabs"] [data-baseweb="tab-list"]{margin-bottom:10px!important}[data-testid="stTabs"] [data-baseweb="tab"]{font-size:11px!important;min-height:46px!important}.st-key-ajk_click_pitch [data-testid="stButton"] button{min-height:90px!important;padding:3px 1px!important}.st-key-ajk_click_pitch [data-testid="stButton"] button img{max-height:58px!important}.st-key-ajk_click_pitch [data-testid="stButton"] button p{font-size:9px!important}.ajk-sidecard{backdrop-filter:none!important}}
-
-
-/* v7 mockup-alignment and captaincy reliability patch.
-   This block intentionally overrides only the existing display CSS. */
-:root{--ajk-card-glow:rgba(27,230,152,.21)}
-.block-container{width:100%!important;max-width:1760px!important;
-  padding:0.35rem clamp(13px,1.5vw,27px) 3rem!important}
-.ajk-hero{max-width:1500px!important;min-height:155px!important;
-  margin:0 auto 9px!important;padding:14px 26px 19px!important;
-  background:linear-gradient(180deg,rgba(1,17,31,.40),rgba(1,20,34,.13))!important;
-  border:none!important;box-shadow:none!important}
-.ajk-hero .ajk-brandline{justify-content:center!important}
-.ajk-hero .ajk-logo-mark{width:112px!important;height:112px!important}
-.ajk-hero h1{font-size:clamp(35px,3.45vw,60px)!important}
-.ajk-hero p{letter-spacing:.18em!important;color:#cbdfed!important}
-/* Keep the import form and options accessible but visually quiet. */
-[data-testid="stForm"]{max-width:1280px;margin:0 auto 3px!important;
- background:rgba(3,24,39,.79)!important;padding:8px 13px!important}
-[data-testid="stTabs"] [data-baseweb="tab-list"]{max-width:980px!important;
- margin:3px auto 16px!important;border-radius:20px!important;
- background:rgba(2,23,41,.88)!important}
-[data-testid="stTabs"] [data-baseweb="tab"]{min-height:61px!important;
- font-size:clamp(13px,1.25vw,21px)!important}
-.ajk-panel-heading{font-size:clamp(14px,1.12vw,19px)!important;
- margin:3px 0 9px!important}
-.ajk-sidecard{border-radius:20px!important;padding:clamp(13px,1.3vw,22px)!important;
- background:linear-gradient(155deg,rgba(4,30,47,.91),rgba(3,22,39,.91))!important;
- border:1px solid rgba(63,180,191,.34)!important}
-.ajk-side-metric{padding:clamp(9px,.9vw,13px) 0!important}
-/* Bigger stadium pitch, airier rows and portraits. */
-.st-key-ajk_click_pitch{padding:19px clamp(7px,.8vw,15px) 25px!important;
- border-radius:20px 20px 0 0!important;
- box-shadow:0 0 0 1px rgba(13,235,148,.22),0 0 38px rgba(0,238,137,.16)!important}
-.st-key-ajk_click_pitch [data-testid="stButton"] button{
- min-height:clamp(128px,10.3vw,176px)!important;
- padding:7px 3px!important;border-radius:11px!important;
- background:linear-gradient(180deg,rgba(3,54,41,.40),rgba(2,38,38,.92))!important;
- overflow:visible!important;position:relative!important}
-.st-key-ajk_click_pitch [data-testid="stButton"] button img{
- max-height:clamp(72px,6.6vw,112px)!important;object-fit:contain!important}
-.st-key-ajk_click_pitch [data-testid="stButton"] button p,
-.st-key-ajk_click_bench [data-testid="stButton"] button p{
- font-size:clamp(10px,.85vw,14px)!important;line-height:1.24!important;
- overflow-wrap:anywhere!important}
-.st-key-ajk_click_bench [data-testid="stButton"] button{
- overflow:visible!important;position:relative!important}
-/* Keep decorative C / VC indicators entirely within the player card, never clipped. */
-.st-key-ajk_click_pitch [class*="st-key-pitch_click_"][class*="_captain"] button::after,
-.st-key-ajk_click_bench [class*="st-key-pitch_click_"][class*="_captain"] button::after,
-.st-key-ajk_click_pitch [class*="st-key-pitch_click_"][class*="_vice"] button::after,
-.st-key-ajk_click_bench [class*="st-key-pitch_click_"][class*="_vice"] button::after{
- top:4px!important;right:4px!important;z-index:20!important;font-size:10px!important;
- padding:3px 6px!important}
-/* At less than desktop width, prefer legible cards over squeezing three columns. */
-@media(max-width:1080px){
- .ajk-hero{min-height:105px!important}
- .ajk-hero .ajk-logo-mark{width:75px!important;height:75px!important}
- .ajk-hero h1{font-size:clamp(25px,3.8vw,43px)!important}
- .st-key-ajk_click_pitch [data-testid="stButton"] button{min-height:108px!important}
- .st-key-ajk_click_pitch [data-testid="stButton"] button img{max-height:65px!important}
-}
-@media(max-width:700px){
- .ajk-hero{padding:10px 6px!important;min-height:0!important}
- .ajk-hero .ajk-logo-mark{width:49px!important;height:49px!important}
- .ajk-hero h1{font-size:clamp(19px,5vw,30px)!important}
- [data-testid="stTabs"] [data-baseweb="tab"]{min-height:45px!important;font-size:11px!important}
- .st-key-ajk_click_pitch [data-testid="stButton"] button{min-height:91px!important}
- .st-key-ajk_click_pitch [data-testid="stButton"] button img{max-height:53px!important}
- .st-key-ajk_click_pitch [data-testid="stButton"] button p,
- .st-key-ajk_click_bench [data-testid="stButton"] button p{font-size:9px!important}
-}
-
-
-/* v7.1: deliberate mockup-first composition, not another width-only patch. */
-[data-testid="stMainBlockContainer"]{max-width:1740px!important}
-.block-container{max-width:1740px!important;width:calc(100% - 26px)!important;padding:0.2rem 0 3rem!important}
-.ajk-hero{max-width:100%!important;min-height:155px!important;padding:9px 20px 14px!important;margin:0 auto 7px!important}
-.ajk-hero .ajk-logo-mark{width:102px!important;height:102px!important}
-.ajk-hero h1{font-size:clamp(32px,3.4vw,60px)!important}
-/* Setup expanders are deliberately compact; opening them still exposes native widgets. */
-[data-testid="stExpander"]{background:rgba(2,23,39,.74)!important;border:1px solid rgba(73,179,189,.25)!important;border-radius:11px!important}
-[data-testid="stExpander"] summary{min-height:31px!important;padding:4px 12px!important;font-size:12px!important}
-[data-testid="stExpander"] [data-testid="stVerticalBlock"]{gap:.38rem!important}
-/* Three prominent navigation segments like the reference. */
-[data-testid="stTabs"] [data-baseweb="tab-list"]{margin:6px auto 12px!important;width:min(100%,1000px)!important;max-width:1000px!important;min-height:61px!important}
-[data-testid="stTabs"] [data-baseweb="tab"]{font-size:clamp(13px,1.4vw,22px)!important;min-height:59px!important}
-/* Sidebar cards remain subordinate to the centre pitch. */
-.ajk-sidecard{padding:14px!important;background:rgba(2,25,42,.91)!important;border-radius:19px!important}
-.ajk-panel-heading{font-size:clamp(13px,1.1vw,20px)!important;margin:0 0 9px!important}
-/* Player portraits larger and cards more open, similar to mockup. */
-.st-key-ajk_click_pitch{padding:13px 12px 22px!important;border-radius:20px 20px 0 0!important}
-.st-key-ajk_click_pitch [data-testid="stButton"] button{min-height:clamp(121px,9vw,157px)!important;background:linear-gradient(180deg,rgba(4,73,52,.18),rgba(2,30,35,.76))!important}
-.st-key-ajk_click_pitch [data-testid="stButton"] button img{max-height:clamp(76px,6.9vw,115px)!important;object-fit:contain!important}
-.st-key-ajk_click_bench [data-testid="stButton"] button img{max-height:76px!important}
-@media(max-width:1050px){.block-container{width:calc(100% - 18px)!important}.ajk-hero{min-height:110px!important}.ajk-hero .ajk-logo-mark{width:70px!important;height:70px!important}}
-@media(max-width:700px){.block-container{width:calc(100% - 12px)!important}.ajk-hero{padding:6px!important;min-height:0!important}.ajk-hero .ajk-logo-mark{width:48px!important;height:48px!important}.st-key-ajk_click_pitch [data-testid="stButton"] button{min-height:90px!important}}
-
-
-/* v7.3: one authoritative tab theme. Low-opacity emerald-to-navy, not a solid fill. */
+[data-testid="stButton"] button:hover { border-color:#56dcb0 !important; }
 [data-testid="stTabs"] [data-baseweb="tab-list"] {
-  background:linear-gradient(110deg,rgba(3,24,40,.74),rgba(6,31,44,.57))!important;
-  border:1px solid rgba(68,171,173,.24)!important;
-  border-radius:18px!important;
-  padding:5px!important;
-  box-shadow:0 10px 28px rgba(0,0,0,.19)!important;
+  display:flex !important; gap:6px !important; padding:5px !important;
+  background:#101d2c !important; border:1px solid var(--ajk-line) !important;
+  border-radius:12px !important; margin:8px 0 15px !important;
 }
-[data-testid="stTabs"] [data-baseweb="tab"],
-[data-testid="stTabs"] button[role="tab"] {
-  background:none!important;
-  background-color:transparent!important;
-  background-image:none!important;
-  border:1px solid transparent!important;
-  border-radius:13px!important;
-  color:#d9eae9!important;
-  transition:background .2s ease,border-color .2s ease,box-shadow .2s ease!important;
+[data-testid="stTabs"] [data-baseweb="tab"] {
+  flex:1 1 0 !important; justify-content:center !important; min-height:42px !important;
+  padding:8px 12px !important; border:1px solid transparent !important;
+  border-radius:8px !important; background:transparent !important;
+  color:var(--ajk-muted) !important; font-weight:700 !important;
 }
-[data-testid="stTabs"] [data-baseweb="tab"][aria-selected="true"],
-[data-testid="stTabs"] button[role="tab"][aria-selected="true"] {
-  background-color:rgba(11,92,85,.16)!important;
-  background-image:linear-gradient(105deg,rgba(28,183,140,.24) 0%,rgba(13,90,115,.09) 100%)!important;
-  border:1px solid rgba(74,230,181,.50)!important;
-  color:#a3ffdc!important;
-  box-shadow:inset 0 1px rgba(193,255,226,.08),0 0 13px rgba(15,202,144,.07)!important;
-}
-[data-testid="stTabs"] [data-baseweb="tab"]:hover:not([aria-selected="true"]),
-[data-testid="stTabs"] button[role="tab"]:hover:not([aria-selected="true"]) {
-  background:rgba(16,185,129,.07)!important;
+[data-testid="stTabs"] [data-baseweb="tab"][aria-selected="true"] {
+  background:var(--ajk-green-soft) !important; border-color:rgba(57,214,160,.35) !important;
+  color:#8df0cb !important;
 }
 [data-testid="stTabs"] [data-baseweb="tab-highlight"],
-[data-testid="stTabs"] [data-baseweb="tab-border"] {
-  display:none!important;
-  background:transparent!important;
+[data-testid="stTabs"] [data-baseweb="tab-border"] { display:none !important; }
+.ajk-hero {
+  max-width:100% !important; min-height:0 !important; margin:0 0 12px !important;
+  padding:7px 0 13px !important; background:transparent !important;
+  border:0 !important; border-bottom:1px solid var(--ajk-line) !important;
+  border-radius:0 !important; box-shadow:none !important;
 }
-/* Confirmed FPL player price movement panel, not a price-change forecast. */
-.ajk-pricewatch-panel .ajk-side-kicker{margin-bottom:9px}
-.ajk-price-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-bottom:12px}
-.ajk-price-summary div{border:1px solid rgba(148,214,195,.18);border-radius:9px;padding:7px 2px;text-align:center;background:rgba(6,29,40,.5)}
-.ajk-price-summary b{display:block;font-size:17px;line-height:1.3}
-.ajk-price-summary small{display:block;color:#a4c2c5;font-size:9px}
-.ajk-price-up{color:#63e3b1!important}.ajk-price-down{color:#ff9a9a!important}.ajk-price-flat{color:#b5c8cc!important}
-.ajk-price-group{font-size:10px;color:#a4f9d8;letter-spacing:.06em;font-weight:800;text-transform:uppercase;margin:13px 0 5px}
-.ajk-price-row{display:flex;align-items:center;gap:6px;border-bottom:1px solid rgba(124,187,187,.12);padding:7px 0;font-size:11px}
-.ajk-price-player{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
-.ajk-price-player strong{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ajk-price-player small{font-size:9px;color:#91adb8}
-.ajk-price-number{text-align:right;font-size:10px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.ajk-price-number strong{display:block;font-size:11px}
-.ajk-price-scroll{max-height:340px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(50,208,157,.38) transparent}
-.ajk-price-note{color:#93b9bc;font-size:10px;margin-top:12px;line-height:1.45}
-@media(max-width:700px){[data-testid="stTabs"] [data-baseweb="tab"]{border-radius:9px!important}}
-
-
-/* v7.8 — premium cinematic pitch: striped textured turf, spotlight and crisp markings.
-   This final block intentionally overrides older pitch-only rules without touching the
-   interactive Streamlit buttons, captaincy or transfer logic. */
+.ajk-hero::before,.ajk-hero::after { display:none !important; content:none !important; }
+.ajk-brandline { display:flex; align-items:center; gap:12px; }
+.ajk-logo-mark { width:42px !important; height:42px !important; object-fit:contain; filter:none !important; }
+.ajk-brandcopy { min-width:0; }
+.ajk-kicker { display:none !important; }
+.ajk-hero h1 { margin:0 !important; font-size:clamp(21px,2.2vw,29px) !important; line-height:1.15 !important; color:var(--ajk-text) !important; }
+.ajk-hero h1 span { color:var(--ajk-green) !important; }
+.ajk-hero p { margin:4px 0 0 !important; font-size:12px !important; color:var(--ajk-muted) !important; letter-spacing:.02em !important; text-transform:none !important; }
+.ajk-panel-heading { color:var(--ajk-text); font-size:15px; font-weight:800; margin:5px 0 10px; }
+.ajk-sidecard { padding:14px !important; margin:0 0 10px; }
+.ajk-side-kicker { color:#7ce6c0; font-size:10px; font-weight:800; letter-spacing:.12em; margin-bottom:8px; }
+.ajk-side-rating { color:var(--ajk-green); font-size:38px; font-weight:850; line-height:1; }
+.ajk-side-rating small,.ajk-side-sub,.ajk-side-metric span,.ajk-fixture-row span { color:var(--ajk-muted); }
+.ajk-side-metric { display:flex; justify-content:space-between; gap:8px; padding:9px 0; border-bottom:1px solid rgba(154,171,186,.12); }
+.ajk-side-metric:last-child { border:0; }
+.ajk-side-metric strong { color:var(--ajk-text); text-align:right; }
+.ajk-insight .ajk-side-metric { display:block; }
+.ajk-insight .ajk-side-metric strong { display:block; text-align:left; margin-top:4px; color:#7ce6c0; }
+.ajk-fixture-row { display:flex; justify-content:space-between; gap:8px; padding:10px 0; border-bottom:1px solid rgba(154,171,186,.12); font-size:12px; }
+.ajk-fixture-row:last-child { border:0; }
+.ajk-fixture-row strong { color:var(--ajk-text); }
+.ajk-guide b { display:block; color:var(--ajk-text); }
+.ajk-guide small { display:block; color:var(--ajk-muted); line-height:1.45; margin-top:3px; }
+.v834-stats {
+  display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0;
+  background:var(--ajk-panel); border:1px solid var(--ajk-line); border-radius:13px; padding:10px 5px;
+}
+.v834-stats > div { min-width:0; padding:5px 12px; border-right:1px solid var(--ajk-line); }
+.v834-stats > div:last-child { border:0; }
+.v834-stats span,.v834-stats small { display:block; color:var(--ajk-muted); font-size:11px; }
+.v834-stats strong { display:block; color:var(--ajk-text); font-size:clamp(18px,1.8vw,25px); line-height:1.2; }
+.v834-stats > div:first-child strong { color:var(--ajk-green); }
+.st-key-v834_pitch,.squad-view { max-width:900px !important; margin-left:auto !important; margin-right:auto !important; }
+.ajk-best-xi { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; padding:10px 13px; margin:7px 0; background:var(--ajk-green-soft); border:1px solid rgba(57,214,160,.28); border-radius:10px; color:#d9f8eb; }
+.ajk-best-xi strong { color:#7ce6c0; }
 .st-key-ajk_click_pitch {
-  position: relative !important;
-  isolation: isolate !important;
-  overflow: hidden !important;
-  border: 2px solid rgba(30, 255, 182, .91) !important;
-  border-radius: 23px 23px 4px 4px !important;
-  padding: clamp(14px, 1.3vw, 23px) clamp(7px, 1vw, 15px) 26px !important;
-  background-color: #006d3c !important;
-  background-image:
-    /* overhead stadium floodlights */
-    radial-gradient(ellipse 33% 26% at 2% 0%, rgba(151,255,232,.22), transparent 91%),
-    radial-gradient(ellipse 33% 26% at 98% 0%, rgba(130,252,230,.18), transparent 91%),
-    /* central grass spotlight */
-    radial-gradient(ellipse 70% 59% at 50% 43%, rgba(129,255,64,.23), transparent 82%),
-    /* dark stadium vignette at edges */
-    radial-gradient(ellipse 82% 74% at 50% 40%, transparent 36%, rgba(0,29,20,.42) 100%),
-    /* subtle turf grain, inexpensive CSS-only texture */
-    repeating-linear-gradient(108deg, transparent 0px, rgba(224,255,188,.016) 1px, transparent 2px, transparent 6px),
-    /* vertical mowing stripes, visible beneath the cards */
-    repeating-linear-gradient(90deg,
-      rgba(7,97,48,.14) 0%, rgba(7,97,48,.14) 12.5%,
-      rgba(88,185,48,.12) 12.5%, rgba(88,185,48,.12) 25%),
-    linear-gradient(165deg,#0e9b43 0%,#09813b 42%,#03552d 100%) !important;
-  box-shadow: inset 0 0 42px rgba(0, 21, 15, .56),
-              inset 0 0 5px rgba(216,255,230,.18),
-              0 0 0 1px rgba(7,255,169,.21),
-              0 0 21px rgba(15,255,180,.29),
-              0 22px 55px rgba(0,9,17,.48) !important;
+  padding:13px 9px 17px !important; border:1px solid #267b5d !important;
+  border-radius:15px 15px 4px 4px !important;
+  background:repeating-linear-gradient(180deg,#176344 0,#176344 105px,#1a6b49 105px,#1a6b49 210px) !important;
 }
-/* Field outline; always behind content and non-interactive. */
-.st-key-ajk_click_pitch::before {
-  content: "" !important;
-  display: block !important;
-  position: absolute !important;
-  inset: 14px 12px 14px !important;
-  border: 2px solid rgba(238,255,246,.74) !important;
-  border-radius: 4px !important;
-  z-index: 0 !important;
-  box-shadow: 0 0 8px rgba(197,255,230,.34),
-              inset 0 0 8px rgba(197,255,230,.12) !important;
-  pointer-events: none !important;
-}
-/* Top penalty area */
-.st-key-ajk_click_pitch::after {
-  content: "" !important;
-  display: block !important;
-  position: absolute !important;
-  width: 44% !important;
-  height: clamp(65px, 7vw, 103px) !important;
-  left: 28% !important;
-  top: 14px !important;
-  border: 2px solid rgba(235,255,247,.63) !important;
-  border-top: 0 !important;
-  border-radius: 0 0 3px 3px !important;
-  z-index: 0 !important;
-  box-shadow: 0 4px 8px rgba(174,255,220,.10) !important;
-  pointer-events: none !important;
-}
-.st-key-ajk_click_pitch > div { position: relative; z-index: 1; }
-.st-key-ajk_click_pitch [data-testid="stButton"] button {
-  background: linear-gradient(165deg,
-     rgba(2,85,54,.83) 0%, rgba(2,57,44,.93) 64%, rgba(0,37,35,.97) 100%) !important;
-  border: 1px solid rgba(125,255,204,.55) !important;
-  border-radius: 16px !important;
-  color: #f6fff9 !important;
-  box-shadow: inset 0 1px 0 rgba(230,255,242,.12),
-              0 9px 24px rgba(0,25,22,.25),
-              0 0 8px rgba(13,220,142,.14) !important;
-  transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease !important;
-}
-.st-key-ajk_click_pitch [data-testid="stButton"] button:hover {
-  transform: translateY(-2px) !important;
-  border-color: #b6ffe0 !important;
-  box-shadow: 0 0 0 1px rgba(190,255,226,.40),
-              0 0 18px rgba(38,247,167,.46),
-              0 13px 28px rgba(0,25,22,.35) !important;
-}
-.st-key-ajk_click_pitch [data-testid="stButton"] button[kind="primary"] {
-  border-color: #e2fff3 !important;
-  box-shadow: 0 0 0 2px rgba(157,255,211,.26),
-              0 0 18px rgba(25,251,165,.43) !important;
-}
-/* Keep existing gold/silver captain badges readable above the glass-card effect. */
-.st-key-ajk_click_pitch [class*="st-key-pitch_click_"][class*="_captain"] button {
-  border-color: #f4d35f !important;
-  box-shadow: 0 0 0 1px rgba(250,211,85,.33), 0 0 13px rgba(244,211,95,.32) !important;
-}
-.st-key-ajk_click_pitch [class*="st-key-pitch_click_"][class*="_vice"] button {
-  border-color: #d5efff !important;
-  box-shadow: 0 0 0 1px rgba(210,239,255,.29), 0 0 12px rgba(156,210,255,.27) !important;
-}
-/* Bench belongs visually to the pitch, but without mowing stripes under text. */
 .st-key-ajk_click_bench {
-  border-color: rgba(30,255,182,.85) !important;
-  background: linear-gradient(180deg,rgba(1,67,49,.96),rgba(1,32,39,.98)) !important;
-  box-shadow: inset 0 9px 23px rgba(0,24,24,.25),
-              0 10px 29px rgba(0,13,20,.34), 0 0 18px rgba(12,230,155,.16) !important;
+  padding:10px 8px !important; border:1px solid #267b5d !important; border-top:0 !important;
+  border-radius:0 0 15px 15px !important; background:#123d32 !important;
 }
+.st-key-ajk_click_pitch [data-testid="stButton"] button,
 .st-key-ajk_click_bench [data-testid="stButton"] button {
-  background: linear-gradient(160deg,rgba(3,65,52,.9),rgba(2,33,39,.96)) !important;
-  border-color: rgba(126,246,210,.36) !important;
+  width:100%; min-height:94px !important; height:auto !important; padding:5px 3px !important;
+  border:1px solid rgba(225,255,239,.25) !important; border-radius:9px !important;
+  background:rgba(7,40,33,.88) !important; color:#f4fff9 !important;
+  box-shadow:none !important; white-space:normal !important; line-height:1.25 !important;
 }
-@media(max-width:700px){
-  .st-key-ajk_click_pitch {padding: 10px 4px 14px !important; border-radius: 16px 16px 3px 3px !important;}
-  .st-key-ajk_click_pitch::before {inset: 8px 5px 8px !important; border-width: 1px !important;}
-  .st-key-ajk_click_pitch::after {top: 8px !important; height: 48px !important; border-width: 1px !important;}
-  .st-key-ajk_click_pitch [data-testid="stButton"] button {border-radius: 10px !important;}
+.st-key-ajk_click_pitch [data-testid="stButton"] button:hover,
+.st-key-ajk_click_bench [data-testid="stButton"] button:hover { border-color:#8ceac2 !important; }
+.st-key-ajk_click_pitch [data-testid="stButton"] button[kind="primary"],
+.st-key-ajk_click_bench [data-testid="stButton"] button[kind="primary"] { border:2px solid #f3d27b !important; background:#205c43 !important; }
+.st-key-ajk_click_pitch [data-testid="stButton"] button img,
+.st-key-ajk_click_bench [data-testid="stButton"] button img {
+  display:block; width:auto !important; height:56px !important; max-height:56px !important;
+  max-width:92% !important; object-fit:contain !important; margin:0 auto 4px;
 }
-@media(prefers-reduced-motion:reduce){
-  .st-key-ajk_click_pitch [data-testid="stButton"] button {transition:none!important;}
-  .st-key-ajk_click_pitch [data-testid="stButton"] button:hover {transform:none!important;}
+.st-key-ajk_click_pitch [data-testid="stButton"] button p,
+.st-key-ajk_click_bench [data-testid="stButton"] button p { margin:0 !important; font-size:11px !important; font-weight:650 !important; line-height:1.25 !important; }
+.st-key-ajk_click_pitch [class*="st-key-pitch_click_"][class*="_captain"] button,
+.st-key-ajk_click_bench [class*="st-key-pitch_click_"][class*="_captain"] button { border-color:#f1c66d !important; }
+.st-key-ajk_click_pitch [class*="st-key-pitch_click_"][class*="_vice"] button,
+.st-key-ajk_click_bench [class*="st-key-pitch_click_"][class*="_vice"] button { border-color:#b8d6ee !important; }
+.st-key-ajk_click_pitch [class*="st-key-pitch_click_"][class*="_captain"] button::after,
+.st-key-ajk_click_bench [class*="st-key-pitch_click_"][class*="_captain"] button::after,
+.st-key-ajk_click_pitch [class*="st-key-pitch_click_"][class*="_vice"] button::after,
+.st-key-ajk_click_bench [class*="st-key-pitch_click_"][class*="_vice"] button::after {
+  position:absolute; top:-7px; right:-3px; z-index:3; padding:2px 5px;
+  border-radius:20px; font-size:8px; font-weight:850; white-space:nowrap;
 }
-
-
-/* v7.9 unified Team & Planning toolbar */
-[data-testid="stExpander"]{margin-bottom:7px!important}
-[data-testid="stExpander"] details summary{padding-top:7px!important;padding-bottom:7px!important}
-[data-testid="stExpander"] [data-testid="stExpanderDetails"]{padding-top:7px!important;padding-bottom:9px!important}
-@media (min-width:850px){
-  [data-testid="stExpander"] [data-testid="stForm"]{padding-bottom:0!important}
+.st-key-ajk_click_pitch [class*="st-key-pitch_click_"][class*="_captain"] button::after,
+.st-key-ajk_click_bench [class*="st-key-pitch_click_"][class*="_captain"] button::after { content:"👑 C"; background:#f1c66d; color:#342609; }
+.st-key-ajk_click_pitch [class*="st-key-pitch_click_"][class*="_vice"] button::after,
+.st-key-ajk_click_bench [class*="st-key-pitch_click_"][class*="_vice"] button::after { content:"◆ VC"; background:#c6dced; color:#193246; }
+.squad-view { color:#f4fff9; margin:12px auto 17px; }
+.squad-field { position:relative; overflow:hidden; border-radius:14px 14px 4px 4px; padding:34px 8px 15px; background:repeating-linear-gradient(180deg,#176344 0,#176344 85px,#1a6b49 85px,#1a6b49 170px); box-shadow:inset 0 0 0 1px rgba(255,255,255,.35); }
+.squad-field:before { content:""; position:absolute; inset:39px 8px 7px; border:1px solid rgba(255,255,255,.45); pointer-events:none; }
+.squad-pitch-topline { position:absolute; top:7px; left:12px; right:12px; display:flex; justify-content:space-between; color:#f4fff9; font-size:11px; font-weight:800; }
+.squad-goal,.squad-penalty,.squad-centreline,.squad-centrecircle { position:absolute; pointer-events:none; border:1px solid rgba(255,255,255,.35); }
+.squad-goal { top:39px; left:39%; width:22%; height:22px; border-top:0; }
+.squad-penalty { top:39px; left:27%; width:46%; height:68px; border-top:0; }
+.squad-centreline { top:52%; left:8px; right:8px; border-width:1px 0 0; }
+.squad-centrecircle { top:52%; left:50%; width:86px; height:86px; transform:translate(-50%,-50%); border-radius:50%; }
+.squad-formation-row { position:relative; z-index:1; display:flex; justify-content:space-evenly; align-items:start; gap:5px; margin:8px auto 14px; min-height:100px; }
+.squad-formation-row.pos-1 { margin-top:0; }
+.squad-formation-row.pos-4 { margin-bottom:0; }
+.squad-player { position:relative; flex:0 1 120px; min-width:0; max-width:140px; text-align:center; }
+.squad-photo { display:flex; justify-content:center; }
+.squad-player .portrait-shell { width:60px; height:62px; margin:0 auto -3px; background:rgba(3,45,33,.3); border-radius:8px 8px 0 0; overflow:hidden; }
+.squad-player .player-portrait { width:58px; height:61px; object-fit:contain; }
+.squad-player-label { position:relative; padding:4px 2px; min-height:34px; border-radius:5px; background:#f1f7f4; color:#15231e; }
+.squad-player-label strong { display:block; font-size:10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.squad-player-label small { display:block; color:#315b4a; font-size:9px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.squad-player .captain-marker { position:absolute; top:-7px; right:-4px; z-index:3; padding:2px 5px; border-radius:20px; font-size:8px; font-weight:850; }
+.squad-player .captain-marker--c { background:#f1c66d; color:#342609; }
+.squad-player .captain-marker--vc { background:#c6dced; color:#193246; }
+.squad-warning { position:absolute; top:0; right:5%; z-index:4; width:20px; height:20px; display:grid; place-items:center; border-radius:50%; background:#102c24; border:1px solid #fff; font-size:13px; }
+.squad-bench { padding:10px 8px; background:#123d32; border:1px solid #267b5d; border-top:0; border-radius:0 0 14px 14px; }
+.squad-bench-heading { display:flex; justify-content:space-between; gap:8px; margin:0 2px 9px; }
+.squad-bench-heading strong { font-size:11px; letter-spacing:.08em; }
+.squad-bench-heading span { color:#b6d8c8; font-size:10px; }
+.squad-bench-row { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; justify-items:center; }
+.squad-bench-row .squad-player { width:100%; max-width:125px; }
+.bench-number { position:absolute; left:0; top:0; z-index:3; padding:1px 4px; border-radius:4px; background:#e4f8eb; color:#173e2d; font-size:9px; font-weight:800; }
+.transfer-faces { display:flex; align-items:center; justify-content:center; gap:12px; padding:10px; margin:8px 0; }
+.transfer-person { flex:1; min-width:0; text-align:center; }
+.transfer-person img { width:70px; height:78px; max-width:100%; object-fit:contain; }
+.transfer-person strong { display:block; color:var(--ajk-text); overflow-wrap:anywhere; }
+.transfer-person small { display:block; color:var(--ajk-muted); }
+.transfer-arrow { color:var(--ajk-green); font-size:25px; }
+.ajk-rating .main { color:var(--ajk-green); font-size:28px; font-weight:850; }
+.ajk-rating .sub,.ajk-rating .eyebrow,.ajk-verdict .explain { color:var(--ajk-muted); }
+.ajk-verdict { padding:14px 16px; border-left:3px solid var(--ajk-green) !important; }
+.st-key-v833_decision { padding:14px !important; background:var(--ajk-panel) !important; border:1px solid var(--ajk-line) !important; border-radius:13px !important; }
+.st-key-v833_decision h3 { color:#8ceac2 !important; }
+.st-key-v833_decision [data-testid="stMetric"] { background:transparent !important; border:0 !important; padding:5px 0 !important; }
+.st-key-v833_decision .transfer-faces { max-width:470px; margin:7px auto; background:transparent !important; border:0 !important; }
+.ajk-budget-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:2px 0 12px; }
+.ajk-budget-eyebrow { color:#7ce6c0; font-size:9px; font-weight:850; letter-spacing:.14em; }
+.ajk-budget-title { color:var(--ajk-text); font-size:18px; font-weight:800; margin-top:2px; }
+.ajk-budget-status { padding:5px 9px; border:1px solid var(--ajk-line); border-radius:20px; color:var(--ajk-muted); font-size:10px; white-space:nowrap; }
+.ajk-budget-status.is-verified { color:#7ce6c0; border-color:rgba(57,214,160,.35); background:var(--ajk-green-soft); }
+.ajk-budget-status.is-estimated { color:#f1c66d; border-color:rgba(241,198,109,.35); }
+.ajk-budget-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:9px; }
+.ajk-budget-card,.ajk-budget-scenario { min-width:0; padding:12px; border:1px solid var(--ajk-line); border-radius:11px; background:var(--ajk-panel-2); }
+.ajk-budget-card span,.ajk-budget-card small,.ajk-budget-scenario span,.ajk-budget-scenario small { display:block; color:var(--ajk-muted); font-size:10px; }
+.ajk-budget-card strong { display:block; color:var(--ajk-text); font-size:21px; margin:4px 0; }
+.ajk-budget-subhead { display:flex; justify-content:space-between; margin:14px 0 8px; }
+.ajk-budget-subhead strong { display:block; color:var(--ajk-text); font-size:12px; }
+.ajk-budget-subhead span { display:block; color:var(--ajk-muted); font-size:10px; margin-top:2px; }
+.ajk-budget-scenarios { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.ajk-budget-scenario strong { display:block; color:var(--ajk-text); font-size:18px; margin:5px 0; }
+.ajk-budget-scenario.caution { border-color:rgba(241,198,109,.28); }
+.ajk-budget-scenario.caution strong { color:#f1c66d; }
+.ajk-budget-scenario.upside strong { color:#7ce6c0; }
+.ajk-budget-note { color:var(--ajk-muted); font-size:10px; margin-top:8px; }
+.ajk-budget-table-wrap { overflow-x:auto; border:1px solid var(--ajk-line); border-radius:10px; }
+.ajk-budget-table { width:100%; min-width:610px; border-collapse:collapse; font-size:11px; }
+.ajk-budget-table th,.ajk-budget-table td { padding:9px 10px; text-align:left; border-bottom:1px solid var(--ajk-line); white-space:nowrap; }
+.ajk-budget-table th { color:#8ceac2; background:#142337; font-size:10px; }
+.ajk-budget-table td:first-child { color:var(--ajk-text); font-weight:750; }
+@media(max-width:900px) {
+  .ajk-budget-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .v834-stats { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .v834-stats > div:nth-child(3) { border-right:0; }
 }
-
-/* v8.9 — rolling budget dashboard: clear hierarchy, compact cards, responsive table */
-.ajk-budget-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:3px 0 12px}
-.ajk-budget-eyebrow{font-size:9px;font-weight:850;letter-spacing:.16em;color:#79d9bd;margin-bottom:4px}
-.ajk-budget-title{font-size:19px;line-height:1.2;font-weight:800;letter-spacing:-.025em;color:#f2fbff}
-.ajk-budget-status{flex:none;border-radius:999px;padding:6px 10px;font-size:10px;font-weight:750;letter-spacing:.02em}
-.ajk-budget-status.is-verified{color:#9af0ce;background:rgba(27,153,108,.15);border:1px solid rgba(69,212,155,.34)}
-.ajk-budget-status.is-estimated{color:#f5d58c;background:rgba(181,127,37,.13);border:1px solid rgba(235,184,86,.3)}
-.ajk-budget-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
-.ajk-budget-card{min-width:0;padding:13px 14px 12px;border-radius:13px;border:1px solid rgba(109,179,183,.20);
- background:linear-gradient(145deg,rgba(13,42,59,.96),rgba(7,29,45,.96));box-shadow:0 6px 16px rgba(0,0,0,.10)}
-.ajk-budget-card span{display:block;font-size:10px;color:#a9c9d0;font-weight:650;line-height:1.3}
-.ajk-budget-card strong{display:block;font-size:clamp(18px,2vw,25px);font-weight:850;letter-spacing:-.045em;color:#f3fffc;margin:5px 0 2px;white-space:nowrap}
-.ajk-budget-card small{display:block;font-size:10px;color:#83a9b2;line-height:1.35}
-.ajk-budget-subhead{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:14px 0 9px}
-.ajk-budget-subhead strong{display:block;font-size:13px;color:#eaf9f8;font-weight:800}
-.ajk-budget-subhead span{display:block;font-size:10px;color:#91b4bf;margin-top:2px}
-.ajk-budget-scenarios{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
-.ajk-budget-scenario{padding:11px 13px;border-radius:12px;background:rgba(7,29,44,.78);border:1px solid rgba(107,174,179,.18);min-width:0}
-.ajk-budget-scenario>span{display:block;font-size:10px;font-weight:750;color:#b8d2d7}
-.ajk-budget-scenario strong{display:block;font-size:20px;letter-spacing:-.035em;color:#f2fffb;margin:4px 0 1px}
-.ajk-budget-scenario small{display:block;font-size:10px;color:#86aab4}
-.ajk-budget-scenario.caution{border-color:rgba(225,177,91,.30);background:linear-gradient(140deg,rgba(80,57,26,.23),rgba(7,29,44,.78))}
-.ajk-budget-scenario.caution strong{color:#f3d18b}
-.ajk-budget-scenario.upside{border-color:rgba(55,190,143,.24)}
-.ajk-budget-scenario.upside strong{color:#8be6bf}
-.ajk-budget-note{font-size:10px;line-height:1.45;color:#87a9b4;margin:8px 1px 13px}
-.ajk-budget-table-wrap{overflow-x:auto;border:1px solid rgba(109,179,183,.18);border-radius:11px}
-.ajk-budget-table{width:100%;border-collapse:collapse;min-width:580px;background:rgba(5,23,37,.38)}
-.ajk-budget-table th{padding:9px 11px;text-align:left;background:rgba(24,66,77,.46);color:#a9cbd0;font-size:9px;font-weight:800;letter-spacing:.04em;white-space:nowrap}
-.ajk-budget-table td{padding:10px 11px;border-top:1px solid rgba(109,179,183,.12);color:#d9eeee;font-size:11px;white-space:nowrap}
-.ajk-budget-table td:first-child{font-weight:750;color:#f1fffa}
-@media(max-width:900px){.ajk-budget-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){
- .ajk-budget-head{align-items:flex-start;flex-direction:column;gap:7px}
- .ajk-budget-title{font-size:17px}
- .ajk-budget-grid{gap:7px;margin-bottom:12px}
- .ajk-budget-card{padding:10px 9px}
- .ajk-budget-card strong{font-size:19px}
- .ajk-budget-card small{font-size:9px}
- .ajk-budget-scenarios{gap:6px}
- .ajk-budget-scenario{padding:9px 7px}
- .ajk-budget-scenario>span{font-size:9px}
- .ajk-budget-scenario strong{font-size:16px}
- .ajk-budget-scenario small{font-size:9px}
- .ajk-budget-subhead{margin-top:12px}
+@media(max-width:700px) {
+  [data-testid="stMainBlockContainer"],.block-container { padding:1rem 10px 1.5rem !important; }
+  .ajk-hero { padding-bottom:9px !important; }
+  .ajk-logo-mark { width:36px !important; height:36px !important; }
+  .ajk-hero h1 { font-size:20px !important; }
+  .ajk-hero p { font-size:10px !important; }
+  [data-testid="stTabs"] [data-baseweb="tab-list"] { gap:3px !important; margin-bottom:10px !important; }
+  [data-testid="stTabs"] [data-baseweb="tab"] { min-height:38px !important; padding:6px 4px !important; font-size:11px !important; }
+  .v834-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .v834-stats > div { border-right:0; padding:6px 8px; }
+  .v834-stats > div:nth-child(odd) { border-right:1px solid var(--ajk-line); }
+  .st-key-ajk_click_pitch { padding:8px 3px 11px !important; }
+  .st-key-ajk_click_pitch [data-testid="stButton"] button,.st-key-ajk_click_bench [data-testid="stButton"] button { min-height:76px !important; padding:3px 1px !important; }
+  .st-key-ajk_click_pitch [data-testid="stButton"] button img,.st-key-ajk_click_bench [data-testid="stButton"] button img { height:43px !important; max-height:43px !important; }
+  .st-key-ajk_click_pitch [data-testid="stButton"] button p,.st-key-ajk_click_bench [data-testid="stButton"] button p { font-size:9px !important; }
+  .squad-formation-row { min-height:78px; gap:2px; margin:5px auto 9px; }
+  .squad-player .portrait-shell { width:45px; height:47px; }
+  .squad-player .player-portrait { width:44px; height:46px; }
+  .squad-player-label { min-height:29px; padding:3px 1px; }
+  .squad-player-label strong { font-size:8px; }
+  .squad-player-label small { font-size:8px; }
+  .squad-bench { padding:7px 4px; }
+  .squad-bench-row { gap:3px; }
+  .ajk-sidecard { padding:10px !important; }
 }
-
+@media(max-width:560px) {
+  .ajk-budget-head { align-items:flex-start; flex-direction:column; gap:7px; }
+  .ajk-budget-card { padding:9px; }
+  .ajk-budget-card strong { font-size:18px; }
+  .ajk-budget-scenarios { gap:5px; }
+  .ajk-budget-scenario { padding:8px 6px; }
+  .ajk-budget-scenario strong { font-size:15px; }
+  .ajk-budget-scenario span,.ajk-budget-scenario small { font-size:9px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto !important; transition:none !important; }
+}
 </style>
 """, unsafe_allow_html=True)
-
-
-# V8.3.3: Professional Dark. Preserve all pitch-specific rules and native widgets.
-st.markdown("""<style>
-:root {--ajk-green:#4ade80;--ajk-border:#30363d;--mock-line:#30363d;--mock-card:#161b22;}
-html, body, [data-testid="stApp"], [data-testid="stAppViewContainer"], [data-testid="stMain"] {background:#0d1117!important;background-image:none!important;color:#e6edf3!important;}
-[data-testid="stAppViewContainer"]::before,[data-testid="stAppViewContainer"]::after {display:none!important;content:none!important;}
-[data-testid="stHeader"] {background:#0d1117!important;}
-[data-testid="stSidebar"], [data-testid="stPopoverBody"] {background:#161b22!important;}
-[data-testid="stMainBlockContainer"], .block-container {max-width:1440px!important;width:100%!important;padding:3.5rem clamp(12px,2.5vw,36px) 2rem!important;}
-.ajk-hero {min-height:0!important;max-width:100%!important;padding:4px 0 12px!important;margin:0!important;background:none!important;border-bottom:1px solid #30363d!important;border-radius:0!important;box-shadow:none!important;}
-.ajk-hero::before,.ajk-hero::after {display:none!important;content:none!important;}
-.ajk-hero .ajk-brandline {justify-content:flex-start!important;gap:12px!important;align-items:center!important;}
-.ajk-hero .ajk-logo-mark {width:42px!important;height:42px!important;filter:none!important;}
-.ajk-hero .ajk-brandcopy {text-align:left!important;}
-.ajk-hero h1 {font-size:clamp(20px,2.1vw,30px)!important;color:#e6edf3!important;text-shadow:none!important;text-align:left!important;line-height:1.2!important;}
-.ajk-hero h1 span {color:#4ade80!important;}
-.ajk-hero .ajk-kicker {display:none!important;}
-.ajk-hero p {font-size:11px!important;letter-spacing:.03em!important;text-align:left!important;color:#9da7b3!important;margin:3px 0 0!important;text-transform:none!important;}
-h1,h2,h3 {letter-spacing:-.025em!important;}
-[data-testid="stMetric"] {background:#161b22!important;border:1px solid #30363d!important;border-radius:10px!important;padding:12px!important;box-shadow:none!important;}
-[data-testid="stMetricValue"] {font-size:clamp(18px,2vw,28px)!important;}
-[data-testid="stMetricLabel"] {color:#aab4bf!important;}
-[data-testid="stExpander"], [data-testid="stForm"], .ajk-sidecard, .ajk-rating, .ajk-verdict, .transfer-faces {background:#161b22!important;border:1px solid #30363d!important;border-radius:10px!important;box-shadow:none!important;backdrop-filter:none!important;}
-[data-testid="stExpander"] summary {min-height:40px!important;padding:7px 12px!important;}
-[data-testid="stForm"] {padding:10px!important;}
-[data-testid="stTextInput"] input, [data-baseweb="select"] > div, [data-testid="stNumberInput"] input {background:#161b22!important;color:#e6edf3!important;}
-[data-testid="stButton"] button[kind="primary"], [data-testid="stFormSubmitButton"] button[kind="primary"] {background:#238653!important;color:white!important;border:1px solid #3a9c65!important;box-shadow:none!important;border-radius:8px!important;}
-[data-testid="stButton"] button, [data-testid="stPopover"] button {border-radius:8px!important;}
-.st-key-v833_decision {background:#161b22!important;border:1px solid #30363d!important;border-radius:12px!important;padding:16px!important;}
-.st-key-v833_decision h3 {color:#86efac!important;}
-.ajk-sidecard {padding:12px!important;}
-.ajk-panel-heading {font-size:14px!important;}
-.st-key-ajk_click_pitch,.st-key-ajk_click_bench {box-shadow:none!important;border-color:#44765e!important;}
-@media(max-width:700px){[data-testid="stMainBlockContainer"],.block-container{padding:3rem 12px 2rem!important;}.ajk-hero .ajk-logo-mark{width:36px!important;height:36px!important;}.st-key-v833_decision{padding:10px!important;}}
-</style>""", unsafe_allow_html=True)
-
-
-# V8.3.4: layout refinement; native widgets, portrait URLs and callbacks remain unchanged.
-st.markdown("""<style>
-[data-testid="stMainBlockContainer"], .block-container {max-width:1280px!important;padding:3rem clamp(12px,2vw,28px) 2rem!important;}
-.ajk-hero {padding:0 0 7px!important;min-height:0!important;}
-.ajk-hero .ajk-brandline {display:flex!important;align-items:center!important;gap:10px!important;}
-.ajk-hero .ajk-brandcopy {display:flex!important;flex-wrap:wrap!important;align-items:baseline!important;gap:4px 14px!important;}
-.ajk-hero h1 {padding:0!important;margin:0!important;font-size:clamp(19px,2vw,26px)!important;line-height:1.15!important;}
-.ajk-hero p {padding:0!important;margin:0!important;line-height:1.3!important;}
-.ajk-hero .ajk-logo-mark {width:36px!important;height:36px!important;}
-.st-key-v831_navbar div[data-testid="stRadio"] div[role="radiogroup"] > label,
-.st-key-v834_pitch div[data-testid="stRadio"] div[role="radiogroup"] > label {min-height:34px!important;padding:4px 12px!important;border-radius:6px!important;background:#161b22!important;border:1px solid #30363d!important;box-shadow:none!important;}
-.st-key-v831_navbar div[data-testid="stRadio"] div[role="radiogroup"] > label:has(input:checked),
-.st-key-v834_pitch div[data-testid="stRadio"] div[role="radiogroup"] > label:has(input:checked) {background:#193a2a!important;border-color:#4ade80!important;color:#86efac!important;}
-/* Keep actual radio inputs and keyboard focus; only hide BaseWeb's decorative radio dot. */
-.st-key-v831_navbar [role="radiogroup"] > label > div:first-child:not(:has(input)):not(:has(p)),
-.st-key-v834_pitch [role="radiogroup"] > label > div:first-child:not(:has(input)):not(:has(p)) {display:none!important;}
-.st-key-v831_navbar [role="radiogroup"] > label:focus-within,
-.st-key-v834_pitch [role="radiogroup"] > label:focus-within {outline:2px solid #86efac!important;outline-offset:2px;}
-.v834-stats {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;background:#161b22;border:1px solid #30363d;border-radius:9px;padding:10px 4px;}
-.v834-stats > div {display:flex;flex-direction:column;gap:3px;padding:3px 14px;min-width:0;border-right:1px solid #30363d;}
-.v834-stats > div:last-child {border-right:0;}
-.v834-stats span,.v834-stats small {font-size:12px;color:#aab4bf;}
-.v834-stats strong {font-size:clamp(19px,2vw,26px);line-height:1.15;color:#e6edf3;}
-.v834-stats > div:first-child strong {color:#86efac;}
-.st-key-v834_news [data-testid="stAlert"] {padding:0!important;}
-.st-key-v834_news [data-testid="stAlert"] p {font-size:13px!important;line-height:1.35!important;margin:0!important;}
-.st-key-v834_pitch {max-width:960px!important;margin:0 auto!important;}
-.ajk-best-xi {min-height:0!important;padding:8px 12px!important;border-radius:8px!important;background:#193a2a!important;box-shadow:none!important;}
-.st-key-ajk_click_pitch {padding:10px 10px 14px!important;background:repeating-linear-gradient(90deg,#214d36 0,#214d36 10%,#244f39 10%,#244f39 20%)!important;border:1px solid #527060!important;border-radius:10px 10px 0 0!important;box-shadow:none!important;}
-.st-key-ajk_click_bench {padding:8px 10px!important;background:#152e25!important;border:1px solid #527060!important;border-radius:0 0 10px 10px!important;box-shadow:none!important;}
-.st-key-ajk_click_pitch [data-testid="stButton"] button,.st-key-ajk_click_bench [data-testid="stButton"] button {min-height:92px!important;height:auto!important;padding:3px 2px!important;background:#102e24d9!important;border:1px solid #62887580!important;border-radius:7px!important;box-shadow:none!important;max-width:130px!important;margin:auto!important;}
-.st-key-ajk_click_pitch [data-testid="stButton"] button img,.st-key-ajk_click_bench [data-testid="stButton"] button img {width:auto!important;height:55px!important;max-height:55px!important;max-width:100%!important;object-fit:contain!important;}
-.st-key-ajk_click_pitch [data-testid="stButton"] button p,.st-key-ajk_click_bench [data-testid="stButton"] button p {font-size:11px!important;line-height:1.22!important;margin:0!important;}
-.st-key-ajk_click_pitch [data-testid="stButton"] button:hover,.st-key-ajk_click_bench [data-testid="stButton"] button:hover {border-color:#86efac!important;box-shadow:none!important;}
-.st-key-ajk_click_pitch [data-testid="stButton"] button[kind="primary"],.st-key-ajk_click_bench [data-testid="stButton"] button[kind="primary"] {border:2px solid #86efac!important;background:#214d36!important;}
-.squad-view {max-width:960px!important;margin:0 auto!important;}
-.squad-view .squad-field {background:repeating-linear-gradient(90deg,#214d36 0,#214d36 10%,#244f39 10%,#244f39 20%)!important;box-shadow:none!important;}
-.squad-view .squad-formation-row {min-height:0!important;margin:5px auto 12px!important;}
-.squad-view .squad-player .portrait-shell {width:60px!important;height:58px!important;background:transparent!important;border:0!important;box-shadow:none!important;}
-.squad-view .squad-player .player-portrait {width:60px!important;height:58px!important;object-fit:contain!important;}
-.squad-view .squad-player-label {background:#102e24!important;color:#e6edf3!important;box-shadow:none!important;padding:3px 2px!important;}
-.squad-view .squad-player-label small {color:#c3e8d3!important;}
-.st-key-v833_decision {padding:12px!important;}
-@media(max-width:700px){
- [data-testid="stMainBlockContainer"],.block-container {padding:3rem 10px 1rem!important;}
- .v834-stats {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
- .v834-stats > div {border:0!important;padding:4px 8px;}
- .ajk-hero .ajk-brandcopy {display:block!important;}
- .st-key-ajk_click_pitch [data-testid="stButton"] button,.st-key-ajk_click_bench [data-testid="stButton"] button {min-height:80px!important;}
- .st-key-ajk_click_pitch [data-testid="stButton"] button img,.st-key-ajk_click_bench [data-testid="stButton"] button img {height:43px!important;max-height:43px!important;}
- .st-key-ajk_click_pitch [data-testid="stButton"] button p,.st-key-ajk_click_bench [data-testid="stButton"] button p {font-size:10px!important;}
-}
-</style>""", unsafe_allow_html=True)
-
-# V8.3.5: presentation only; keep portrait rendering and player callbacks intact.
-st.markdown("""<style>
-[data-testid="stMainBlockContainer"], .block-container {padding-top:1.65rem!important;padding-bottom:1.2rem!important;}
-.ajk-hero {padding:0 0 4px!important;margin:0!important;}
-.ajk-hero .ajk-brandline {gap:8px!important;}
-.ajk-hero .ajk-logo-mark {width:32px!important;height:32px!important;}
-.ajk-hero h1 {font-size:clamp(18px,1.9vw,24px)!important;}
-[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] {gap:.65rem!important;}
-.st-key-v831_navbar [data-testid="stSegmentedControl"] {margin:0!important;}
-.st-key-v831_navbar [data-testid="stSegmentedControl"] button,.st-key-v834_pitch [data-testid="stSegmentedControl"] button {min-height:32px!important;border-radius:6px!important;}
-.st-key-v833_decision {padding:12px 16px!important;}
-.st-key-v833_decision [data-testid="stMetric"] {border:0!important;background:transparent!important;padding:5px 0!important;}
-.st-key-v833_decision .transfer-faces {max-width:460px!important;margin:5px auto!important;padding:4px 8px!important;border:0!important;background:transparent!important;gap:18px!important;}
-.st-key-v833_decision .transfer-person {flex:0 1 150px!important;padding:2px!important;}
-.st-key-v833_decision .transfer-person .portrait-shell {width:74px!important;height:74px!important;background:transparent!important;overflow:visible!important;}
-.st-key-v833_decision .transfer-person img {width:74px!important;height:74px!important;object-fit:contain!important;}
-.st-key-v834_pitch,.squad-view {max-width:820px!important;}
-.st-key-ajk_click_pitch [data-testid="stVerticalBlock"],.st-key-ajk_click_bench [data-testid="stVerticalBlock"] {gap:3px!important;}
-.st-key-ajk_click_pitch [data-testid="stButton"] button,.st-key-ajk_click_bench [data-testid="stButton"] button {min-height:82px!important;padding:2px!important;}
-.squad-view .squad-field {padding:30px 8px 10px!important;}
-.squad-view .squad-formation-row {margin:3px auto 7px!important;}
-.squad-view .squad-player-label {min-height:30px!important;}
-.squad-view .squad-bench {padding:7px 8px!important;}
-@media(max-width:700px){
- [data-testid="stMainBlockContainer"],.block-container {padding-top:2.8rem!important;}
- .st-key-v833_decision {padding:9px!important;}
- .st-key-v833_decision .transfer-person .portrait-shell,.st-key-v833_decision .transfer-person img {width:58px!important;height:58px!important;}
- .st-key-ajk_click_pitch [data-testid="stButton"] button,.st-key-ajk_click_bench [data-testid="stButton"] button {min-height:75px!important;}
-}
-</style>""", unsafe_allow_html=True)
 
 
 @st.cache_data(ttl=900, show_spinner=False)
