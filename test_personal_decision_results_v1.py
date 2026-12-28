@@ -47,6 +47,19 @@ class PersonalDecisionResultsTests(unittest.TestCase):
         self.assertEqual(result["autosubs"][0]["in"], 6)
         self.assertEqual(result["autosubs"][0]["out"], 3)
 
+    def test_goalkeeper_autosub_uses_bench_goalkeeper(self):
+        live = copy.deepcopy(self.live)
+        live["elements"][0]["stats"]["minutes"] = 0
+        live["elements"][0]["stats"]["total_points"] = 0
+        result = score_lineup(self.row, self.market, live)
+        self.assertEqual(result["autosubs"][0], {"out": 1, "in": 2, "type": "goalkeeper"})
+        self.assertEqual(result["active_xi_points"], sum([2, 3, 4, 5, 8, 9, 10, 11, 13, 14, 15]))
+
+    def test_triple_captain_adds_two_extra_copies_of_captain_points(self):
+        result = score_lineup({**self.row, "chip": "3xc"}, self.market, self.live)
+        self.assertEqual(result["captain_extra"], 16)
+        self.assertEqual(result["net_points"], result["gross_points"] - 4)
+
     def test_bench_boost_counts_all_bench_points(self):
         result = score_lineup({**self.row, "chip": "bboost"}, self.market, self.live)
         self.assertEqual(result["bench_boost_points"], sum([2, 6, 7, 12]))
