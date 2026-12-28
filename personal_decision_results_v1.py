@@ -46,16 +46,18 @@ def score_lineup(row: dict, players: dict, live: dict) -> dict:
 
     absent_outfield = [pid for pid in xi if positions[pid] != 1 and stats[pid]["minutes"] == 0]
     bench_outfield = [pid for pid in bench if positions[pid] != 1 and stats[pid]["minutes"] > 0]
-    for absent in absent_outfield:
-        for candidate in bench_outfield:
-            if candidate in active:
-                continue
-            proposed = [candidate if pid == absent else pid for pid in active]
-            counts = formation(proposed)
-            if counts[2] >= 3 and counts[3] >= 2 and counts[4] >= 1:
-                active = proposed
-                substitutions.append({"out": absent, "in": candidate, "type": "outfield"})
-                break
+    # FPL processes eligible outfield substitutes in the manager's bench order.
+    for candidate in bench_outfield:
+        for absent in absent_outfield:
+            if absent in active:
+                proposed = [candidate if pid == absent else pid for pid in active]
+                counts = formation(proposed)
+                legal = (3 <= counts[2] <= 5 and 2 <= counts[3] <= 5
+                         and 1 <= counts[4] <= 3)
+                if legal:
+                    active = proposed
+                    substitutions.append({"out": absent, "in": candidate, "type": "outfield"})
+                    break
 
     active_points = sum(stats[pid]["points"] for pid in active)
     captain = int(row.get("captain", 0))
