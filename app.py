@@ -2644,7 +2644,7 @@ elif page == "Smart Transfers":
                             st.error(f"Could not apply preference route: {exc}")
     settings_key = (st.session_state.loaded_id, tuple(sorted(int(p["id"]) for p in squad)),
                     bank, ft, tuple(gws), strategy, allow_hits, max_transfers, "v84", tuple(sorted(minutes_overrides.items())),
-                    tuple(sorted((int(p["id"]), p.get("selling_price"),
+                    tuple(sorted((int(p["id"]), p.get("selling_price"), p.get("purchase_price"),
                                   p.get("_ajk_recent_minutes"), p.get("_ajk_recent_matches"),
                                   p.get("_ajk_recent_played")) for p in squad)),
                     advisor_data_signature(players, fixture_rows))
@@ -2707,6 +2707,46 @@ elif page == "Smart Transfers":
                     st.error(f"Could not apply transfers: {exc}")
 
             recommended = plans[0]
+            # Rolling-budget view separates bank, squad sale value and
+            # hypothetical future price sensitivity from the points ranking.
+            budget_view = advice.get("rolling_budget") or {}
+            starting_budget = budget_view.get("starting") or {}
+            recommended_budget = budget_view.get("recommended") or {}
+            with st.expander("💷 Rolling Budget & Squad Value", expanded=True):
+                budget_cols = st.columns(4)
+                budget_cols[0].metric("Bank", money(starting_budget.get("bank", bank)))
+                budget_cols[1].metric("Squad selling value", money(starting_budget.get("selling_value", 0)))
+                budget_cols[2].metric("Liquidation value", money(starting_budget.get("liquidation_value", bank)))
+                budget_cols[3].metric(
+                    "Verified prices",
+                    f"{starting_budget.get('verified_players', 0)}/15"
+                )
+                if starting_budget.get("exact_selling_values"):
+                    st.caption("Current squad sale values and bank are verified from your private FPL import.")
+                else:
+                    st.warning("Some current selling values are estimated. Refresh the private FPL import for an exact budget ledger.")
+                if recommended_budget:
+                    scenario_cols = st.columns(3)
+                    scenario_cols[0].metric("Recommended bank", money(recommended_budget["bank"]))
+                    scenario_cols[1].metric("No-change liquidation", money(recommended_budget["no_change_liquidation_value"]))
+                    scenario_cols[2].metric("Adverse stress", money(recommended_budget["adverse_one_tick_liquidation_value"]))
+                    st.caption(
+                        recommended_budget.get("scenario_label", "Future price sensitivity only.")
+                        + ". This is not a prediction and does not alter projected points or the transfer ranking."
+                    )
+                with st.expander("Compare budget outcomes by transfer strategy"):
+                    rows = []
+                    for action, outcome in (budget_view.get("by_action") or {}).items():
+                        rows.append({
+                            "First-GW action": action,
+                            "Bank": money(outcome["bank"]),
+                            "Squad market value": money(outcome["current_market_value"]),
+                            "No-change liquidation": money(outcome["no_change_liquidation_value"]),
+                            "Adverse stress": money(outcome["adverse_one_tick_liquidation_value"]),
+                            "Favourable stress": money(outcome["favourable_one_tick_liquidation_value"]),
+                        })
+                    if rows:
+                        st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
             count = len(recommended["first_moves"])
             first_week = recommended["plan"][0] if recommended.get("plan") else {}
             ft_before = int(first_week.get("free_transfers_before", ft))
