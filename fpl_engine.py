@@ -1856,7 +1856,7 @@ def smart_transfer_plan(squad: list[dict], player_pool: list[dict], gameweeks: l
             if wi == 0 and (required_ids or excluded_ids):
                 target_names = [market[pid].get("web_name", str(pid)) for pid in sorted(required_ids)]
                 excluded_names = [market[pid].get("web_name", str(pid)) for pid in sorted(excluded_ids & squad_ids)]
-                constraints = ([f"bring in {', '.join(target_names)}"] if target_names else []) + ([f"sell {', '.join(excluded_names)}" if excluded_names else [])
+                constraints = ([f"bring in {', '.join(target_names)}"] if target_names else []) + ([f"sell {', '.join(excluded_names)}"] if excluded_names else [])
                 raise ValueError(f"No legal route to { ' and '.join(constraints) } in this Gameweek within your transfer, budget and squad limits. Try allowing hits or increasing the transfer limit.")
             raise ValueError("Could not find a legal transfer plan.")
         states = kept
