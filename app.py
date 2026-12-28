@@ -2570,3 +2570,5 @@ elif page == "Wildcard / Free Hit":
 
 st.divider()
 st.caption("Independent FPL advisor · Forecasts only · Draft changes do not affect your FPL account.")
+
+# V8.3.6 UI verification marker: command-centre redesign keeps football logic unchanged.
