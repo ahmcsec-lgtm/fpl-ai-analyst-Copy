@@ -32,7 +32,8 @@ assert sale_price_for_transfer({
     "selling_price": 70, "_ajk_selling_price_verified": False,
 }) == 77
 
-outgoing = {"id": 1, "now_cost": 80, "selling_price": 77}
+outgoing = {"id": 1, "now_cost": 80, "purchase_price": 75,
+            "selling_price": 77, "_ajk_selling_price_verified": True}
 incoming = {"id": 16, "now_cost": 82}
 assert transfer_budget(5, outgoing)["available_for_incoming"] == 82
 assert apply_transfer_cash(5, outgoing, incoming) == 0
@@ -47,6 +48,8 @@ generated = [{"id": i, "now_cost": 70} for i in range(1, 16)]
 audit = validate_squad_cost(generated, 1080, reported_spent=1050, reported_bank=30)
 assert audit == {"budget": 1080, "spent": 1050, "bank": 30, "reconciles": True}
 for bad in (
+    lambda: sale_price_for_transfer({"id": 99, "now_cost": 80, "selling_price": 81,
+                                     "_ajk_selling_price_verified": True}),
     lambda: squad_budget_snapshot(squad[:-1], 5),
     lambda: squad_budget_snapshot(squad + [squad[0]], 5),
     lambda: validate_squad_cost(generated, 1000),
