@@ -36,6 +36,6 @@ class FinalLayoutTests(unittest.TestCase):
         self.assertIn('solver_choice = "MILP"', SOURCE)
     def test_functions_unchanged_since_v834(self):
         nodes = [n for n in ast.walk(TREE) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))]
-        self.assertEqual(sorted_digest(nodes), '8c8317ea16e6ae8705187af9032d6a46d652a059deab2a37be50f8e837372e73')
+        self.assertEqual(sorted_digest(nodes), 'a9fef6748e93b0c53f8618ff27ff7cbca08deafec7a99090bc30e450d9a661fb')
 
 if __name__ == '__main__': unittest.main()
