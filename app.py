@@ -52,7 +52,7 @@ from fpl_engine import (
     availability_explanation,
 )
 from personal_decisions_v1 import build_snapshot, validate_snapshot
-from personal_decision_results_v1 import evaluate_snapshot, compare_results
+from personal_decision_results_v1 import evaluate_snapshot, compare_results, official_manager_event
 
 API = "https://fantasy.premierleague.com/api"
 HEADERS = {"User-Agent": "AJK-Bola-Wawei-AI/6.0"}
@@ -2796,15 +2796,23 @@ elif page == "Smart Transfers":
                                 if gw in event_lookup and bool(event_lookup[gw].get("finished"))
                             }
                             live_by_gw = {}
+                            manager_by_gw = {}
                             for gw in sorted(finished_gws):
                                 try:
                                     live_by_gw[gw] = get_json(f"event/{gw}/live/")
                                 except (requests.RequestException, ValueError, KeyError) as exc:
                                     st.warning(f"GW{gw}: official live points could not be loaded ({type(exc).__name__}).")
+                                try:
+                                    manager_by_gw[gw] = official_manager_event(
+                                        get_json(f"entry/{int(snapshot_data['team_id'])}/event/{gw}/picks/")
+                                    )
+                                except (requests.RequestException, ValueError, KeyError) as exc:
+                                    st.warning(f"GW{gw}: your official manager event summary could not be loaded ({type(exc).__name__}).")
                             evaluated = evaluate_snapshot(snapshot_data, live_by_gw, finished_gws.intersection(live_by_gw))
                             comparisons = compare_results(evaluated)
                             all_comparisons.extend([
-                                {"Snapshot": f"GW{snapshot_data['gw']}", **item}
+                                {"Snapshot": f"GW{snapshot_data['gw']}",
+                                 **item, **manager_by_gw.get(int(item["gw"]), {})}
                                 for item in comparisons
                             ])
                             all_path_scores.extend([
