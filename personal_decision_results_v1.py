@@ -12,7 +12,13 @@ def _live_elements(live: dict) -> dict[int, dict]:
         try:
             pid = int(item["id"])
             stats = item["stats"]
-            result[pid] = {"points": int(stats["total_points"]), "minutes": int(stats["minutes"])}
+            minutes = int(stats["minutes"])
+            yellow_cards = int(stats.get("yellow_cards", 0))
+            red_cards = int(stats.get("red_cards", 0))
+            result[pid] = {
+                "points": int(stats["total_points"]), "minutes": minutes,
+                "played": minutes > 0 or yellow_cards > 0 or red_cards > 0,
+            }
         except (KeyError, TypeError, ValueError):
             raise ValueError("FPL live data is missing a player's points or minutes.")
     return result
@@ -38,8 +44,8 @@ def score_lineup(row: dict, players: dict, live: dict) -> dict:
     # Bench Boost scores the original 15-player squad directly. Applying
     # autosubs as well would count an incoming substitute twice.
     if row.get("chip") != "bboost":
-        absent_gk = next((pid for pid in xi if positions[pid] == 1 and stats[pid]["minutes"] == 0), None)
-        bench_gk = next((pid for pid in bench if positions[pid] == 1 and stats[pid]["minutes"] > 0), None)
+        absent_gk = next((pid for pid in xi if positions[pid] == 1 and not stats[pid]["played"]), None)
+        bench_gk = next((pid for pid in bench if positions[pid] == 1 and stats[pid]["played"]), None)
         if absent_gk is not None and bench_gk is not None:
             active[active.index(absent_gk)] = bench_gk
             substitutions.append({"out": absent_gk, "in": bench_gk, "type": "goalkeeper"})
@@ -65,8 +71,8 @@ def score_lineup(row: dict, players: dict, live: dict) -> dict:
     active_points = sum(stats[pid]["points"] for pid in active)
     captain = int(row.get("captain", 0))
     vice = int(row.get("vice", 0))
-    captain_used = captain if captain in active and stats[captain]["minutes"] > 0 else (
-        vice if vice in active and stats[vice]["minutes"] > 0 else None
+    captain_used = captain if captain in active and stats[captain]["played"] else (
+        vice if vice in active and stats[vice]["played"] else None
     )
     chip = row.get("chip")
     captain_extra = 0
@@ -81,7 +87,7 @@ def score_lineup(row: dict, players: dict, live: dict) -> dict:
         "captain_extra": captain_extra, "captain_used": captain_used,
         "bench_boost_points": bench_points, "hits": hits,
         "net_points": gross - hits, "autosubs": substitutions,
-        "played_starters": sum(1 for pid in xi if stats[pid]["minutes"] > 0),
+        "played_starters": sum(1 for pid in xi if stats[pid]["played"]),
         "actual_minutes": sum(stats[pid]["minutes"] for pid in active),
     }
 
