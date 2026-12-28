@@ -138,6 +138,7 @@ class PersonalDecisionResultsTests(unittest.TestCase):
             "points": 62, "event_transfers_cost": 4,
             "event_transfers": 2, "points_on_bench": 8}, "active_chip": "bboost"})
         self.assertEqual(result["official_manager_event_points"], 62)
+        self.assertEqual(result["official_manager_net_points"], 58)
         self.assertEqual(result["official_transfer_hit_cost"], 4)
         self.assertEqual(result["official_transfers"], 2)
         self.assertEqual(result["official_chip"], "bboost")
