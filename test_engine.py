@@ -126,14 +126,15 @@ owned_target_result = e.smart_transfer_plan(
 assert owned_target_result["required_player_ids"] == [1]
 
 # Multiple wanted players and a player to avoid are hard squad constraints.
-target_two = player(24, 4, [12, 12, 12], cost=50)
+target_defender = player(25, 2, [13, 13, 13], cost=50)
+target_forward = player(24, 4, [12, 12, 12], cost=50)
 preference_base = fixture()
 preference_result = e.targeted_transfer_plan(
-    preference_base, preference_base + [target, target_two], GWS, {}, 0,
-    target_player_ids=[23, 24], excluded_player_ids=[6, 15],
+    preference_base, preference_base + [target_defender, target_forward], GWS, {}, 0,
+    target_player_ids=[25, 24], excluded_player_ids=[6, 15],
     free_transfers=3, allow_hits=True, max_transfers=3,
 )
-assert preference_result["required_player_ids"] == [23, 24]
+assert preference_result["required_player_ids"] == [24, 25]
 assert preference_result["excluded_player_ids"] == [6, 15]
 assert preference_result["ranked_plans"]
 for plan in preference_result["ranked_plans"]:
@@ -143,9 +144,9 @@ for plan in preference_result["ranked_plans"]:
             squad_ids.remove(int(move["out"]))
             squad_ids.add(int(move["in"]))
         if week["gw"] == GWS[0]:
-            assert {23, 24}.issubset(squad_ids)
+            assert {24, 25}.issubset(squad_ids)
             assert not ({6, 15} & squad_ids)
-        assert {23, 24}.issubset(squad_ids)
+        assert {24, 25}.issubset(squad_ids)
         assert not ({6, 15} & squad_ids)
 
 # Status/doubt: stress scenarios must never *increase* projected xP.
