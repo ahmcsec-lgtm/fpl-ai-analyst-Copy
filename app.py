@@ -2715,11 +2715,12 @@ elif page == "Smart Transfers":
             starting_budget = budget_view.get("starting") or {}
             recommended_budget = budget_view.get("recommended") or {}
             with st.expander("💷 Rolling Budget & Squad Value", expanded=True):
-                budget_cols = st.columns(4)
+                budget_cols = st.columns(5)
                 budget_cols[0].metric("Bank", money(starting_budget.get("bank", bank)))
-                budget_cols[1].metric("Squad selling value", money(starting_budget.get("selling_value", 0)))
-                budget_cols[2].metric("Liquidation value", money(starting_budget.get("liquidation_value", bank)))
-                budget_cols[3].metric(
+                budget_cols[1].metric("Market value", money(starting_budget.get("market_value", 0)))
+                budget_cols[2].metric("Selling value", money(starting_budget.get("selling_value", 0)))
+                budget_cols[3].metric("Liquidation value", money(starting_budget.get("liquidation_value", bank)))
+                budget_cols[4].metric(
                     "Verified prices",
                     f"{starting_budget.get('verified_players', 0)}/15"
                 )
