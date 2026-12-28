@@ -9,17 +9,6 @@ from __future__ import annotations
 from budget_reconciliation import fpl_selling_price
 
 
-def fpl_selling_price(purchase_price: int, market_price: int) -> int:
-    """FPL sale value: half profit rounded down; full loss passed to manager."""
-    purchase = int(purchase_price)
-    market = int(market_price)
-    if purchase < 0 or market < 0:
-        raise ValueError("Player prices cannot be negative.")
-    if market <= purchase:
-        return market
-    return purchase + (market - purchase) // 2
-
-
 def player_price_ledger(player: dict) -> dict:
     """Return distinct purchase, market and verified-current-sale values."""
     market = int(player.get("now_cost", 0))
