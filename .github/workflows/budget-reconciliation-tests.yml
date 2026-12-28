@@ -1,0 +1,30 @@
+name: Shared Budget Reconciliation Tests
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'app.py'
+      - 'fpl_engine.py'
+      - 'rolling_budget.py'
+      - 'budget_reconciliation.py'
+      - 'fast_greedy_v821.py'
+      - 'test_budget_reconciliation.py'
+      - 'test_rolling_budget.py'
+      - 'test_engine.py'
+      - '.github/workflows/budget-reconciliation-tests.yml'
+permissions:
+  contents: read
+jobs:
+  budget-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      AJK_REQUIRE_HIGHS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt -r requirements-v81.txt -r requirements-v82.txt
+      - run: python -m py_compile app.py fpl_engine.py rolling_budget.py budget_reconciliation.py fast_greedy_v821.py
+      - run: python -m unittest -v test_budget_reconciliation test_rolling_budget test_fast_greedy_v821 test_milp_v82 test_engine
