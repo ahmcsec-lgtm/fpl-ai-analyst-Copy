@@ -1195,28 +1195,45 @@ def transfer_faces_html(moves: list[dict], player_by_id: dict[int, dict]) -> str
 
 
 def load_private_manager(team_id: int, player_by_id: dict) -> tuple[list[dict], int] | None:
-    """Fetch the live private squad; retain only safe diagnostic status in session state."""
+    """Fetch the live private squad using an OAuth bearer token or legacy session cookie."""
     def status(message: str) -> None:
-        # Never include request headers, cookies, response bodies, or player IDs.
+        # Never include request headers, tokens, cookies, response bodies, or player IDs.
         st.session_state["_ajk_private_manager_status"] = message
 
     try:
+        access_token = str(st.secrets.get("FPL_ACCESS_TOKEN", "")).strip()
         cookie = str(st.secrets.get("FPL_SESSION_COOKIE", "")).strip()
     except Exception:
+        access_token = ""
         cookie = ""
-    if not cookie:
-        status("Private FPL import: FPL_SESSION_COOKIE is missing or unreadable in Streamlit Secrets.")
+
+    request_headers = {
+        **HEADERS,
+        "Referer": "https://fantasy.premierleague.com/",
+        "Origin": "https://fantasy.premierleague.com",
+        "Accept": "application/json",
+        "x-api-language": "en",
+    }
+    if access_token:
+        # Streamlit Secret should contain the raw access_token, not the header name.
+        if access_token.lower().startswith("bearer "):
+            access_token = access_token[7:].strip()
+        request_headers["x-api-authorization"] = f"Bearer {access_token}"
+    elif cookie:
+        request_headers["Cookie"] = cookie
+    else:
+        status("Private FPL import: add FPL_ACCESS_TOKEN in Streamlit Secrets (preferred), or FPL_SESSION_COOKIE as a legacy fallback.")
         return None
 
     try:
         response = requests.get(
             f"{API}/my-team/{int(team_id)}/",
-            headers={**HEADERS, "Cookie": cookie,
-                     "Referer": "https://fantasy.premierleague.com/"},
+            headers=request_headers,
             timeout=20,
         )
         if response.status_code in (401, 403):
-            status(f"Private FPL import: FPL rejected the server-side session (HTTP {response.status_code}). Refresh the cookie.")
+            auth_method = "Bearer token" if access_token else "session cookie"
+            status(f"Private FPL import: FPL rejected the server-side {auth_method} (HTTP {response.status_code}). The token may be expired or not accepted from this server.")
             return None
         response.raise_for_status()
         payload = response.json()
@@ -2674,7 +2691,7 @@ elif page == "Wildcard / Free Hit":
         st.caption("Verified from your private FPL squad selling prices + bank. Free Hit covers one Gameweek.")
     else:
         chip_budget_col.markdown(f"**Estimated budget: {money(liquidation)}**")
-        st.warning("Exact chip budget is locked because FPL selling prices are not verified. Add or refresh FPL_SESSION_COOKIE in Streamlit Secrets to enable the accurate Wildcard / Free Hit builder.")
+        st.warning("Exact chip budget is locked because FPL selling prices are not verified. Add or refresh FPL_ACCESS_TOKEN in Streamlit Secrets to enable the accurate Wildcard / Free Hit builder.")
         private_status = st.session_state.get("_ajk_private_manager_status")
         if private_status:
             st.caption(private_status)
