@@ -54,7 +54,7 @@ class FinalLayoutTests(unittest.TestCase):
         self.assertNotIn("Football Intelligence Centre — editorial light theme", SOURCE)
 
     def test_budget_report_does_not_precede_recommendation(self):
-        self.assertLess(SOURCE.index('st.subheader("Smart Transfer Decision")'),
+        self.assertLess(SOURCE.index('transfer_title.subheader("Smart Transfer Decision")'),
                         SOURCE.index('st.caption("AI DECISION · RANKED BY THE TRANSFER PLANNER")'))
         self.assertLess(SOURCE.index('st.caption("AI DECISION · RANKED BY THE TRANSFER PLANNER")'),
                         SOURCE.index('with st.expander("Budget & Price Resilience", expanded=False):'))
