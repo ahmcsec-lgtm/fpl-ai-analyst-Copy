@@ -155,14 +155,19 @@ def compare_to_official_manager(comparisons: list[dict], manager_by_gw: dict[int
         item = dict(row)
         manager = manager_by_gw.get(int(row["gw"]), {})
         official = manager.get("official_manager_event_points")
+        hit_cost = manager.get("official_transfer_hit_cost")
         item["official_manager_event_points"] = official
-        item["official_transfer_hit_cost"] = manager.get("official_transfer_hit_cost")
+        item["official_transfer_hit_cost"] = hit_cost
+        item["official_manager_net_points"] = (
+            int(official) - int(hit_cost)
+            if official is not None and hit_cost is not None else None
+        )
         item["official_transfers"] = manager.get("official_transfers")
         item["official_points_on_bench"] = manager.get("official_points_on_bench")
         item["official_chip"] = manager.get("official_chip")
         item["recommended_minus_official_manager"] = (
-            int(row["recommended_net_points"]) - int(official)
-            if official is not None else None
+            int(row["recommended_net_points"]) - int(item["official_manager_net_points"])
+            if item["official_manager_net_points"] is not None else None
         )
         output.append(item)
     return output
