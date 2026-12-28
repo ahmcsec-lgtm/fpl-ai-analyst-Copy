@@ -92,6 +92,17 @@ def score_lineup(row: dict, players: dict, live: dict) -> dict:
     }
 
 
+def finalized_gameweeks(events: list[dict], requested_gws: set[int]) -> set[int]:
+    """Only score Gameweeks whose fixtures and official data are both final."""
+    lookup = {int(event["id"]): event for event in events}
+    return {
+        int(gw) for gw in requested_gws
+        if int(gw) in lookup
+        and bool(lookup[int(gw)].get("finished"))
+        and bool(lookup[int(gw)].get("data_checked"))
+    }
+
+
 def evaluate_snapshot(snapshot: dict, live_by_gw: dict, finished_gws: set[int]) -> list[dict]:
     """Return actual scores only for completed GWs covered by the frozen plan."""
     snapshot = validate_snapshot(snapshot)
