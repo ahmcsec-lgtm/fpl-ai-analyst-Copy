@@ -27,7 +27,13 @@ def sale_price_for_transfer(player: dict) -> int:
     """Use the actual sale proceeds carried by the squad; never replace them silently."""
     market = _tenths(player.get("now_cost", 0), "Market price")
     raw = player.get("selling_price")
-    sale = market if raw is None else _tenths(raw, "Selling price")
+    if bool(player.get("_ajk_selling_price_verified")) and raw is not None:
+        sale = _tenths(raw, "Selling price")
+    else:
+        purchase = _tenths(player.get("purchase_price", market), "Purchase price")
+        sale = fpl_selling_price(purchase, market)
+    if sale > market:
+        raise ValueError("Selling price cannot exceed the current market price.")
     return sale
 
 
