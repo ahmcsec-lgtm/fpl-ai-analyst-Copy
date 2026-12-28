@@ -30,4 +30,4 @@ The xP formula is a transparent heuristic based on public season data (xG/xA or 
 7. In GitHub, open Settings → Actions → General and ensure workflow permissions allow read and write access to repository contents. Save if you change it.
 8. Open Actions → Weekly FPL report → Run workflow to test the first report. The workflow is also scheduled for Mondays at 01:00 UTC (09:00 Malaysia time).
 
-Set `APP_PASSWORD` in Streamlit Secrets to protect the app. To enable exact personal selling prices, also set `FPL_SESSION_COOKIE` to the value of your `pl_profile` browser cookie. Never put either secret in GitHub or share it in chat. The FPL session cookie expires and may need refreshing.
+Set `APP_PASSWORD` in Streamlit Secrets to protect the app. To enable exact personal selling prices, also set `FPL_SESSION_COOKIE` to the complete `Cookie` header value copied from a successful request to the FPL website (include `pl_profile` and any `sessionid` cookie present). Never put either secret in GitHub or share it in chat. The FPL session cookie expires and may need refreshing.
