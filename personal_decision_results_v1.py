@@ -53,8 +53,8 @@ def score_lineup(row: dict, players: dict, live: dict) -> dict:
         def formation(ids):
             return {p: sum(1 for pid in ids if positions[pid] == p) for p in (2, 3, 4)}
 
-        absent_outfield = [pid for pid in xi if positions[pid] != 1 and stats[pid]["minutes"] == 0]
-        bench_outfield = [pid for pid in bench if positions[pid] != 1 and stats[pid]["minutes"] > 0]
+        absent_outfield = [pid for pid in xi if positions[pid] != 1 and not stats[pid]["played"]]
+        bench_outfield = [pid for pid in bench if positions[pid] != 1 and stats[pid]["played"]]
         # FPL processes eligible outfield substitutes in the manager's bench order.
         for candidate in bench_outfield:
             for absent in absent_outfield:
