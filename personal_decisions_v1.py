@@ -90,6 +90,15 @@ def build_snapshot(*, team_id: int, season: str, gw: int, deadline_utc: str,
         raise ValueError("Invalid bank or free-transfer balance.")
 
     captured = captured_utc or datetime.now(timezone.utc).isoformat()
+    try:
+        deadline_dt = datetime.fromisoformat(str(deadline_utc).replace("Z", "+00:00"))
+        captured_dt = datetime.fromisoformat(str(captured).replace("Z", "+00:00"))
+    except ValueError:
+        raise ValueError("Snapshot requires valid ISO timestamps for capture and deadline.")
+    if deadline_dt.tzinfo is None or captured_dt.tzinfo is None:
+        raise ValueError("Snapshot timestamps must include an explicit timezone.")
+    if captured_dt.astimezone(timezone.utc) >= deadline_dt.astimezone(timezone.utc):
+        raise ValueError("This Gameweek deadline has passed; a pre-deadline snapshot cannot be created.")
     payload = {
         "schema": SCHEMA,
         "kind": "personal_fpl_decision",
