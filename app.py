@@ -2251,6 +2251,17 @@ elif page == "Smart Transfers":
                 )
                 if not verified:
                     st.caption("Selling values are estimates for players without verified private FPL data. Refresh your private squad import for the most accurate figures.")
+                ledger_rows = starting_budget.get("players") or []
+                if ledger_rows:
+                    st.markdown("**Current squad price ledger**")
+                    st.dataframe(pd.DataFrame([{
+                        "Player": str(player_by_id.get(int(row["player_id"]), {}).get("web_name", row["player_id"])),
+                        "Purchase": money(row["purchase_price"]),
+                        "Market": money(row["market_price"]),
+                        "Selling value": money(row["current_selling_price"]),
+                        "Sale verified": "Yes" if row["verified"] else "Estimate",
+                        "Purchase verified": "Yes" if row.get("purchase_price_verified") else "Estimate",
+                    } for row in ledger_rows]), hide_index=True, use_container_width=True)
                 if recommended_budget:
                     st.markdown(
                         '<div class="ajk-budget-subhead"><div><strong>Future budget resilience</strong>'
