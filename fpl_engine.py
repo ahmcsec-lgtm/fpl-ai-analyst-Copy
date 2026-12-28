@@ -12,6 +12,8 @@ from statistics import mean
 from itertools import combinations
 from typing import Any
 
+from budget_reconciliation import sale_price_for_transfer, squad_budget_snapshot
+
 POSITION_NAMES = {1: "GKP", 2: "DEF", 3: "MID", 4: "FWD"}
 QUOTAS = {1: 2, 2: 5, 3: 5, 4: 3}
 FORMATIONS = [(d, m, 10 - d - m) for d in range(3, 6) for m in range(2, 6)
@@ -1019,7 +1021,7 @@ def suggest_transfers(squad: list[dict], player_pool: list[dict], gameweeks: lis
               for p in player_pool}
     output = []
     for outgoing in squad:
-        selling = int(outgoing.get("selling_price", outgoing.get("now_cost", 0)))
+        selling = sale_price_for_transfer(outgoing)
         affordable = int(bank_tenths) + selling
         same_pos = [p for p in player_pool if int(p["element_type"]) == int(outgoing["element_type"])
                     and int(p["id"]) not in owned and int(p["now_cost"]) <= affordable]
@@ -1354,7 +1356,6 @@ def smart_transfer_plan(squad: list[dict], player_pool: list[dict], gameweeks: l
     market = {int(p["id"]): p for p in player_pool}
     market.update({int(p["id"]): p for p in squad})
     ids0 = tuple(sorted(int(p["id"]) for p in squad))
-    from budget_reconciliation import sale_price_for_transfer, squad_budget_snapshot
     # Validate the opening cash ledger once; transfer scoring continues to use
     # the same per-player sale proceeds and is otherwise unchanged.
     squad_budget_snapshot(squad, bank_tenths, "smart-transfer starting squad")
