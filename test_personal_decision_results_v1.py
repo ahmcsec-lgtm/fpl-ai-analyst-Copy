@@ -1,0 +1,78 @@
+import copy
+import unittest
+
+from personal_decision_results_v1 import score_lineup, evaluate_snapshot, compare_results
+from personal_decisions_v1 import build_snapshot
+
+
+class PersonalDecisionResultsTests(unittest.TestCase):
+    def setUp(self):
+        positions = [1, 1] + [2] * 5 + [3] * 5 + [4] * 3
+        self.players = [
+            {"id": pid, "web_name": f"P{pid}", "element_type": pos,
+             "team": (pid % 20) + 1, "now_cost": 50}
+            for pid, pos in enumerate(positions, 1)
+        ]
+        self.market = {
+            str(p["id"]): {"id": p["id"], "name": p["web_name"],
+                           "position": p["element_type"], "club": p["team"],
+                           "now_cost": 50}
+            for p in self.players
+        }
+        self.row = {"gw": 18, "xi": list(range(1, 12)), "bench": [12, 13, 14, 15],
+                    "captain": 3, "vice": 4, "hits": 4, "chip": None,
+                    "moves": [], "projected_net_xp": 55.5}
+        self.live = {"elements": [
+            {"id": pid, "stats": {"total_points": pid, "minutes": 90}}
+            for pid in range(1, 16)
+        ]}
+
+    def test_scores_xi_captain_and_hits(self):
+        result = score_lineup(self.row, self.market, self.live)
+        self.assertEqual(result["active_xi_points"], sum(range(1, 12)))
+        self.assertEqual(result["captain_extra"], 3)
+        self.assertEqual(result["net_points"], sum(range(1, 12)) + 3 - 4)
+
+    def test_captain_falls_back_to_vice(self):
+        live = copy.deepcopy(self.live)
+        live["elements"][2]["stats"]["minutes"] = 0
+        result = score_lineup(self.row, self.market, live)
+        self.assertEqual(result["captain_used"], 4)
+        self.assertEqual(result["captain_extra"], 4)
+
+    def test_outfield_autosub_respects_formation(self):
+        live = copy.deepcopy(self.live)
+        live["elements"][1]["stats"]["minutes"] = 0
+        result = score_lineup(self.row, self.market, live)
+        self.assertEqual(result["autosubs"][0]["in"], 12)
+        self.assertEqual(result["autosubs"][0]["out"], 2)
+
+    def test_bench_boost_counts_all_bench_points(self):
+        result = score_lineup({**self.row, "chip": "bboost"}, self.market, self.live)
+        self.assertEqual(result["bench_boost_points"], sum(range(12, 16)))
+
+    def test_evaluation_ignores_unfinished_gameweeks(self):
+        advice = {
+            "decision_audit": {"paths": {"auto":[self.row], "best_roll":[self.row],
+                "no_transfers":[self.row]}, "risk_pairs":[], "risk_status":"inactive"},
+            "action":"ROLL", "recommended_option":"ROLL", "first_moves":[],
+            "planned_net_xp":55.5, "roll_first_net_xp":55.5,
+            "transfer_first_net_xp":54.0, "decision_margin":0.0,
+            "monte_carlo":{"status":"inactive"}, "decision_version":"8.5",
+        }
+        snapshot = build_snapshot(team_id=1645144, season="2026-27", gw=18,
+            deadline_utc="2026-12-30T18:00:00Z", squad=self.players, bank=4,
+            free_transfers=4, strategy="Auto AI", horizon=3, allow_hits=True,
+            max_transfers=3, advice=advice, players=self.players,
+            captured_utc="2026-12-29T00:00:00Z")
+        self.assertEqual(evaluate_snapshot(snapshot, {18:self.live}, set()), [])
+
+    def test_missing_comparison_is_not_filled_with_zero(self):
+        results = [{"path":"auto","gw":18,"net_points":60,"projected_net_xp":55}]
+        comparison = compare_results(results)
+        self.assertIsNone(comparison[0]["recommended_minus_roll"])
+        self.assertIsNone(comparison[0]["recommended_minus_no_transfer"])
+
+
+if __name__ == "__main__":
+    unittest.main()
