@@ -2223,3 +2223,14 @@ def audit_transfer_candidate(plan_result: dict, player_id: int) -> dict:
                     "complete attribution of forecast or strategy differences. "
                     "Later-week candidates and transfer combinations may differ."),
     }
+
+
+def targeted_transfer_plan(squad: list[dict], player_pool: list[dict],
+                           gameweeks: list[int], fixtures: dict,
+                           bank_tenths: int, target_player_id: int, **kwargs) -> dict:
+    """Run the standard optimiser with a mandatory, protected target purchase."""
+    kwargs["milp_seeds"] = False
+    return smart_transfer_plan(
+        squad, player_pool, gameweeks, fixtures, bank_tenths,
+        required_player_id=int(target_player_id), **kwargs
+    )
