@@ -2736,19 +2736,19 @@ elif page == "Smart Transfers":
                         recommended_budget.get("scenario_label", "Future price sensitivity only.")
                         + ". This is not a prediction and does not alter projected points or the transfer ranking."
                     )
-                with st.expander("Compare budget outcomes by transfer strategy"):
-                    rows = []
-                    for action, outcome in (budget_view.get("by_action") or {}).items():
-                        rows.append({
-                            "First-GW action": action,
-                            "Bank": money(outcome["bank"]),
-                            "Squad market value": money(outcome["current_market_value"]),
-                            "No-change liquidation": money(outcome["no_change_liquidation_value"]),
-                            "Adverse stress": money(outcome["adverse_one_tick_liquidation_value"]),
-                            "Favourable stress": money(outcome["favourable_one_tick_liquidation_value"]),
-                        })
-                    if rows:
-                        st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+                st.markdown("**Compare budget outcomes by transfer strategy**")
+                rows = []
+                for action, outcome in (budget_view.get("by_action") or {}).items():
+                    rows.append({
+                        "First-GW action": action,
+                        "Bank": money(outcome["bank"]),
+                        "Squad market value": money(outcome["current_market_value"]),
+                        "No-change liquidation": money(outcome["no_change_liquidation_value"]),
+                        "Adverse stress": money(outcome["adverse_one_tick_liquidation_value"]),
+                        "Favourable stress": money(outcome["favourable_one_tick_liquidation_value"]),
+                    })
+                if rows:
+                    st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
             count = len(recommended["first_moves"])
             first_week = recommended["plan"][0] if recommended.get("plan") else {}
             ft_before = int(first_week.get("free_transfers_before", ft))
