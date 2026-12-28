@@ -104,7 +104,7 @@ assert any(len(option['first_moves']) >= 2 for option in r['ranked_plans']), 'pa
 assert any(any(m['in'] == 21 for m in opt['first_moves']) for opt in r['ranked_plans']), 'premium funded'
 
 # Target-player mode forces the selected player into the first-GW route.
-target = player(23, 3, [14, 14, 14], cost=70)
+target = player(23, 3, [14, 14, 14], cost=50)
 target_base = fixture()
 target_result = e.smart_transfer_plan(
     target_base, target_base + [target], GWS, {}, 0, free_transfers=2,
