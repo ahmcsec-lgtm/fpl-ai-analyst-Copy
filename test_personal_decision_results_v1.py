@@ -31,7 +31,7 @@ class PersonalDecisionResultsTests(unittest.TestCase):
         result = score_lineup(self.row, self.market, self.live)
         self.assertEqual(result["active_xi_points"], sum([1, 3, 4, 5, 8, 9, 10, 11, 13, 14, 15]))
         self.assertEqual(result["captain_extra"], 8)
-        self.assertEqual(result["net_points"], sum(range(1, 12)) + 3 - 4)
+        self.assertEqual(result["net_points"], sum([1, 3, 4, 5, 8, 9, 10, 11, 13, 14, 15]) + 8 - 4)
 
     def test_captain_falls_back_to_vice(self):
         live = copy.deepcopy(self.live)
