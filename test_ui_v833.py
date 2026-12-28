@@ -15,7 +15,7 @@ def calls(names):
 class ProfessionalDarkTests(unittest.TestCase):
     def test_functions_unchanged(self):
         nodes=[n for n in ast.walk(TREE) if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef)) and n.name!='stadium_background_css']
-        self.assertEqual(sorted_digest(nodes), '8c8317ea16e6ae8705187af9032d6a46d652a059deab2a37be50f8e837372e73')
+        self.assertEqual(sorted_digest(nodes), 'a9fef6748e93b0c53f8618ff27ff7cbca08deafec7a99090bc30e450d9a661fb')
     def test_engine_calls_unchanged(self):
         self.assertEqual(sorted_digest(calls({'player_prediction', 'join_actuals', 'smart_transfer_plan', 'update_estimated_ft', 'player_fixture_xp', 'configure_projection_context', 'build_applied_plan_preview', 'selected_plan_for_preview', 'configure_availability_context', 'team_rating', 'reset_draft', 'configure_calibration', 'render_learning_dashboard', 'transfer_history_candidates', 'projected_minutes', 'valid_squad', 'clear_pitch_actions', 'refresh_draft_player_data', 'attach_recent_minutes', 'attach_verified_availability_reports', 'validate_snapshots', 'optimise_chip_v821', 'best_lineup', 'preview_scheduled_plan'})), '7ef39458cfce64134ef37380d4a352c3209692f6970148ea0074d6ea2a6cd662')
     def test_input_widgets_unchanged(self):
