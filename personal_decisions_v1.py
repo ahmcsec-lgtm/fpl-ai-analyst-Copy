@@ -46,13 +46,16 @@ def _validate_path_squads(paths: dict, starting_ids: list[int], initial_ft: int)
                 seen_in.add(incoming)
                 current.remove(outgoing)
                 current.add(incoming)
-            lineup = set(int(pid) for pid in row.get("xi", [])) | set(
-                int(pid) for pid in row.get("bench", [])
-            )
-            if len(lineup) != 15 or lineup != current:
+            xi = [int(pid) for pid in row.get("xi", [])]
+            bench = [int(pid) for pid in row.get("bench", [])]
+            lineup = set(xi) | set(bench)
+            if len(xi) != 11 or len(bench) != 4 or len(lineup) != 15 or lineup != current:
                 raise ValueError(
                     f"{name} path GW{gw} lineup does not match the squad after its recorded transfers."
                 )
+            captain, vice = int(row["captain"]), int(row["vice"])
+            if captain == vice or captain not in xi or vice not in xi:
+                raise ValueError(f"{name} path GW{gw} captain and vice must be different starting XI players.")
             hits = int(row.get("hits", 0))
             expected_hits = 4 * max(0, len(row.get("moves", [])) - ft_before)
             if hits != expected_hits:
