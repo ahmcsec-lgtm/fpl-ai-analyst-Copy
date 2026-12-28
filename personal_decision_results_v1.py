@@ -136,3 +136,18 @@ def compare_results(results: list[dict]) -> list[dict]:
             "recommended_projected_net_xp": recommended.get("projected_net_xp"),
         })
     return comparisons
+
+
+def compare_to_official_manager(comparisons: list[dict], manager_by_gw: dict[int, dict]) -> list[dict]:
+    """Add a clearly labelled counterfactual comparison to official manager points."""
+    output = []
+    for row in comparisons:
+        item = dict(row)
+        official = manager_by_gw.get(int(row["gw"]), {}).get("official_manager_event_points")
+        item["official_manager_event_points"] = official
+        item["recommended_minus_official_manager"] = (
+            int(row["recommended_net_points"]) - int(official)
+            if official is not None else None
+        )
+        output.append(item)
+    return output
