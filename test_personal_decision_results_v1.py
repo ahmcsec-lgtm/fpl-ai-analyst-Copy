@@ -1,7 +1,7 @@
 import copy
 import unittest
 
-from personal_decision_results_v1 import score_lineup, evaluate_snapshot, compare_results
+from personal_decision_results_v1 import score_lineup, evaluate_snapshot, compare_results, official_manager_event
 from personal_decisions_v1 import build_snapshot
 
 
@@ -66,6 +66,14 @@ class PersonalDecisionResultsTests(unittest.TestCase):
             max_transfers=3, advice=advice, players=self.players,
             captured_utc="2026-12-29T00:00:00Z")
         self.assertEqual(evaluate_snapshot(snapshot, {18:self.live}, set()), [])
+
+    def test_official_manager_event_is_reported_without_recalculation(self):
+        result = official_manager_event({"entry_history": {
+            "points": 62, "event_transfers_cost": 4,
+            "event_transfers": 2, "points_on_bench": 8}})
+        self.assertEqual(result["official_manager_event_points"], 62)
+        self.assertEqual(result["official_transfer_hit_cost"], 4)
+        self.assertEqual(result["official_transfers"], 2)
 
     def test_missing_comparison_is_not_filled_with_zero(self):
         results = [{"path":"auto","gw":18,"net_points":60,"projected_net_xp":55}]
