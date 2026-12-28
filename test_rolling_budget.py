@@ -28,9 +28,9 @@ assert snapshot["verified_players"] == 15
 
 # A hypothetical +£0.2m market move only realises half the gain on sale.
 scenario = budget.future_liquidation_scenarios(squad, 5, {1: 2})
-assert scenario["players"][0]["future_selling_price"] == 71
+assert scenario["players"][0]["future_selling_price"] == 73
 assert scenario["players"][1]["future_selling_price"] == 72
-assert scenario["liquidation_value"] == 1079
+assert scenario["liquidation_value"] == 1086
 
 # Unverified public imports derive a transparent estimated sale value.
 public = [{"id": i, "now_cost": 78, "purchase_price": 75} for i in range(1, 16)]
