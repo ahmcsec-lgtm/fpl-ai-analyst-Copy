@@ -1,7 +1,7 @@
 import copy
 import unittest
 
-from personal_decision_results_v1 import score_lineup, evaluate_snapshot, compare_results, official_manager_event
+from personal_decision_results_v1 import score_lineup, evaluate_snapshot, compare_results, official_manager_event, compare_to_official_manager
 from personal_decisions_v1 import build_snapshot
 
 
@@ -80,6 +80,19 @@ class PersonalDecisionResultsTests(unittest.TestCase):
         comparison = compare_results(results)
         self.assertIsNone(comparison[0]["recommended_minus_roll"])
         self.assertIsNone(comparison[0]["recommended_minus_no_transfer"])
+
+    def test_recommended_plan_is_compared_with_official_manager_points(self):
+        rows = [{"gw":18,"recommended_net_points":61,"roll_net_points":58}]
+        manager = {18: {"official_manager_event_points": 55}}
+        result = compare_to_official_manager(rows, manager)
+        self.assertEqual(result[0]["official_manager_event_points"], 55)
+        self.assertEqual(result[0]["recommended_minus_official_manager"], 6)
+
+    def test_missing_official_manager_event_remains_blank(self):
+        rows = [{"gw":19,"recommended_net_points":61}]
+        result = compare_to_official_manager(rows, {})
+        self.assertIsNone(result[0]["official_manager_event_points"])
+        self.assertIsNone(result[0]["recommended_minus_official_manager"])
 
 
 if __name__ == "__main__":
