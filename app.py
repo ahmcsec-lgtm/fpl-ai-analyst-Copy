@@ -96,8 +96,8 @@ st.markdown("""
   --ajk-gold: #f1c66d;
 }
 html, body, [data-testid="stApp"], [data-testid="stAppViewContainer"], [data-testid="stMain"] {
-  background: var(--ajk-bg) !important;
-  color: var(--ajk-text) !important;
+  background:#0d1117!important;background-image:none!important;
+  color:var(--ajk-text)!important;
 }
 [data-testid="stAppViewContainer"] { background-image: none !important; }
 [data-testid="stAppViewContainer"]::before,
@@ -257,6 +257,9 @@ a { color:#7ce6c0 !important; }
 .squad-photo { display:flex; justify-content:center; }
 .squad-player .portrait-shell { width:60px; height:62px; margin:0 auto -3px; background:rgba(3,45,33,.3); border-radius:8px 8px 0 0; overflow:hidden; }
 .squad-player .player-portrait { width:58px; height:61px; object-fit:contain; }
+.squad-view .squad-player .player-portrait { width:58px; height:61px; }
+.st-key-ajk_click_pitch [data-testid="stButton"] button img,
+.st-key-ajk_click_bench [data-testid="stButton"] button img { height:55px!important;max-height:55px!important; }
 .squad-player-label { position:relative; padding:4px 2px; min-height:34px; border-radius:5px; background:#f1f7f4; color:#15231e; }
 .squad-player-label strong { display:block; font-size:10px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .squad-player-label small { display:block; color:#315b4a; font-size:9px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -283,7 +286,7 @@ a { color:#7ce6c0 !important; }
 .st-key-v833_decision { padding:14px !important; background:var(--ajk-panel) !important; border:1px solid var(--ajk-line) !important; border-radius:13px !important; }
 .st-key-v833_decision h3 { color:#8ceac2 !important; }
 .st-key-v833_decision [data-testid="stMetric"] { background:transparent !important; border:0 !important; padding:5px 0 !important; }
-.st-key-v833_decision .transfer-faces { max-width:470px; margin:7px auto; background:transparent !important; border:0 !important; }
+.st-key-v833_decision .transfer-faces { max-width:460px!important; margin:7px auto; background:transparent !important; border:0 !important; }
 .ajk-budget-head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:2px 0 12px; }
 .ajk-budget-eyebrow { color:#7ce6c0; font-size:9px; font-weight:850; letter-spacing:.14em; }
 .ajk-budget-title { color:var(--ajk-text); font-size:18px; font-weight:800; margin-top:2px; }
