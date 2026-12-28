@@ -1348,6 +1348,7 @@ def load_manager(team_id: int, events: list[dict], player_by_id: dict) -> tuple[
             if player:
                 squad.append({**player,
                               "selling_price": int(item.get("selling_price") or player.get("now_cost", 0)),
+                              "purchase_price": int(player.get("now_cost", 0)),
                               "_ajk_selling_price_verified": False})
         if valid_squad(squad):
             bank = int(picks.get("entry_history", {}).get("bank") or 0)
@@ -1694,7 +1695,7 @@ def preview_scheduled_plan(base_squad: list[dict], base_bank: int,
             purchase = int(move.get("in_price", incoming["now_cost"]))
             cash += sale - purchase
             simulated = [p for p in simulated if int(p["id"]) != outgoing_id]
-            simulated.append({**incoming, "selling_price": purchase})
+            simulated.append({**incoming, "selling_price": purchase, "purchase_price": purchase})
         if cash < 0 or not valid_squad(simulated):
             raise ValueError(f"GW {gw} would produce an invalid squad or negative bank.")
         if "bank" in week and cash != int(week["bank"]):
@@ -2509,7 +2510,8 @@ if page == "My Team":
                         if chosen_in_id is not None:
                             incoming = eligible_by_id[chosen_in_id]
                             revised = [p for p in preview_squad if int(p["id"]) != transfer_out_id] + [
-                                {**incoming, "selling_price": int(incoming["now_cost"])}
+                                {**incoming, "selling_price": int(incoming["now_cost"]),
+                                 "purchase_price": int(incoming["now_cost"])}
                             ]
                             remaining_bank = budget - int(incoming["now_cost"])
                             if valid_squad(revised) and remaining_bank >= 0:
@@ -3047,6 +3049,7 @@ elif page == "Wildcard / Free Hit":
                 st.dataframe(pd.DataFrame([{"GW": gw, "XI + captain xP": plan["base_xp"], "Captain": plan["captain"].get("web_name", plan["captain"]["id"]), "Vice": plan["vice"].get("web_name", plan["vice"]["id"])} for gw, plan in result["milp_weekly"].items()]), hide_index=True, use_container_width=True)
         if st.button("Use this team as my editable draft"):
             st.session_state.draft = [{**p, "selling_price": int(p["now_cost"]),
+                                       "purchase_price": int(p["now_cost"]),
                                        "_ajk_selling_price_verified": False} for p in result["squad"]]
             st.session_state.bank = result["bank"]
             st.session_state.manual_xi = []
