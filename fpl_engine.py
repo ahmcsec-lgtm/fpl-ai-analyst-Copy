@@ -1736,7 +1736,9 @@ def smart_transfer_plan(squad: list[dict], player_pool: list[dict], gameweeks: l
             seen_triples: set[tuple[tuple[int, int], ...]] = set()
             # Focus triple-step search on strong pairs and budget-enabling pairs.
             ranked_pairs = sorted(pair_states,
-                                  key=lambda p: (sum(lineup_metrics(p[0], j)[0]
+                                  key=lambda p: (len(required_ids & set(p[0])),
+                                                 -len(excluded_ids & set(p[0])),
+                                                 sum(lineup_metrics(p[0], j)[0]
                                                      for j in range(wi, n_weeks)), p[1]),
                                   reverse=True)
             for ids2, bank2, sales2, moves2 in ranked_pairs[:4]:
