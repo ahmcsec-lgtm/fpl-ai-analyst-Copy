@@ -1354,8 +1354,11 @@ def smart_transfer_plan(squad: list[dict], player_pool: list[dict], gameweeks: l
     market = {int(p["id"]): p for p in player_pool}
     market.update({int(p["id"]): p for p in squad})
     ids0 = tuple(sorted(int(p["id"]) for p in squad))
-    selling0 = {int(p["id"]): int(p.get("selling_price", p.get("now_cost", 0)))
-                for p in squad}
+    from budget_reconciliation import sale_price_for_transfer, squad_budget_snapshot
+    # Validate the opening cash ledger once; transfer scoring continues to use
+    # the same per-player sale proceeds and is otherwise unchanged.
+    squad_budget_snapshot(squad, bank_tenths, "smart-transfer starting squad")
+    selling0 = {int(p["id"]): sale_price_for_transfer(p) for p in squad}
     positions = {pid: int(p["element_type"]) for pid, p in market.items()}
     clubs = {pid: int(p["team"]) for pid, p in market.items()}
     prices = {pid: int(p.get("now_cost", 0)) for pid, p in market.items()}
