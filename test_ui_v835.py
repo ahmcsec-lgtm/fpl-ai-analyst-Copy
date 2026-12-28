@@ -34,6 +34,12 @@ class FinalLayoutTests(unittest.TestCase):
         self.assertIn('ft_used = min(count, ft_before)', SOURCE)
         self.assertIn('FTs used', SOURCE)
         self.assertIn('FT before →', SOURCE)
+    def test_alternative_plan_exposes_tradeoff_components(self):
+        self.assertIn('Future FT flexibility', SOURCE)
+        self.assertIn('Reversal cost', SOURCE)
+        self.assertIn('Early-commitment cost', SOURCE)
+        self.assertIn('(decision-score units, not FPL points).', SOURCE)
+
     def test_chip_toolbar(self):
         self.assertIn('chip_budget_col.markdown', SOURCE)
         self.assertIn('chip_action_col.button', SOURCE)
