@@ -100,6 +100,22 @@ def evaluate_snapshot(snapshot: dict, live_by_gw: dict, finished_gws: set[int]) 
     return results
 
 
+def official_manager_event(event_picks: dict) -> dict:
+    """Extract FPL's own event summary without recomputing the manager's score."""
+    if not isinstance(event_picks, dict) or not isinstance(event_picks.get("entry_history"), dict):
+        raise ValueError("FPL manager picks response has no event history summary.")
+    history = event_picks["entry_history"]
+    try:
+        return {
+            "official_manager_event_points": int(history["points"]),
+            "official_transfer_hit_cost": int(history.get("event_transfers_cost", 0)),
+            "official_transfers": int(history.get("event_transfers", 0)),
+            "official_points_on_bench": int(history.get("points_on_bench", 0)),
+        }
+    except (KeyError, TypeError, ValueError):
+        raise ValueError("FPL manager event summary contains invalid score fields.")
+
+
 def compare_results(results: list[dict]) -> list[dict]:
     """Pair recommended and roll/no-transfer scores by GW without filling gaps."""
     index = {(r["path"], int(r["gw"])): r for r in results}
