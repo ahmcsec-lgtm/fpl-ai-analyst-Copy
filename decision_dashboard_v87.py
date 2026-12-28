@@ -62,6 +62,7 @@ def render_decision_dashboard():
     import pandas as pd
     st.subheader('AI Decision Performance — V8.7.1')
     st.caption('Reference-squad research only. Live and retrospective replay are never pooled. No changes to your draft.')
+    st.caption('These results are from an independently generated hypothetical squad, not your personal FPL team or the exact recommendations in the live planner. Historical replay also reconstructs appearance inputs from saved player forecasts.')
     path = DATA / 'report.json'
     if not path.exists():
         st.info('Collecting data · Run AI Decision Learning V8.7 in GitHub Actions or python run_decisions_v87.py replay.')
