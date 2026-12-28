@@ -6,7 +6,7 @@ Price scenarios are sensitivities, never price-rise predictions.
 """
 from __future__ import annotations
 
-from budget_reconciliation import fpl_selling_price
+from budget_reconciliation import fpl_selling_price, sale_price_for_transfer
 
 
 def player_price_ledger(player: dict) -> dict:
@@ -14,8 +14,7 @@ def player_price_ledger(player: dict) -> dict:
     market = int(player.get("now_cost", 0))
     purchase = int(player.get("purchase_price", market))
     verified = bool(player.get("_ajk_selling_price_verified"))
-    imported_sale = player.get("selling_price")
-    sale = int(imported_sale) if verified and imported_sale is not None else fpl_selling_price(purchase, market)
+    sale = sale_price_for_transfer(player)
     if min(market, purchase, sale) < 0:
         raise ValueError("Player prices cannot be negative.")
     return {
