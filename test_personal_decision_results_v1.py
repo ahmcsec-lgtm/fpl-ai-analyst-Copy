@@ -122,11 +122,16 @@ class PersonalDecisionResultsTests(unittest.TestCase):
 
     def test_recommended_plan_is_compared_with_official_manager_points(self):
         rows = [{"gw":18,"recommended_net_points":61,"roll_net_points":58}]
-        manager = {18: {"official_manager_event_points": 55}}
+        manager = {18: {"official_manager_event_points": 55,
+            "official_transfer_hit_cost": 4, "official_transfers": 2,
+            "official_points_on_bench": 8, "official_chip": "bboost"}}
         result = compare_to_official_manager(rows, manager)
         self.assertEqual(result[0]["official_manager_event_points"], 55)
         self.assertEqual(result[0]["recommended_minus_official_manager"], 6)
-        self.assertEqual(result[0]["official_transfer_hit_cost"], None)
+        self.assertEqual(result[0]["official_transfer_hit_cost"], 4)
+        self.assertEqual(result[0]["official_transfers"], 2)
+        self.assertEqual(result[0]["official_points_on_bench"], 8)
+        self.assertEqual(result[0]["official_chip"], "bboost")
 
     def test_missing_official_manager_event_remains_blank(self):
         rows = [{"gw":19,"recommended_net_points":61}]
