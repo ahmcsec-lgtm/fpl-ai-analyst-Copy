@@ -31,7 +31,7 @@ except ImportError as _ajk_error:
     st.code(f"{type(_ajk_error).__name__}: {_ajk_error}")
     st.stop()
 
-_REQUIRED_ENGINE_EXPORTS = ('POSITION_NAMES', 'best_lineup', 'configure_calibration', 'configure_projection_context', 'fixture_lookup', 'horizon_xp', 'join_actuals', 'num', 'optimise_chip_squad', 'player_fixture_xp', 'player_prediction', 'projected_minutes', 'smart_transfer_plan', 'team_rating', 'valid_squad', 'validate_snapshots', 'recent_minutes_evidence', 'transfer_history_candidates', 'configure_availability_context', 'attach_verified_availability_reports', 'availability_explanation')
+_REQUIRED_ENGINE_EXPORTS = ('POSITION_NAMES', 'best_lineup', 'configure_calibration', 'configure_projection_context', 'fixture_lookup', 'horizon_xp', 'join_actuals', 'num', 'optimise_chip_squad', 'player_fixture_xp', 'player_prediction', 'projected_minutes', 'smart_transfer_plan', 'team_rating', 'valid_squad', 'validate_snapshots', 'recent_minutes_evidence', 'transfer_history_candidates', 'configure_availability_context', 'attach_verified_availability_reports', 'availability_explanation', 'targeted_transfer_plan')
 _missing_exports = [name for name in _REQUIRED_ENGINE_EXPORTS
                     if not callable(getattr(_ajk_engine, name, None))
                     and not (name == "POSITION_NAMES" and isinstance(getattr(_ajk_engine, name, None), dict))]
@@ -49,7 +49,7 @@ from fpl_engine import (
     smart_transfer_plan, team_rating, valid_squad, validate_snapshots,
     recent_minutes_evidence, transfer_history_candidates,
     configure_availability_context, attach_verified_availability_reports,
-    availability_explanation,
+    availability_explanation, targeted_transfer_plan,
 )
 from personal_decisions_v1 import build_snapshot, validate_snapshot
 from personal_decision_results_v1 import evaluate_snapshot, compare_results, official_manager_event, compare_to_official_manager, finalized_gameweeks
@@ -2576,12 +2576,11 @@ elif page == "Smart Transfers":
                     ))
                     target_candidates.add(int(target_id))
                     attach_recent_minutes(squad, players, fixture_rows, events, target_candidates)
-                    target_result = smart_transfer_plan(
-                        squad, players, gws, fixture_map, bank,
+                    target_result = targeted_transfer_plan(
+                        squad, players, gws, fixture_map, bank, int(target_id),
                         free_transfers=ft, strategy=strategy,
                         minutes_overrides=minutes_overrides, allow_hits=allow_hits,
-                        max_transfers=max_transfers, milp_seeds=False,
-                        required_player_id=int(target_id),
+                        max_transfers=max_transfers,
                     )
                     st.session_state["v_target_route_result"] = {
                         "target_id": int(target_id), "result": target_result,
