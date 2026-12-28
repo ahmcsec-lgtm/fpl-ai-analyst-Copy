@@ -1635,6 +1635,15 @@ def smart_transfer_plan(squad: list[dict], player_pool: list[dict], gameweeks: l
                     break
             if len(chosen) >= max_options:
                 break
+        if required_player_id is not None and required_player_id not in ids:
+            target_rows = [row for row in raw if row[2] == required_player_id]
+            for row in target_rows:
+                if (row[1], row[2]) not in seen:
+                    if len(chosen) >= max_options:
+                        chosen[-1] = row
+                    else:
+                        chosen.append(row)
+                    seen.add((row[1], row[2]))
         return [(r[0], r[1], r[2], r[3]) for r in chosen]
 
     def move_data(out_id: int, in_id: int, sale: int) -> dict:
