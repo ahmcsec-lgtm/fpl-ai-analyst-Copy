@@ -26,6 +26,11 @@ partial_snapshot = squad_budget_snapshot(partial, 5)
 assert not partial_snapshot["exact_selling_values"]
 assert partial_snapshot["selling_value"] == 15 * 77
 assert partial_snapshot["evidence"] == "estimated_or_public"
+# Unverified raw selling_price must not override the purchase/market estimate.
+assert sale_price_for_transfer({
+    "id": 99, "now_cost": 80, "purchase_price": 75,
+    "selling_price": 70, "_ajk_selling_price_verified": False,
+}) == 77
 
 outgoing = {"id": 1, "now_cost": 80, "selling_price": 77}
 incoming = {"id": 16, "now_cost": 82}
