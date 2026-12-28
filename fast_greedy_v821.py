@@ -10,12 +10,13 @@ FORMATIONS = [(1,d,m,10-d-m) for d in range(3,6) for m in range(2,6) if 1<=10-d-
 
 
 def validate(squad,budget):
+    from budget_reconciliation import validate_squad_cost
     if (len(squad)!=15 or len({int(p['id']) for p in squad})!=15
         or Counter(int(p['element_type']) for p in squad)!=QUOTAS
         or max(Counter(int(p['team']) for p in squad).values(),default=0)>3
-        or any(int(p['now_cost'])<=0 or p.get('status') in ('u','n') for p in squad)
-        or sum(int(p['now_cost']) for p in squad)>budget):
+        or any(int(p['now_cost'])<=0 or p.get('status') in ('u','n') for p in squad)):
         raise ValueError('No valid squad within budget and club limits.')
+    validate_squad_cost(squad,budget)
 
 
 def projection_cache(players,weeks,project):
@@ -118,5 +119,9 @@ def optimise_chip_v821(player_pool,gameweeks,fixtures,budget_tenths,minutes_over
     spent=sum(int(p['now_cost']) for p in squad)
     rating_start=perf_counter()
     rating=engine.team_rating(squad,weeks,fixtures,minutes_overrides)
-    result.update(spent=spent,bank=int(budget_tenths)-spent,rating=rating,projection_seconds=projection_seconds,optimisation_seconds=search_seconds,rating_seconds=perf_counter()-rating_start,execution_seconds=perf_counter()-started,fallback_reason=fallback_reason)
+    from budget_reconciliation import validate_squad_cost
+    budget_audit=validate_squad_cost(squad,budget_tenths,reported_spent=spent,
+                                     reported_bank=int(budget_tenths)-spent)
+    result.update(spent=spent,bank=int(budget_tenths)-spent,budget_audit=budget_audit,
+                  rating=rating,projection_seconds=projection_seconds,optimisation_seconds=search_seconds,rating_seconds=perf_counter()-rating_start,execution_seconds=perf_counter()-started,fallback_reason=fallback_reason)
     return result
