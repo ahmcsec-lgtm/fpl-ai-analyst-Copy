@@ -73,6 +73,8 @@ class PersonalDecisionSnapshotTests(unittest.TestCase):
         next_row = copy.deepcopy(self.row)
         next_row["gw"] = 19
         next_row["xi"] = [16] + list(range(2, 12))
+        next_row["captain"] = 2
+        next_row["vice"] = 3
         next_row["moves"] = [{"out": 1, "in": 16}]
         advice["decision_audit"]["paths"] = {
             name: [self.row, next_row] for name in ("auto", "best_roll", "no_transfers")
@@ -105,6 +107,7 @@ class PersonalDecisionSnapshotTests(unittest.TestCase):
             {"id": 16, "web_name": "P16", "element_type": 1, "team": 17, "now_cost": 50}
         ]
         row["xi"] = [16] + list(range(2, 12))
+        row["captain"] = 16
         with self.assertRaisesRegex(ValueError, "hit cost does not match"):
             build_snapshot(team_id=1645144, season="2026-27", gw=18,
                 deadline_utc="2026-12-30T18:00:00Z", squad=self.players, bank=4,
