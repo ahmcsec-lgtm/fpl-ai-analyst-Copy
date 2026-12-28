@@ -55,6 +55,17 @@ class PersonalDecisionResultsTests(unittest.TestCase):
         self.assertEqual(result["autosubs"][0], {"out": 1, "in": 2, "type": "goalkeeper"})
         self.assertEqual(result["active_xi_points"], sum([2, 3, 4, 5, 8, 9, 10, 11, 13, 14, 15]))
 
+    def test_carded_zero_minute_substitute_counts_as_played(self):
+        live = copy.deepcopy(self.live)
+        live[5]["stats"]["minutes"] = 0
+        live[5]["stats"]["yellow_cards"] = 1
+        live[5]["stats"]["total_points"] = 1
+        live[2]["stats"]["minutes"] = 0
+        live[2]["stats"]["total_points"] = 0
+        result = score_lineup(self.row, self.market, live)
+        self.assertEqual(result["autosubs"][0]["in"], 6)
+        self.assertEqual(result["played_starters"], 10)
+
     def test_triple_captain_adds_two_extra_copies_of_captain_points(self):
         result = score_lineup({**self.row, "chip": "3xc"}, self.market, self.live)
         self.assertEqual(result["captain_extra"], 16)
