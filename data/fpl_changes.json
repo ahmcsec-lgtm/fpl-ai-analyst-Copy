@@ -1,4 +1,146 @@
 {
-  "updated_at": "2026-12-28T06:40:07.154802+00:00",
-  "changes": []
+  "updated_at": "2026-12-28T22:29:45.009824+00:00",
+  "changes": [
+    {
+      "player_id": 12,
+      "player": "Saka",
+      "team_id": 1,
+      "changes": {
+        "news": {
+          "before": "Thigh injury - Expected back 30 Dec",
+          "after": "Thigh injury - Expected back 2 Jan"
+        }
+      }
+    },
+    {
+      "player_id": 280,
+      "player": "Coyle",
+      "team_id": 11,
+      "changes": {
+        "status": {
+          "before": "i",
+          "after": "d"
+        },
+        "chance_of_playing_next_round": {
+          "before": 0,
+          "after": 25
+        },
+        "news": {
+          "before": "Concussion - Expected back 29 Dec",
+          "after": "Concussion - 25% chance of playing"
+        }
+      }
+    },
+    {
+      "player_id": 201,
+      "player": "Muñoz",
+      "team_id": 18,
+      "changes": {
+        "status": {
+          "before": "a",
+          "after": "d"
+        },
+        "chance_of_playing_next_round": {
+          "before": null,
+          "after": 75
+        },
+        "news": {
+          "before": "",
+          "after": "Knee injury - 75% chance of playing"
+        },
+        "news_added": {
+          "before": null,
+          "after": "2026-12-28T16:00:06.571461Z"
+        }
+      }
+    },
+    {
+      "player_id": 474,
+      "player": "Jair Cunha",
+      "team_id": 18,
+      "changes": {
+        "status": {
+          "before": "a",
+          "after": "d"
+        },
+        "chance_of_playing_next_round": {
+          "before": 100,
+          "after": 75
+        },
+        "news": {
+          "before": "",
+          "after": "Knee injury - 75% chance of playing"
+        },
+        "news_added": {
+          "before": "2026-09-12T14:00:09.724349Z",
+          "after": "2026-12-28T11:00:07.441291Z"
+        }
+      }
+    },
+    {
+      "player_id": 487,
+      "player": "Dominguez",
+      "team_id": 18,
+      "changes": {
+        "status": {
+          "before": "d",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 75,
+          "after": 100
+        },
+        "news": {
+          "before": "Muscular injury - 75% chance of playing",
+          "after": ""
+        }
+      }
+    },
+    {
+      "player_id": 558,
+      "player": "Schlager",
+      "team_id": 18,
+      "changes": {
+        "status": {
+          "before": "a",
+          "after": "d"
+        },
+        "chance_of_playing_next_round": {
+          "before": 100,
+          "after": 75
+        },
+        "news": {
+          "before": "",
+          "after": "Knee injury - 75% chance of playing"
+        },
+        "news_added": {
+          "before": "2026-11-15T17:00:06.045512Z",
+          "after": "2026-12-28T16:00:06.987772Z"
+        }
+      }
+    },
+    {
+      "player_id": 497,
+      "player": "Dubravka",
+      "team_id": 19,
+      "changes": {
+        "status": {
+          "before": "a",
+          "after": "i"
+        },
+        "chance_of_playing_next_round": {
+          "before": null,
+          "after": 0
+        },
+        "news": {
+          "before": "",
+          "after": "Unspecified injury - Expected back 3 Jan"
+        },
+        "news_added": {
+          "before": null,
+          "after": "2026-12-28T16:00:06.892853Z"
+        }
+      }
+    }
+  ]
 }
