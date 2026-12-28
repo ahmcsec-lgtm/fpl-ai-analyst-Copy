@@ -1422,7 +1422,7 @@ def smart_transfer_plan(squad: list[dict], player_pool: list[dict], gameweeks: l
     opportunity_scale = min(1.6, max(.6, .8 + sum(sorted(potential, reverse=True)[:3]) / max(12., 6.*n_weeks)))
     opportunity_points = sum(sorted(potential, reverse=True)[:3]) / max(1, n_weeks-1)
     seed_paths = []
-    if auto and milp_seeds and max_transfers:
+    if auto and milp_seeds and max_transfers and required_player_id is None:
         try:
             seed_paths = seed_moves(market, ids0, selling0, prices, xp, gameweeks,
                 [i for group in eligible_by_pos.values() for i in group], bank_tenths,
