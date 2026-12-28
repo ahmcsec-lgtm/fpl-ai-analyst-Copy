@@ -649,8 +649,8 @@ def transfer_history_candidates(squad: list[dict], player_pool: list[dict],
         return ()
     owned = {int(p["id"]) for p in squad}
     bank = max(0, int(bank_tenths))
-    max_sale = {pos: max((int(p.get("selling_price", p.get("now_cost", 0)))
-                          for p in squad if int(p.get("element_type", 0)) == pos),
+    max_sale = {pos: max((sale_price_for_transfer(p)
+                           for p in squad if int(p.get("element_type", 0)) == pos),
                          default=0) for pos in QUOTAS}
     by_position: dict[int, list[int]] = {}
     for pos in QUOTAS:
