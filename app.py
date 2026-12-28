@@ -2614,6 +2614,9 @@ elif page == "Smart Transfers":
 
             recommended = plans[0]
             count = len(recommended["first_moves"])
+            first_week = recommended["plan"][0] if recommended.get("plan") else {}
+            ft_before = int(first_week.get("free_transfers_before", ft))
+            ft_used = min(count, ft_before)
             roll = advice.get("roll_first_net_xp")
             transfer = advice.get("transfer_first_net_xp")
             edge = None if roll is None or transfer is None else transfer - roll
@@ -2632,11 +2635,13 @@ elif page == "Smart Transfers":
                         st.write("This plan ranks higher than waiting after accounting for projected points, hits, downside and transfer flexibility.")
                 if count:
                     st.markdown(transfer_faces_html(recommended["first_moves"], player_by_id), unsafe_allow_html=True)
-                a, gain_col, b, c = st.columns(4, gap="small")
-                a.metric("Horizon net xP", f"{recommended['planned_net_xp']:.1f}")
+                ft_col, xp_col, gain_col, hit_col, next_ft_col = st.columns(5, gap="small")
+                ft_col.metric("FTs used", f"{ft_used}/{ft_before}",
+                              help="Free transfers consumed by this Gameweek's moves. Any excess transfers incur hits.")
+                xp_col.metric("Horizon net xP", f"{recommended['planned_net_xp']:.1f}")
                 gain_col.metric("Transfer vs roll", "—" if edge is None else f"{edge:+.1f}", help="Best transfer-first minus best roll-first horizon net xP. Roll-first may include later transfers.")
-                b.metric("Hit this GW", str(recommended['first_hit']))
-                c.metric("Next GW FT", str(recommended['first_free_transfers_after']))
+                hit_col.metric("Hit this GW", str(recommended['first_hit']))
+                next_ft_col.metric("Next GW FT", str(recommended['first_free_transfers_after']))
                 if st.button("Apply AI plan to editable draft", key="v83_apply", type="primary", use_container_width=False):
                     apply_first_week_of_plan(recommended)
             with st.expander("Why this decision?"):
@@ -2676,7 +2681,11 @@ elif page == "Smart Transfers":
                         st.write(f"{plan['planned_net_xp']:.1f} net xP · {plan['expected_gain']:+.1f} vs no transfers · {plan['total_hits']} hit points")
                         for week in plan['plan']:
                             moves = "; ".join(f"{m['out_name']} → {m['in_name']}" for m in week['moves']) or "Roll / no transfers"
-                            st.write(f"GW {week['gw']} · {moves} · {week['hits']} hit pts · Bank {money(week['bank'])}")
+                            ft_before_week = int(week.get("free_transfers_before", 0))
+                            ft_after_week = int(week.get("free_transfers_after", 0))
+                            st.write(f"GW {week['gw']} · {moves} · {week['hits']} hit pts · "
+                                     f"{ft_before_week} FT before → {ft_after_week} FT next GW · "
+                                     f"Bank {money(week['bank'])}")
                         if st.button(f"Apply Plan {plan['plan_number']} to draft", key=f"v831_apply_{plan['plan_number']}", use_container_width=True):
                             apply_first_week_of_plan(plan)
 
