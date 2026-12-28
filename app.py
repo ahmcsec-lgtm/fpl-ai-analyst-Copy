@@ -2812,10 +2812,21 @@ elif page == "Smart Transfers":
                             comparisons = compare_to_official_manager(
                                 compare_results(evaluated), manager_by_gw
                             )
-                            all_comparisons.extend([
-                                {"Snapshot": f"GW{snapshot_data['gw']}", **item}
-                                for item in comparisons
-                            ])
+                            all_comparisons.extend([{
+                                "Snapshot": f"GW{snapshot_data['gw']}",
+                                "GW": item["gw"],
+                                "AI recommended net points": item["recommended_net_points"],
+                                "Roll-first net points": item["roll_net_points"],
+                                "AI minus roll-first": item["recommended_minus_roll"],
+                                "No-transfer net points": item["no_transfer_net_points"],
+                                "AI minus no-transfer": item["recommended_minus_no_transfer"],
+                                "Official manager points": item["official_manager_event_points"],
+                                "AI minus official": item["recommended_minus_official_manager"],
+                                "Official transfers": item["official_transfers"],
+                                "Official hit cost": item["official_transfer_hit_cost"],
+                                "Official chip": item["official_chip"],
+                                "Official bench points": item["official_points_on_bench"],
+                            } for item in comparisons])
                             all_path_scores.extend([
                                 {"Snapshot": f"GW{snapshot_data['gw']}", "Path": row["path"],
                                  "GW": row["gw"], "Actual net points": row["net_points"],
@@ -2835,7 +2846,9 @@ elif page == "Smart Transfers":
                         st.caption(
                             "These are counterfactual scores for the saved lineups and transfer paths, "
                             "not proof that those moves were actually made. The roll path is the "
-                            "planner's frozen roll-first alternative. Missing alternatives are left blank."
+                            "planner's frozen roll-first alternative. Official chip use, transfers, hit cost "
+                            "and bench points are shown as context; this transfer planner does not simulate chips. "
+                            "Missing alternatives are left blank."
                         )
 
 
