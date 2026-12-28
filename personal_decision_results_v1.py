@@ -120,6 +120,7 @@ def official_manager_event(event_picks: dict) -> dict:
             "official_transfer_hit_cost": int(history.get("event_transfers_cost", 0)),
             "official_transfers": int(history.get("event_transfers", 0)),
             "official_points_on_bench": int(history.get("points_on_bench", 0)),
+            "official_chip": event_picks.get("active_chip"),
         }
     except (KeyError, TypeError, ValueError):
         raise ValueError("FPL manager event summary contains invalid score fields.")
@@ -152,8 +153,13 @@ def compare_to_official_manager(comparisons: list[dict], manager_by_gw: dict[int
     output = []
     for row in comparisons:
         item = dict(row)
-        official = manager_by_gw.get(int(row["gw"]), {}).get("official_manager_event_points")
+        manager = manager_by_gw.get(int(row["gw"]), {})
+        official = manager.get("official_manager_event_points")
         item["official_manager_event_points"] = official
+        item["official_transfer_hit_cost"] = manager.get("official_transfer_hit_cost")
+        item["official_transfers"] = manager.get("official_transfers")
+        item["official_points_on_bench"] = manager.get("official_points_on_bench")
+        item["official_chip"] = manager.get("official_chip")
         item["recommended_minus_official_manager"] = (
             int(row["recommended_net_points"]) - int(official)
             if official is not None else None
