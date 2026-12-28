@@ -1285,7 +1285,8 @@ def smart_transfer_plan(squad: list[dict], player_pool: list[dict], gameweeks: l
                         strategy: str = "Balanced", minutes_overrides: dict[int, float] | None = None,
                         beam_width: int = 12, candidate_count: int = 9,
                         allow_hits: bool = True, max_transfers: int = 3,
-                        milp_seeds: bool = True, decision_audit: bool = False) -> dict:
+                        milp_seeds: bool = True, decision_audit: bool = False,
+                        required_player_id: int | None = None) -> dict:
     """Return three distinct multi-GW transfer plans and the ROLL counterfactual.
 
     Expected points = legal XI + captain contingency + legal auto-subs - hits.
@@ -1305,6 +1306,12 @@ def smart_transfer_plan(squad: list[dict], player_pool: list[dict], gameweeks: l
         raise ValueError("Bank or free-transfer count is invalid.")
     if beam_width < 1 or candidate_count < 1:
         raise ValueError("Search width and candidate count must be positive.")
+    required_player_id = int(required_player_id) if required_player_id is not None else None
+    if required_player_id is not None:
+        if required_player_id in {int(p["id"]) for p in squad}:
+            raise ValueError("The selected target is already in your squad.")
+        if required_player_id not in {int(p["id"]) for p in player_pool}:
+            raise ValueError("The selected target is not available in the current player pool.")
 
     from decision_v83 import adaptive_margin, ft_value, seed_moves
     from decision_v85 import flexibility_value, timing_adjustment, urgency_for, evidence
@@ -1509,6 +1516,8 @@ def smart_transfer_plan(squad: list[dict], player_pool: list[dict], gameweeks: l
             counts = Counter(clubs[pid] for pid in ids)
             rough = []
             for old in ids:
+                if required_player_id is not None and old == required_player_id:
+                    continue
                 sale = sales.get(old, prices[old])
                 budget = bank + sale
                 for incoming in eligible_by_pos[positions[old]]:
@@ -1579,6 +1588,10 @@ def smart_transfer_plan(squad: list[dict], player_pool: list[dict], gameweeks: l
                                 break
                     if len(sample) >= sample_limit:
                         break
+                if required_player_id is not None and required_player_id not in owned:
+                    sampled = {(r[3], r[4]) for r in sample}
+                    sample.extend(r for r in rough if r[4] == required_player_id
+                                  and (r[3], r[4]) not in sampled)
                 baseline_future = sum(lineup_metrics(ids, j)[0]
                                       for j in range(wi, n_weeks))
                 raw = []
@@ -1588,7 +1601,7 @@ def smart_transfer_plan(squad: list[dict], player_pool: list[dict], gameweeks: l
                     next_ids = tuple(sorted((owned - {old}) | {incoming}))
                     gain = sum(lineup_metrics(next_ids, j)[0]
                                for j in range(wi, n_weeks)) - baseline_future
-                    if gain < -3.5 and released < 8:
+                    if gain < -3.5 and released < 8 and incoming != required_player_id:
                         continue
                     raw.append((gain, old, incoming, new_bank, released))
             swap_cache[key] = raw
@@ -1632,7 +1645,9 @@ def smart_transfer_plan(squad: list[dict], player_pool: list[dict], gameweeks: l
 
     def moves_for(state: dict, wi: int):
         ids, bank, sales = state["ids"], state["bank"], state["sales"]
-        yield ids, bank, sales, [], 0
+        target_missing = required_player_id is not None and required_player_id not in ids
+        if not (wi == 0 and target_missing):
+            yield ids, bank, sales, [], 0
         limit = min(max_transfers, 3 if wi == 0 else 2, state["ft"] if not allow_hits else 3)
         if not limit:
             return
@@ -1652,7 +1667,8 @@ def smart_transfer_plan(squad: list[dict], player_pool: list[dict], gameweeks: l
             sold = sales1.pop(old, prices[old])
             sales1[incoming] = prices[incoming]
             move1 = move_data(old, incoming, sold)
-            yield ids1, bank1, sales1, [move1], 1
+            if not (wi == 0 and target_missing) or incoming == required_player_id:
+                yield ids1, bank1, sales1, [move1], 1
 
         if limit < 2:
             return
@@ -1663,6 +1679,8 @@ def smart_transfer_plan(squad: list[dict], player_pool: list[dict], gameweeks: l
         # silently excluded the downgrades required to fund premium upgrades.
         # Reserve places for budget-enabling moves regardless of gain rank.
         pair_first_moves = list(first_moves[:5])
+        if required_player_id is not None and required_player_id not in ids:
+            pair_first_moves.extend(m for m in first_moves if m[2] == required_player_id and m not in pair_first_moves)
         for move in sorted(first_moves[6:], key=lambda m: (m[3] - bank, m[0]),
                            reverse=True):
             if move not in pair_first_moves:
@@ -1688,7 +1706,8 @@ def smart_transfer_plan(squad: list[dict], player_pool: list[dict], gameweeks: l
                 sales2[incoming2] = prices[incoming2]
                 moves2 = [move1, move_data(old2, incoming2, sold2)]
                 pair_states.append((ids2, bank2, sales2, moves2))
-                yield ids2, bank2, sales2, moves2, 2
+                if not (wi == 0 and target_missing) or required_player_id in {incoming, incoming2}:
+                    yield ids2, bank2, sales2, moves2, 2
 
         if wi == 0 and limit >= 3:  # only first GW offers three transfers; cap computational work
             seen_triples: set[tuple[tuple[int, int], ...]] = set()
@@ -1709,7 +1728,9 @@ def smart_transfer_plan(squad: list[dict], player_pool: list[dict], gameweeks: l
                     sales3 = dict(sales2)
                     sold3 = sales3.pop(out3, prices[out3])
                     sales3[in3] = prices[in3]
-                    yield ids3, bank3, sales3, moves2 + [move_data(out3, in3, sold3)], 3
+                    moves3 = moves2 + [move_data(out3, in3, sold3)]
+                    if not (wi == 0 and target_missing) or required_player_id in {m["in"] for m in moves3}:
+                        yield ids3, bank3, sales3, moves3, 3
 
     # State dedup includes sales and bank because manager sales prices may differ
     # even with identical 15-player squads after different paths.
@@ -1807,6 +1828,9 @@ def smart_transfer_plan(squad: list[dict], player_pool: list[dict], gameweeks: l
                 if len(unique) >= beam_width:
                     break
         if not kept:
+            if required_player_id is not None and wi == 0:
+                target_name = market[required_player_id].get("web_name", "the selected player")
+                raise ValueError(f"No legal route to bring {target_name} in this Gameweek within your transfer and budget limits. Try allowing hits or increasing the transfer limit.")
             raise ValueError("Could not find a legal transfer plan.")
         states = kept
 
@@ -2096,6 +2120,7 @@ def smart_transfer_plan(squad: list[dict], player_pool: list[dict], gameweeks: l
         "transfer_first_decision_utility": round(utility(best_transfer), 2) if best_transfer else None,
         "decision_margin": round(margin_for(best_transfer) + risk_results.get(id(best_transfer), {}).get("uncertainty_margin", 0.) + timing_costs[id(best_transfer)], 3) if best_transfer else 0.,
         "decision_version": "8.5",
+        "required_player_id": required_player_id,
         "dynamic_decision": evidence(best, best_transfer if best_kind == "ROLL" else best_roll,
                                      decision_score, risk_status == "active", timing_costs, urgency_values),
         "monte_carlo": {"status": risk_status, "reference": "best V8.3 roll-first plan",
