@@ -1195,53 +1195,110 @@ def transfer_faces_html(moves: list[dict], player_by_id: dict[int, dict]) -> str
 
 
 def load_private_manager(team_id: int, player_by_id: dict) -> tuple[list[dict], int] | None:
-    """Fetch the signed-in manager's live squad and exact selling prices.
+    """Fetch the live private squad; retain only safe diagnostic status in session state."""
+    def status(message: str) -> None:
+        # Never include request headers, cookies, response bodies, or player IDs.
+        st.session_state["_ajk_private_manager_status"] = message
 
-    FPL_SESSION_COOKIE must contain the complete Cookie header value copied
-    from a successful request to the FPL site (including pl_profile and any
-    sessionid cookies present). The cookie is read server-side from Streamlit
-    Secrets and is never returned to the browser, logged, cached, or included
-    in an exception message.
-    """
     try:
         cookie = str(st.secrets.get("FPL_SESSION_COOKIE", "")).strip()
     except Exception:
         cookie = ""
     if not cookie:
+        status("Private FPL import: FPL_SESSION_COOKIE is missing or unreadable in Streamlit Secrets.")
         return None
-    response = requests.get(
-        f"{API}/my-team/{int(team_id)}/",
-        headers={**HEADERS, "Cookie": cookie,
-                 "Referer": "https://fantasy.premierleague.com/"},
-        timeout=20,
-    )
-    if response.status_code in (401, 403):
+
+    try:
+        response = requests.get(
+            f"{API}/my-team/{int(team_id)}/",
+            headers={**HEADERS, "Cookie": cookie,
+                     "Referer": "https://fantasy.premierleague.com/"},
+            timeout=20,
+        )
+        if response.status_code in (401, 403):
+            status(f"Private FPL import: FPL rejected the server-side session (HTTP {response.status_code}). Refresh the cookie.")
+            return None
+        response.raise_for_status()
+        payload = response.json()
+    except requests.RequestException as exc:
+        status(f"Private FPL import: network/request failure ({type(exc).__name__}).")
         return None
-    response.raise_for_status()
-    payload = response.json()
+    except ValueError:
+        status("Private FPL import: FPL response was not valid JSON.")
+        return None
+
+    if not isinstance(payload, dict):
+        status("Private FPL import: response format was not an object.")
+        return None
     picks = payload.get("picks", [])
     if not isinstance(picks, list) or len(picks) != 15:
+        status("Private FPL import: response did not contain exactly 15 picks.")
         return None
+
     squad = []
     seen = set()
+    unmatched = 0
+    duplicate = False
+    missing_price = False
     for item in picks:
-        pid = int(item.get("element", 0))
-        player = player_by_id.get(pid)
-        if not player or pid in seen or item.get("selling_price") is None:
+        if not isinstance(item, dict):
+            status("Private FPL import: one or more pick records had an invalid format.")
             return None
-        seen.add(pid)
-        squad.append({
-            **player,
-            "selling_price": int(item["selling_price"]),
-            "purchase_price": int(item.get("purchase_price", item["selling_price"])),
-            "_ajk_selling_price_verified": True,
-        })
-    if not valid_squad(squad):
+        try:
+            pid = int(item.get("element", 0))
+        except (TypeError, ValueError):
+            status("Private FPL import: one or more player references were invalid.")
+            return None
+        player = player_by_id.get(pid)
+        if not player:
+            unmatched += 1
+            continue
+        if pid in seen:
+            duplicate = True
+            continue
+        if item.get("selling_price") is None:
+            missing_price = True
+            continue
+        try:
+            seen.add(pid)
+            squad.append({
+                **player,
+                "selling_price": int(item["selling_price"]),
+                "purchase_price": int(item.get("purchase_price", item["selling_price"])),
+                "_ajk_selling_price_verified": True,
+            })
+        except (TypeError, ValueError, KeyError):
+            status("Private FPL import: a price field could not be read as a number.")
+            return None
+
+    if unmatched:
+        status(f"Private FPL import: {unmatched} player reference(s) do not match the app's current player database. Refresh the app data.")
         return None
+    if duplicate:
+        status("Private FPL import: duplicate player references were returned.")
+        return None
+    if missing_price:
+        status("Private FPL import: one or more selling prices were missing.")
+        return None
+    if len(squad) != 15:
+        status("Private FPL import: the imported squad did not contain 15 unique players.")
+        return None
+    if not valid_squad(squad):
+        status("Private FPL import: the squad failed the app's position-quota or three-per-club validation.")
+        return None
+
     transfers = payload.get("transfers") or {}
     if not isinstance(transfers, dict) or transfers.get("bank") is None:
+        status("Private FPL import: the response did not include the current bank value.")
         return None
-    return squad, int(transfers["bank"])
+    try:
+        bank = int(transfers["bank"])
+    except (TypeError, ValueError):
+        status("Private FPL import: the bank value was not numeric.")
+        return None
+
+    status("Private FPL import: successful. Exact selling prices and bank are verified.")
+    return squad, bank
 
 
 def load_manager(team_id: int, events: list[dict], player_by_id: dict) -> tuple[dict, list[dict], int, int]:
@@ -1249,7 +1306,11 @@ def load_manager(team_id: int, events: list[dict], player_by_id: dict) -> tuple[
     eligible = sorted((int(e["id"]) for e in events if e.get("finished") or e.get("is_current")), reverse=True)
     try:
         private_team = load_private_manager(team_id, player_by_id)
-    except (requests.RequestException, ValueError, TypeError, KeyError):
+    except (requests.RequestException, ValueError, TypeError, KeyError) as exc:
+        # Keep diagnostics useful without exposing exception text or secrets.
+        st.session_state["_ajk_private_manager_status"] = (
+            f"Private FPL import: validation/request error ({type(exc).__name__})."
+        )
         private_team = None
     if private_team:
         private_squad, private_bank = private_team
@@ -2614,6 +2675,9 @@ elif page == "Wildcard / Free Hit":
     else:
         chip_budget_col.markdown(f"**Estimated budget: {money(liquidation)}**")
         st.warning("Exact chip budget is locked because FPL selling prices are not verified. Add or refresh FPL_SESSION_COOKIE in Streamlit Secrets to enable the accurate Wildcard / Free Hit builder.")
+        private_status = st.session_state.get("_ajk_private_manager_status")
+        if private_status:
+            st.caption(private_status)
     # V8.2 MILP integration
     # V8.2.1 bounded fallback
     from fast_greedy_v821 import optimise_chip_v821
