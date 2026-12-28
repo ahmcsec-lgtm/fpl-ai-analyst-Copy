@@ -10,10 +10,23 @@ e = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(e)
 e.player_fixture_xp = lambda p, gw, fixtures, minutes_overrides=None: p['xp'][gw]
 e.projected_minutes = lambda p, gw=None: p.get('test_minutes', 90)
-from rolling_budget import fpl_selling_price
+from rolling_budget import (
+    fpl_selling_price, rolling_budget_snapshot, future_liquidation_scenarios,
+)
 assert fpl_selling_price(75, 78) == 76
 assert fpl_selling_price(75, 79) == 77
 assert fpl_selling_price(75, 74) == 74
+_budget_fixture = [
+    {"id": i, "now_cost": 75, "purchase_price": 70,
+     "selling_price": 72, "_ajk_selling_price_verified": True}
+    for i in range(1, 16)
+]
+_budget_snapshot = rolling_budget_snapshot(_budget_fixture, 5)
+assert _budget_snapshot["selling_value"] == 1080
+assert _budget_snapshot["liquidation_value"] == 1085
+_budget_stress = future_liquidation_scenarios(_budget_fixture, 5, {1: 2})
+assert _budget_stress["players"][0]["future_selling_price"] == 73
+assert _budget_stress["liquidation_value"] == 1086
 GWS = [11, 12, 13]
 POS = [1] * 2 + [2] * 5 + [3] * 5 + [4] * 3
 
