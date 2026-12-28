@@ -84,6 +84,24 @@ class PersonalDecisionSnapshotTests(unittest.TestCase):
         self.assertIn("16", snapshot["players"])
         self.assertEqual(snapshot["paths"]["auto"][1]["moves"], [{"out": 1, "in": 16}])
 
+    def test_snapshot_rejects_incorrect_per_gameweek_hit_cost(self):
+        advice = copy.deepcopy(self.advice)
+        row = copy.deepcopy(self.row)
+        row["hits"] = 4
+        row["moves"] = [{"out": 1, "in": 16}]
+        advice["decision_audit"]["paths"] = {
+            name: [row] for name in ("auto", "best_roll", "no_transfers")
+        }
+        market = self.players + [
+            {"id": 16, "web_name": "P16", "element_type": 1, "team": 17, "now_cost": 50}
+        ]
+        row["xi"] = [16] + list(range(2, 12))
+        with self.assertRaisesRegex(ValueError, "hit cost does not match"):
+            build_snapshot(team_id=1645144, season="2026-27", gw=18,
+                deadline_utc="2026-12-30T18:00:00Z", squad=self.players, bank=4,
+                free_transfers=4, strategy="Auto AI", horizon=1, allow_hits=True,
+                max_transfers=3, advice=advice, players=market)
+
     def test_missing_comparison_path_is_rejected(self):
         advice = copy.deepcopy(self.advice)
         advice["decision_audit"]["paths"].pop("best_roll")
