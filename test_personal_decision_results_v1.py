@@ -47,6 +47,15 @@ class PersonalDecisionResultsTests(unittest.TestCase):
         self.assertEqual(result["autosubs"][0]["in"], 6)
         self.assertEqual(result["autosubs"][0]["out"], 3)
 
+    def test_autosubs_skip_higher_priority_player_if_formation_would_be_illegal(self):
+        live = copy.deepcopy(self.live)
+        live["elements"][2]["stats"]["minutes"] = 0
+        live["elements"][2]["stats"]["total_points"] = 0
+        row = {**self.row, "bench": [2, 12, 6, 7]}
+        result = score_lineup(row, self.market, live)
+        self.assertEqual(result["autosubs"][0]["in"], 6)
+        self.assertEqual(result["autosubs"][0]["out"], 3)
+
     def test_goalkeeper_autosub_uses_bench_goalkeeper(self):
         live = copy.deepcopy(self.live)
         live["elements"][0]["stats"]["minutes"] = 0
