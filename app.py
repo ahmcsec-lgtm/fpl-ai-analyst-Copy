@@ -2,7 +2,7 @@
 
 Install: pip install streamlit requests pandas
 Run: streamlit run app.py
-Read-only access to public Fantasy Premier League APIs. No FPL account login.
+Read-only FPL analysis. Optional private squad import uses a server-side session cookie stored in Streamlit Secrets.
 """
 from __future__ import annotations
 
@@ -53,7 +53,7 @@ from fpl_engine import (
 )
 
 API = "https://fantasy.premierleague.com/api"
-HEADERS = {"User-Agent": "AJK-Bola-Wawei-AI/6.0 (public FPL data)"}
+HEADERS = {"User-Agent": "AJK-Bola-Wawei-AI/6.0"}
 
 st.set_page_config(page_title="AJK Bola Wawei AI", page_icon="⚽", layout="wide", initial_sidebar_state="collapsed")
 
