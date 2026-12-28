@@ -2,7 +2,7 @@
 
 Install: pip install streamlit requests pandas
 Run: streamlit run app.py
-Read-only access to public Fantasy Premier League APIs. No FPL account login.
+Read-only FPL analysis. Optional private squad import uses a server-side session cookie stored in Streamlit Secrets.
 """
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ from zoneinfo import ZoneInfo
 import base64
 from pathlib import Path
 import html
+import hmac
 import json
 import re
 from concurrent.futures import ThreadPoolExecutor
@@ -52,9 +53,32 @@ from fpl_engine import (
 )
 
 API = "https://fantasy.premierleague.com/api"
-HEADERS = {"User-Agent": "AJK-Bola-Wawei-AI/6.0 (public FPL data)"}
+HEADERS = {"User-Agent": "AJK-Bola-Wawei-AI/6.0"}
 
 st.set_page_config(page_title="AJK Bola Wawei AI", page_icon="⚽", layout="wide", initial_sidebar_state="collapsed")
+
+# Owner-only gate: the Streamlit app URL may be public, so protect the whole
+# dashboard before loading any manager-specific information.
+try:
+    _app_password = str(st.secrets.get("APP_PASSWORD", "")).strip()
+except Exception:
+    _app_password = ""
+if not _app_password:
+    st.error("App access is not configured. Add APP_PASSWORD in Streamlit Secrets, then reboot the app.")
+    st.stop()
+if not st.session_state.get("_ajk_authenticated", False):
+    with st.form("ajk_owner_login"):
+        st.markdown("### 🔐 Private access")
+        _entered_password = st.text_input("App password", type="password")
+        _login_submitted = st.form_submit_button("Unlock app", type="primary", use_container_width=True)
+    if _login_submitted:
+        if hmac.compare_digest(_entered_password, _app_password):
+            st.session_state["_ajk_authenticated"] = True
+            st.rerun()
+        else:
+            st.error("Incorrect password. Please try again.")
+    st.stop()
+
 st.markdown("""
 <style>
 .block-container{max-width:1150px;padding-top:1.5rem;padding-bottom:4rem}
@@ -1170,9 +1194,145 @@ def transfer_faces_html(moves: list[dict], player_by_id: dict[int, dict]) -> str
     return "".join(cards)
 
 
+def load_private_manager(team_id: int, player_by_id: dict) -> tuple[list[dict], int] | None:
+    """Fetch the live private squad using an OAuth bearer token or legacy session cookie."""
+    def status(message: str) -> None:
+        # Never include request headers, tokens, cookies, response bodies, or player IDs.
+        st.session_state["_ajk_private_manager_status"] = message
+
+    try:
+        access_token = str(st.secrets.get("FPL_ACCESS_TOKEN", "")).strip()
+        cookie = str(st.secrets.get("FPL_SESSION_COOKIE", "")).strip()
+    except Exception:
+        access_token = ""
+        cookie = ""
+
+    request_headers = {
+        **HEADERS,
+        "Referer": "https://fantasy.premierleague.com/",
+        "Origin": "https://fantasy.premierleague.com",
+        "Accept": "application/json",
+        "x-api-language": "en",
+    }
+    if access_token:
+        # Streamlit Secret should contain the raw access_token, not the header name.
+        if access_token.lower().startswith("bearer "):
+            access_token = access_token[7:].strip()
+        request_headers["x-api-authorization"] = f"Bearer {access_token}"
+    elif cookie:
+        request_headers["Cookie"] = cookie
+    else:
+        status("Private FPL import: add FPL_ACCESS_TOKEN in Streamlit Secrets (preferred), or FPL_SESSION_COOKIE as a legacy fallback.")
+        return None
+
+    try:
+        response = requests.get(
+            f"{API}/my-team/{int(team_id)}/",
+            headers=request_headers,
+            timeout=20,
+        )
+        if response.status_code in (401, 403):
+            auth_method = "Bearer token" if access_token else "session cookie"
+            status(f"Private FPL import: FPL rejected the server-side {auth_method} (HTTP {response.status_code}). The token may be expired or not accepted from this server.")
+            return None
+        response.raise_for_status()
+        payload = response.json()
+    except requests.RequestException as exc:
+        status(f"Private FPL import: network/request failure ({type(exc).__name__}).")
+        return None
+    except ValueError:
+        status("Private FPL import: FPL response was not valid JSON.")
+        return None
+
+    if not isinstance(payload, dict):
+        status("Private FPL import: response format was not an object.")
+        return None
+    picks = payload.get("picks", [])
+    if not isinstance(picks, list) or len(picks) != 15:
+        status("Private FPL import: response did not contain exactly 15 picks.")
+        return None
+
+    squad = []
+    seen = set()
+    unmatched = 0
+    duplicate = False
+    missing_price = False
+    for item in picks:
+        if not isinstance(item, dict):
+            status("Private FPL import: one or more pick records had an invalid format.")
+            return None
+        try:
+            pid = int(item.get("element", 0))
+        except (TypeError, ValueError):
+            status("Private FPL import: one or more player references were invalid.")
+            return None
+        player = player_by_id.get(pid)
+        if not player:
+            unmatched += 1
+            continue
+        if pid in seen:
+            duplicate = True
+            continue
+        if item.get("selling_price") is None:
+            missing_price = True
+            continue
+        try:
+            seen.add(pid)
+            squad.append({
+                **player,
+                "selling_price": int(item["selling_price"]),
+                "purchase_price": int(item.get("purchase_price", item["selling_price"])),
+                "_ajk_selling_price_verified": True,
+            })
+        except (TypeError, ValueError, KeyError):
+            status("Private FPL import: a price field could not be read as a number.")
+            return None
+
+    if unmatched:
+        status(f"Private FPL import: {unmatched} player reference(s) do not match the app's current player database. Refresh the app data.")
+        return None
+    if duplicate:
+        status("Private FPL import: duplicate player references were returned.")
+        return None
+    if missing_price:
+        status("Private FPL import: one or more selling prices were missing.")
+        return None
+    if len(squad) != 15:
+        status("Private FPL import: the imported squad did not contain 15 unique players.")
+        return None
+    if not valid_squad(squad):
+        status("Private FPL import: the squad failed the app's position-quota or three-per-club validation.")
+        return None
+
+    transfers = payload.get("transfers") or {}
+    if not isinstance(transfers, dict) or transfers.get("bank") is None:
+        status("Private FPL import: the response did not include the current bank value.")
+        return None
+    try:
+        bank = int(transfers["bank"])
+    except (TypeError, ValueError):
+        status("Private FPL import: the bank value was not numeric.")
+        return None
+
+    status("Private FPL import: successful. Exact selling prices and bank are verified.")
+    return squad, bank
+
+
 def load_manager(team_id: int, events: list[dict], player_by_id: dict) -> tuple[dict, list[dict], int, int]:
     profile = get_json(f"entry/{team_id}/")
     eligible = sorted((int(e["id"]) for e in events if e.get("finished") or e.get("is_current")), reverse=True)
+    try:
+        private_team = load_private_manager(team_id, player_by_id)
+    except (requests.RequestException, ValueError, TypeError, KeyError) as exc:
+        # Keep diagnostics useful without exposing exception text or secrets.
+        st.session_state["_ajk_private_manager_status"] = (
+            f"Private FPL import: validation/request error ({type(exc).__name__})."
+        )
+        private_team = None
+    if private_team:
+        private_squad, private_bank = private_team
+        latest_gw = eligible[0] if eligible else 0
+        return profile, private_squad, private_bank, latest_gw
     for gw in eligible[:10]:
         try:
             picks = get_json(f"entry/{team_id}/event/{gw}/picks/")
@@ -1184,7 +1344,9 @@ def load_manager(team_id: int, events: list[dict], player_by_id: dict) -> tuple[
         for item in picks["picks"]:
             player = player_by_id.get(int(item["element"]))
             if player:
-                squad.append({**player, "selling_price": int(item.get("selling_price") or player.get("now_cost", 0))})
+                squad.append({**player,
+                              "selling_price": int(item.get("selling_price") or player.get("now_cost", 0)),
+                              "_ajk_selling_price_verified": False})
         if valid_squad(squad):
             bank = int(picks.get("entry_history", {}).get("bank") or 0)
             return profile, squad, bank, gw
@@ -2521,15 +2683,25 @@ elif page == "Wildcard / Free Hit":
             chip = st.radio("Simulation", chip_options, index=chip_options.index(saved_chip) if saved_chip in chip_options else 0, horizontal=True, key="v831_chip_widget")
     st.session_state.v831_saved_chip = chip
     chip_gws = gws if chip == "Wildcard" else [selected_gw]
+    selling_prices_verified = (len(squad) == 15 and
+                                all(bool(p.get("_ajk_selling_price_verified")) for p in squad))
     liquidation = bank + sum(int(p.get("selling_price", p["now_cost"])) for p in squad)
-    chip_budget_col.markdown(f"**Budget: {money(liquidation)}**")
-    st.caption("Estimated from selling prices + bank. Free Hit covers one Gameweek.")
+    if selling_prices_verified:
+        chip_budget_col.markdown(f"**Budget: {money(liquidation)}**")
+        st.caption("Verified from your private FPL squad selling prices + bank. Free Hit covers one Gameweek.")
+    else:
+        chip_budget_col.markdown(f"**Estimated budget: {money(liquidation)}**")
+        st.warning("Exact chip budget is locked because FPL selling prices are not verified. Add or refresh FPL_ACCESS_TOKEN in Streamlit Secrets to enable the accurate Wildcard / Free Hit builder.")
+        private_status = st.session_state.get("_ajk_private_manager_status")
+        if private_status:
+            st.caption(private_status)
     # V8.2 MILP integration
     # V8.2.1 bounded fallback
     from fast_greedy_v821 import optimise_chip_v821
     solver_choice = "MILP"  # Fast Greedy remains automatic fallback.
     v82_context = (solver_choice, liquidation, advisor_data_signature(players, fixture_rows), tuple(sorted((int(k), float(v)) for k,v in (minutes_overrides or {}).items())), tuple(sorted(int(p["id"]) for p in squad)))
-    if chip_action_col.button(f"Generate {chip} squad", type="primary", use_container_width=True):
+    if chip_action_col.button(f"Generate {chip} squad", type="primary",
+                              use_container_width=True, disabled=not selling_prices_verified):
         st.session_state.chip_result = None
         try:
             with st.spinner("Building a legal squad..."):
@@ -2555,7 +2727,8 @@ elif page == "Wildcard / Free Hit":
             with st.expander("Weekly lineup plan"):
                 st.dataframe(pd.DataFrame([{"GW": gw, "XI + captain xP": plan["base_xp"], "Captain": plan["captain"].get("web_name", plan["captain"]["id"]), "Vice": plan["vice"].get("web_name", plan["vice"]["id"])} for gw, plan in result["milp_weekly"].items()]), hide_index=True, use_container_width=True)
         if st.button("Use this team as my editable draft"):
-            st.session_state.draft = [{**p, "selling_price": int(p["now_cost"])} for p in result["squad"]]
+            st.session_state.draft = [{**p, "selling_price": int(p["now_cost"]),
+                                       "_ajk_selling_price_verified": False} for p in result["squad"]]
             st.session_state.bank = result["bank"]
             st.session_state.manual_xi = []
             st.session_state.manual_captain = None
