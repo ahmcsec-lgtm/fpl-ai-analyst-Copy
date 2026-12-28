@@ -52,7 +52,7 @@ from fpl_engine import (
     availability_explanation,
 )
 from personal_decisions_v1 import build_snapshot, validate_snapshot
-from personal_decision_results_v1 import evaluate_snapshot, compare_results, official_manager_event, compare_to_official_manager
+from personal_decision_results_v1 import evaluate_snapshot, compare_results, official_manager_event, compare_to_official_manager, finalized_gameweeks
 
 API = "https://fantasy.premierleague.com/api"
 HEADERS = {"User-Agent": "AJK-Bola-Wawei-AI/6.0"}
@@ -2791,10 +2791,7 @@ elif page == "Smart Transfers":
                                 for path_rows in snapshot_data["paths"].values()
                                 for row in path_rows
                             })
-                            finished_gws = {
-                                gw for gw in requested_gws
-                                if gw in event_lookup and bool(event_lookup[gw].get("finished"))
-                            }
+                            finished_gws = finalized_gameweeks(events, set(requested_gws))
                             live_by_gw = {}
                             manager_by_gw = {}
                             for gw in sorted(finished_gws):
