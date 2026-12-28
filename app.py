@@ -468,6 +468,60 @@ def attach_recent_minutes(squad: list[dict], players: list[dict], fixture_rows: 
     return updated, len(ids)
 
 
+def attach_recent_minutes_for_session(squad: list[dict], players: list[dict],
+                                      fixture_rows: list[dict], events: list[dict]
+                                      ) -> tuple[int, int]:
+    """Reuse recent-minute evidence across ordinary Streamlit reruns.
+
+    The FPL history requests are cached separately. This session cache also
+    avoids rebuilding fixture counts and re-running evidence aggregation every
+    time a user changes a display-only control or navigates between pages.
+    """
+    squad_ids = tuple(sorted(
+        (int(player["id"]), int(player.get("team", 0))) for player in squad
+    ))
+    finished_events = tuple(sorted(
+        int(event["id"]) for event in events if event.get("finished")
+    ))
+    finished_fixtures = tuple(sorted(
+        (int(row["event"]), int(row.get("team_h") or 0), int(row.get("team_a") or 0))
+        for row in fixture_rows if row.get("finished") and row.get("event") is not None
+    ))
+    signature = (squad_ids, finished_events, finished_fixtures)
+    saved = st.session_state.get("_ajk_recent_minutes_session_cache")
+
+    if saved and saved.get("signature") == signature:
+        evidence_by_id = saved.get("players", {})
+        keys = ("_ajk_recent_minutes", "_ajk_recent_matches", "_ajk_recent_played")
+        for player in players:
+            evidence = evidence_by_id.get(int(player["id"]))
+            if evidence:
+                player.update(evidence)
+        for player in squad:
+            evidence = evidence_by_id.get(int(player["id"]))
+            if evidence:
+                player.update(evidence)
+        return int(saved.get("updated", 0)), len(squad_ids)
+
+    updated, requested = attach_recent_minutes(squad, players, fixture_rows, events)
+    evidence_by_id = {}
+    for player in players:
+        pid = int(player["id"])
+        if pid not in {player_id for player_id, _team in squad_ids}:
+            continue
+        evidence = {
+            key: player[key] for key in
+            ("_ajk_recent_minutes", "_ajk_recent_matches", "_ajk_recent_played")
+            if key in player
+        }
+        if evidence:
+            evidence_by_id[pid] = evidence
+    st.session_state["_ajk_recent_minutes_session_cache"] = {
+        "signature": signature, "players": evidence_by_id, "updated": updated,
+    }
+    return updated, requested
+
+
 def advisor_data_signature(players: list[dict], fixture_rows: list[dict]) -> tuple:
     """Stable fingerprint of the public inputs used by the transfer model.
 
@@ -1383,7 +1437,7 @@ if not valid_squad(squad):
 
 # Historical playing-time and official FPL status continue to work even if
 # no independently sourced, curated availability report is present.
-recent_updated, recent_requested = attach_recent_minutes(squad, players, fixture_rows, events)
+recent_updated, recent_requested = attach_recent_minutes_for_session(squad, players, fixture_rows, events)
 fpl_checked_at = datetime.now(ZoneInfo("Asia/Kuala_Lumpur")).strftime("%d %b %Y, %H:%M MYT")
 
 minutes_overrides = {}  # Keep the automatic expected-minutes model.
