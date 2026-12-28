@@ -1704,13 +1704,6 @@ if st.session_state.pop("v831_show_team", False):
     st.session_state.v831_navigation = "My Team"
 if st.session_state.get("v831_navigation") not in ("My Team", "Smart Transfers", "Wildcard / Free Hit"):
     st.session_state.v831_navigation = "My Team"
-st.markdown("""<style>
-.st-key-v831_navbar [role="radiogroup"] {display:flex; width:100%; gap:6px; flex-wrap:wrap;}
-.st-key-v831_navbar [role="radiogroup"] > label {flex:1 1 0; justify-content:center; min-height:44px; border-radius:12px;}
-.st-key-v831_navbar [role="radiogroup"] > label {background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;}
-.st-key-v831_navbar [role="radiogroup"] > label:has(input:checked) {background:#193a2a!important;border-color:#35654c!important;color:#86efac!important;}
-@media(max-width:600px){.st-key-v831_navbar [role="radiogroup"] > label {min-width:85px; padding:6px;}}
-</style>""", unsafe_allow_html=True)
 with st.container(key="v831_navbar"):
     if hasattr(st, "segmented_control"):
         page = st.segmented_control("Page", ["My Team", "Smart Transfers", "Wildcard / Free Hit"],
