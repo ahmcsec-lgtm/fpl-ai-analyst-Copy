@@ -2131,8 +2131,60 @@ def smart_transfer_plan(squad: list[dict], player_pool: list[dict], gameweeks: l
                 if state is not None and state is not reference and id(state) in risk_results:
                     pairs.append(dict(candidate=key,reference='risk_reference',risk=risk_results[id(state)]))
         audit=dict(paths=paths,risk_pairs=pairs,risk_status=risk_status)
+    # Rolling-budget diagnostics are deliberately separate from points ranking.
+    # Current FPL-imported selling values are authoritative; hypothetical future
+    # values use the official purchase-price formula under explicit stress cases.
+    from rolling_budget import rolling_budget_snapshot, future_liquidation_scenarios
+    starting_budget = rolling_budget_snapshot(squad, bank_tenths)
+
+    def budget_for_state(state):
+        holdings = []
+        for pid in state["ids"]:
+            player = dict(market[pid])
+            player["purchase_price"] = int(
+                player.get("purchase_price", player.get("now_cost", prices[pid]))
+                if pid in squad_ids else prices[pid]
+            )
+            player["now_cost"] = prices[pid]
+            # Future state sale values are hypothetical, not the imported
+            # current sale proceeds. Calculate them from purchase + market.
+            player.pop("selling_price", None)
+            player.pop("_ajk_selling_price_verified", None)
+            holdings.append(player)
+        no_change = rolling_budget_snapshot(
+            [{**p, "_ajk_selling_price_verified": False} for p in holdings],
+            state["bank"])
+        adverse = future_liquidation_scenarios(
+            holdings, state["bank"], {pid: -1 for pid in state["ids"]})
+        favourable = future_liquidation_scenarios(
+            holdings, state["bank"], {pid: 1 for pid in state["ids"]})
+        return {
+            "bank": int(state["bank"]),
+            "current_market_value": sum(prices[pid] for pid in state["ids"]),
+            "no_change_liquidation_value": no_change["liquidation_value"],
+            "adverse_one_tick_liquidation_value": adverse["liquidation_value"],
+            "favourable_one_tick_liquidation_value": favourable["liquidation_value"],
+            "scenario_label": "Illustrative ±£0.1m per-player stress test; not a forecast",
+        }
+
+    budget_by_action = {}
+    for kind, state in best_by_kind.items():
+        if state is not None:
+            budget_by_action[kind] = budget_for_state(state)
+    for option in options:
+        if option.get("available"):
+            option["rolling_budget"] = budget_by_action.get(option["key"])
+    for plan_row, state in zip(ranked_plans, distinct):
+        plan_row["rolling_budget"] = budget_for_state(state)
+
     first = best["plan"][0]
     return {
+        "rolling_budget": {
+            "starting": starting_budget,
+            "recommended": budget_for_state(best),
+            "by_action": budget_by_action,
+            "method": "Exact current imported sale values; future values are scenario sensitivities, not forecasts.",
+        },
         **({'decision_audit':audit} if decision_audit else {}),
         "ranked_plans": ranked_plans,
         "action": "ROLL" if best_kind == "ROLL" else "TRANSFER",
