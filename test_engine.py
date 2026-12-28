@@ -33,6 +33,13 @@ def evaluate(base, alternates=(), ft=1, bank=0, strategy='Balanced', gws=GWS):
     assert r['ranked_plans'][0]['recommended']
     assert r['ranked_plans'][0]['first_action'] == r['recommended_option']
     assert r['action'] == ('ROLL' if r['recommended_option'] == 'ROLL' else 'TRANSFER')
+    # Rolling budget is diagnostic only: it must expose the exact bank and
+    # keep the current selling-value estimate separate from future stress tests.
+    budget = r['rolling_budget']
+    assert budget['starting']['bank'] == bank
+    assert budget['recommended']['bank'] == r['final_bank']
+    assert budget['recommended']['scenario_label'].endswith('not a forecast')
+    assert budget['starting']['verified_players'] == 0
     for plan in r['ranked_plans']:
         ids = {p['id'] for p in base}
         price_by_id = {p['id']: p['now_cost'] for p in base + list(alternates)}
