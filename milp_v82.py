@@ -120,9 +120,12 @@ def optimise_chip_v82(player_pool,gameweeks,fixtures,budget_tenths,minutes_overr
         xp={(int(p['id']),g):engine.player_fixture_xp(p,g,fixtures,minutes_overrides) for p in player_pool for g in gameweeks}
         result=solve_squad(player_pool,gameweeks,xp,budget_tenths)
         squad=result['squad']; spent=sum(int(p['now_cost']) for p in squad)
-        if not engine.valid_squad(squad) or spent>budget_tenths:
+        from budget_reconciliation import validate_squad_cost
+        audit=validate_squad_cost(squad,budget_tenths,reported_spent=spent,
+                                  reported_bank=int(budget_tenths)-spent)
+        if not engine.valid_squad(squad):
             raise SolverUnavailable('Failed engine legality check')
-        result.update(spent=spent,bank=int(budget_tenths)-spent,
+        result.update(spent=spent,bank=int(budget_tenths)-spent,budget_audit=audit,
                       rating=engine.team_rating(squad,gameweeks,fixtures,minutes_overrides))
         return result
     except Exception as exc:
