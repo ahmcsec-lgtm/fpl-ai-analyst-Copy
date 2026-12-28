@@ -51,6 +51,9 @@ from fpl_engine import (
     configure_availability_context, attach_verified_availability_reports,
     availability_explanation, targeted_transfer_plan,
 )
+from budget_reconciliation import (
+    squad_budget_snapshot, transfer_budget, apply_transfer_cash, validate_squad_cost,
+)
 from personal_decisions_v1 import build_snapshot, validate_snapshot
 from personal_decision_results_v1 import evaluate_snapshot, compare_results, official_manager_event, compare_to_official_manager, finalized_gameweeks
 
@@ -737,8 +740,9 @@ def load_private_manager(team_id: int, player_by_id: dict) -> tuple[list[dict], 
             squad.append({
                 **player,
                 "selling_price": int(item["selling_price"]),
-                "purchase_price": int(item.get("purchase_price", item["selling_price"])),
+                "purchase_price": int(item.get("purchase_price", player.get("now_cost", item["selling_price"]))),
                 "_ajk_selling_price_verified": True,
+                "_ajk_purchase_price_verified": item.get("purchase_price") is not None,
             })
         except (TypeError, ValueError, KeyError):
             status("Private FPL import: a price field could not be read as a number.")
@@ -803,7 +807,8 @@ def load_manager(team_id: int, events: list[dict], player_by_id: dict) -> tuple[
                 squad.append({**player,
                               "selling_price": int(item.get("selling_price") or player.get("now_cost", 0)),
                               "purchase_price": int(player.get("now_cost", 0)),
-                              "_ajk_selling_price_verified": False})
+                              "_ajk_selling_price_verified": False,
+                              "_ajk_purchase_price_verified": False})
         if valid_squad(squad):
             bank = int(picks.get("entry_history", {}).get("bank") or 0)
             return profile, squad, bank, gw
@@ -1147,7 +1152,10 @@ def preview_scheduled_plan(base_squad: list[dict], base_bank: int,
                 raise ValueError(f"GW {gw} would make an illegal position swap.")
             sale = int(move.get("out_price", outgoing.get("selling_price", outgoing["now_cost"])))
             purchase = int(move.get("in_price", incoming["now_cost"]))
-            cash += sale - purchase
+            cash = apply_transfer_cash(
+                cash, {**outgoing, "selling_price": sale},
+                {**incoming, "now_cost": purchase},
+            )
             simulated = [p for p in simulated if int(p["id"]) != outgoing_id]
             simulated.append({**incoming, "selling_price": purchase, "purchase_price": purchase})
         if cash < 0 or not valid_squad(simulated):
@@ -1910,8 +1918,9 @@ if page == "My Team":
                 transfer_out_id = None
             if transfer_out_id is not None:
                 outgoing = next(p for p in preview_squad if int(p["id"]) == transfer_out_id)
-                selling_price = int(outgoing.get("selling_price", outgoing.get("now_cost", 0)))
-                budget = preview_bank + selling_price
+                transfer_cash = transfer_budget(preview_bank, outgoing)
+                selling_price = transfer_cash["outgoing_selling_price"]
+                budget = transfer_cash["available_for_incoming"]
                 club_counts = Counter(int(p["team"]) for p in preview_squad if int(p["id"]) != transfer_out_id)
                 candidates = [p for p in players
                               if int(p["id"]) not in owned_ids
@@ -2508,23 +2517,38 @@ elif page == "Wildcard / Free Hit":
             chip = st.radio("Simulation", chip_options, index=chip_options.index(saved_chip) if saved_chip in chip_options else 0, horizontal=True, key="v831_chip_widget")
     st.session_state.v831_saved_chip = chip
     chip_gws = gws if chip == "Wildcard" else [selected_gw]
-    selling_prices_verified = (len(squad) == 15 and
-                                all(bool(p.get("_ajk_selling_price_verified")) for p in squad))
-    liquidation = bank + sum(int(p.get("selling_price", p["now_cost"])) for p in squad)
+    chip_budget = squad_budget_snapshot(squad, bank, "current FPL squad")
+    selling_prices_verified = bool(chip_budget["exact_selling_values"])
+    liquidation = int(chip_budget["total_available"])
     if selling_prices_verified:
-        chip_budget_col.markdown(f"**Budget: {money(liquidation)}**")
-        st.caption("Verified from your private FPL squad selling prices + bank. Free Hit covers one Gameweek.")
+        chip_budget_col.markdown(f"**Verified budget: {money(liquidation)}**")
+        st.caption("Bank + all 15 verified private FPL selling prices.")
     else:
         chip_budget_col.markdown(f"**Estimated budget: {money(liquidation)}**")
-        st.warning("Exact chip budget is locked because FPL selling prices are not verified. Add or refresh FPL_ACCESS_TOKEN in Streamlit Secrets to enable the accurate Wildcard / Free Hit builder.")
+        st.warning("The chip builder is locked until all 15 current selling prices are verified by the private FPL import. Estimates are shown for diagnosis only.")
         private_status = st.session_state.get("_ajk_private_manager_status")
         if private_status:
             st.caption(private_status)
+    with st.expander("Budget reconciliation · starting squad", expanded=False):
+        budget_cols = st.columns(3)
+        budget_cols[0].metric("FPL bank", money(chip_budget["bank"]))
+        budget_cols[1].metric("Selling value", money(chip_budget["selling_value"]))
+        budget_cols[2].metric("Total available", money(chip_budget["total_available"]))
+        st.caption(
+            f"Evidence: {chip_budget['evidence']} · "
+            f"{chip_budget['verified_players']}/15 selling prices verified · "
+            f"market value {money(chip_budget['market_value'])} (not spendable cash)."
+        )
     # V8.2 MILP integration
     # V8.2.1 bounded fallback
     from fast_greedy_v821 import optimise_chip_v821
     solver_choice = "MILP"  # Fast Greedy remains automatic fallback.
-    v82_context = (solver_choice, liquidation, advisor_data_signature(players, fixture_rows), tuple(sorted((int(k), float(v)) for k,v in (minutes_overrides or {}).items())), tuple(sorted(int(p["id"]) for p in squad)))
+    v82_context = (solver_choice, liquidation, int(bank),
+                   tuple(sorted((int(p["id"]), int(p.get("selling_price", p.get("now_cost", 0))))
+                                for p in squad)),
+                   advisor_data_signature(players, fixture_rows),
+                   tuple(sorted((int(k), float(v)) for k,v in (minutes_overrides or {}).items())),
+                   tuple(sorted(int(p["id"]) for p in squad)))
     if chip_action_col.button(f"Generate {chip} squad", type="primary",
                               use_container_width=True, disabled=not selling_prices_verified):
         st.session_state.chip_result = None
@@ -2540,6 +2564,13 @@ elif page == "Wildcard / Free Hit":
         result = proposed_chip["result"]
         st.write(f"**Squad rating:** {result['rating']['rating']}/100 · "
                  f"**Projected xP:** {result['rating']['total_xp']:.1f} · **Bank:** {money(result['bank'])}")
+        audit = result.get("budget_audit") or validate_squad_cost(
+            result["squad"], liquidation, result.get("spent"), result.get("bank"))
+        st.caption(
+            f"Budget check: {money(audit['budget'])} available − "
+            f"{money(audit['spent'])} squad cost = {money(audit['bank'])} remaining. "
+            f"{'Reconciled' if audit['reconciles'] else 'Mismatch'}."
+        )
         chip_xi = result.get("milp_weekly", {}).get(selected_gw)
         if chip_xi is None:
             chip_xi = best_lineup(result["squad"], selected_gw, fixture_map, minutes_overrides)
