@@ -16,6 +16,13 @@ def _tenths(value, label: str) -> int:
     return number
 
 
+def fpl_selling_price(purchase_price: int, market_price: int) -> int:
+    """FPL sale value: half profit rounded down; full loss passed through."""
+    purchase = _tenths(purchase_price, "Purchase price")
+    market = _tenths(market_price, "Market price")
+    return market if market <= purchase else purchase + (market - purchase) // 2
+
+
 def sale_price_for_transfer(player: dict) -> int:
     """Use the actual sale proceeds carried by the squad; never replace them silently."""
     market = _tenths(player.get("now_cost", 0), "Market price")
