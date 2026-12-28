@@ -43,6 +43,14 @@ class PersonalDecisionSnapshotTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "integrity"):
             validate_snapshot(snapshot)
 
+    def test_snapshot_after_deadline_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, "deadline has passed"):
+            build_snapshot(team_id=1645144, season="2026-27", gw=18,
+                deadline_utc="2026-12-29T00:00:00Z", squad=self.players, bank=4,
+                free_transfers=4, strategy="Auto AI", horizon=3, allow_hits=True,
+                max_transfers=3, advice=self.advice, players=self.players,
+                captured_utc="2026-12-29T00:00:01Z")
+
     def test_missing_comparison_path_is_rejected(self):
         advice = copy.deepcopy(self.advice)
         advice["decision_audit"]["paths"].pop("best_roll")
