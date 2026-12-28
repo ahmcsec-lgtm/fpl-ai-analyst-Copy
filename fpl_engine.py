@@ -1665,6 +1665,8 @@ def smart_transfer_plan(squad: list[dict], player_pool: list[dict], gameweeks: l
                 "out_price": sale, "in_price": prices[in_id]}
 
     def moves_for(state: dict, wi: int):
+        # Wanted and excluded players are hard first-week squad constraints;
+        # once satisfied, wanted players remain protected in every later week.
         ids, bank, sales = state["ids"], state["bank"], state["sales"]
         target_missing = not required_ids.issubset(set(ids))
         exclusions_present = bool(excluded_ids & set(ids))
