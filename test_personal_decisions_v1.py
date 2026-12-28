@@ -84,6 +84,15 @@ class PersonalDecisionSnapshotTests(unittest.TestCase):
         self.assertIn("16", snapshot["players"])
         self.assertEqual(snapshot["paths"]["auto"][1]["moves"], [{"out": 1, "in": 16}])
 
+    def test_snapshot_rejects_captain_outside_starting_xi(self):
+        advice = copy.deepcopy(self.advice)
+        advice["decision_audit"]["paths"]["auto"][0]["captain"] = 12
+        with self.assertRaisesRegex(ValueError, "captain and vice"):
+            build_snapshot(team_id=1645144, season="2026-27", gw=18,
+                deadline_utc="2026-12-30T18:00:00Z", squad=self.players, bank=4,
+                free_transfers=4, strategy="Auto AI", horizon=1, allow_hits=True,
+                max_transfers=3, advice=advice, players=self.players)
+
     def test_snapshot_rejects_incorrect_per_gameweek_hit_cost(self):
         advice = copy.deepcopy(self.advice)
         row = copy.deepcopy(self.row)
