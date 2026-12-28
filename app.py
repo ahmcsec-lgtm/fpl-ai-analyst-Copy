@@ -51,7 +51,8 @@ from fpl_engine import (
     configure_availability_context, attach_verified_availability_reports,
     availability_explanation,
 )
-from personal_decisions_v1 import build_snapshot
+from personal_decisions_v1 import build_snapshot, validate_snapshot
+from personal_decision_results_v1 import evaluate_snapshot, compare_results
 
 API = "https://fantasy.premierleague.com/api"
 HEADERS = {"User-Agent": "AJK-Bola-Wawei-AI/6.0"}
@@ -2751,6 +2752,82 @@ elif page == "Smart Transfers":
                         key="personal_decision_snapshot_download",
                         use_container_width=True,
                     )
+
+                st.markdown("**Evaluate saved decisions against actual FPL results**")
+                st.caption(
+                    "Upload one or more snapshots saved before their deadlines. "
+                    "Only completed Gameweeks are scored. Results use official FPL "
+                    "player points and minutes, captaincy, eligible automatic "
+                    "substitutions and transfer-hit deductions."
+                )
+                uploaded_snapshots = st.file_uploader(
+                    "Upload your saved personal decision JSON files",
+                    type=["json"],
+                    accept_multiple_files=True,
+                    key="personal_decision_history_upload",
+                )
+                if uploaded_snapshots:
+                    all_comparisons = []
+                    all_path_scores = []
+                    seen_snapshot_ids = set()
+                    for uploaded_snapshot in uploaded_snapshots:
+                        try:
+                            snapshot_data = json.loads(uploaded_snapshot.getvalue().decode("utf-8"))
+                            snapshot_data = validate_snapshot(snapshot_data)
+                            identity = (int(snapshot_data["team_id"]), snapshot_data["season"],
+                                        int(snapshot_data["gw"]), snapshot_data["snapshot_sha256"])
+                            if identity in seen_snapshot_ids:
+                                continue
+                            seen_snapshot_ids.add(identity)
+                            if int(snapshot_data["team_id"]) != int(st.session_state.loaded_id):
+                                st.warning(f"{uploaded_snapshot.name}: this snapshot belongs to a different Team ID.")
+                                continue
+                            if snapshot_data["season"] != season_id:
+                                st.warning(f"{uploaded_snapshot.name}: season does not match the current FPL season.")
+                                continue
+                            event_lookup = {int(e["id"]): e for e in events}
+                            requested_gws = sorted({
+                                int(row["gw"])
+                                for path_rows in snapshot_data["paths"].values()
+                                for row in path_rows
+                            })
+                            finished_gws = {
+                                gw for gw in requested_gws
+                                if gw in event_lookup and bool(event_lookup[gw].get("finished"))
+                            }
+                            live_by_gw = {}
+                            for gw in sorted(finished_gws):
+                                try:
+                                    live_by_gw[gw] = get_json(f"event/{gw}/live/")
+                                except (requests.RequestException, ValueError, KeyError) as exc:
+                                    st.warning(f"GW{gw}: official live points could not be loaded ({type(exc).__name__}).")
+                            evaluated = evaluate_snapshot(snapshot_data, live_by_gw, finished_gws.intersection(live_by_gw))
+                            comparisons = compare_results(evaluated)
+                            all_comparisons.extend([
+                                {"Snapshot": f"GW{snapshot_data['gw']}", **item}
+                                for item in comparisons
+                            ])
+                            all_path_scores.extend([
+                                {"Snapshot": f"GW{snapshot_data['gw']}", "Path": row["path"],
+                                 "GW": row["gw"], "Actual net points": row["net_points"],
+                                 "Projected net xP": row.get("projected_net_xp"),
+                                 "Autosubs": len(row["autosubs"]), "Hits": row["hits"]}
+                                for row in evaluated
+                            ])
+                            if not comparisons:
+                                st.info(f"{uploaded_snapshot.name}: no completed Gameweeks from this plan are ready to evaluate yet.")
+                        except (ValueError, KeyError, TypeError, UnicodeDecodeError) as exc:
+                            st.error(f"{uploaded_snapshot.name}: snapshot could not be evaluated — {exc}")
+                    if all_comparisons:
+                        st.markdown("**Recommended plan vs alternatives — actual points**")
+                        st.dataframe(pd.DataFrame(all_comparisons), hide_index=True, use_container_width=True)
+                        st.markdown("**Detailed path scores**")
+                        st.dataframe(pd.DataFrame(all_path_scores), hide_index=True, use_container_width=True)
+                        st.caption(
+                            "These are counterfactual scores for the saved lineups and transfer paths, "
+                            "not proof that those moves were actually made. The roll path is the "
+                            "planner's frozen roll-first alternative. Missing alternatives are left blank."
+                        )
 
 
 elif page == "Wildcard / Free Hit":
