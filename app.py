@@ -51,6 +51,7 @@ from fpl_engine import (
     configure_availability_context, attach_verified_availability_reports,
     availability_explanation,
 )
+from personal_decisions_v1 import build_snapshot
 
 API = "https://fantasy.premierleague.com/api"
 HEADERS = {"User-Agent": "AJK-Bola-Wawei-AI/6.0"}
@@ -2576,6 +2577,7 @@ elif page == "Smart Transfers":
                     free_transfers=ft, strategy=strategy,
                     minutes_overrides=minutes_overrides, allow_hits=allow_hits,
                     max_transfers=max_transfers,
+                    decision_audit=True,
                 )
             st.session_state.advisor_result = result
             st.session_state.advisor_key = settings_key
@@ -2701,6 +2703,54 @@ elif page == "Smart Transfers":
                             st.caption(" · ".join(score_parts) + " (decision-score units, not FPL points).")
                         if st.button(f"Apply Plan {plan['plan_number']} to draft", key=f"v831_apply_{plan['plan_number']}", use_container_width=True):
                             apply_first_week_of_plan(plan)
+
+            # Personal decision history is exported to the manager's device.
+            # The public repository and scheduled reference-squad archive never
+            # receive this manager-specific data.
+            if st.session_state.get("_ajk_personal_snapshot_key") != settings_key:
+                st.session_state.pop("_ajk_personal_snapshot", None)
+                st.session_state.pop("_ajk_personal_snapshot_key", None)
+            with st.expander("Personal decision tracking"):
+                st.caption(
+                    "Create a private, downloadable record of this recommendation, "
+                    "your planning squad, transfer balance and the exact lineup "
+                    "alternatives. It is not uploaded to GitHub or stored by this app."
+                )
+                if st.button("Create personal decision snapshot", key="personal_decision_snapshot_create"):
+                    try:
+                        snapshot_event = next(
+                            event for event in events if int(event["id"]) == int(gws[0])
+                        )
+                        personal_snapshot = build_snapshot(
+                            team_id=int(st.session_state.loaded_id),
+                            season=season_id,
+                            gw=int(gws[0]),
+                            deadline_utc=snapshot_event["deadline_time"],
+                            squad=squad,
+                            bank=bank,
+                            free_transfers=int(ft),
+                            strategy=strategy,
+                            horizon=len(gws),
+                            allow_hits=bool(allow_hits),
+                            max_transfers=int(max_transfers),
+                            advice=advice,
+                            players=players,
+                        )
+                        st.session_state["_ajk_personal_snapshot"] = personal_snapshot
+                        st.session_state["_ajk_personal_snapshot_key"] = settings_key
+                    except (ValueError, KeyError, StopIteration, TypeError) as exc:
+                        st.error(f"Could not create personal snapshot: {exc}")
+                personal_snapshot = st.session_state.get("_ajk_personal_snapshot")
+                if personal_snapshot and st.session_state.get("_ajk_personal_snapshot_key") == settings_key:
+                    snapshot_json = json.dumps(personal_snapshot, ensure_ascii=False, indent=2)
+                    st.download_button(
+                        "Download personal decision snapshot",
+                        data=snapshot_json,
+                        file_name=f"fpl_personal_decision_{season_id}_gw{int(gws[0]):02d}.json",
+                        mime="application/json",
+                        key="personal_decision_snapshot_download",
+                        use_container_width=True,
+                    )
 
 
 elif page == "Wildcard / Free Hit":
