@@ -736,13 +736,17 @@ def load_private_manager(team_id: int, player_by_id: dict) -> tuple[list[dict], 
             missing_price = True
             continue
         try:
+            purchase_raw = item.get("purchase_price")
+            purchase_verified = purchase_raw is not None
+            if not purchase_verified:
+                purchase_raw = player.get("now_cost", item["selling_price"])
             seen.add(pid)
             squad.append({
                 **player,
                 "selling_price": int(item["selling_price"]),
-                "purchase_price": int(item.get("purchase_price", player.get("now_cost", item["selling_price"]))),
+                "purchase_price": int(purchase_raw),
                 "_ajk_selling_price_verified": True,
-                "_ajk_purchase_price_verified": item.get("purchase_price") is not None,
+                "_ajk_purchase_price_verified": purchase_verified,
             })
         except (TypeError, ValueError, KeyError):
             status("Private FPL import: a price field could not be read as a number.")
@@ -2539,6 +2543,14 @@ elif page == "Wildcard / Free Hit":
             f"{chip_budget['verified_players']}/15 selling prices verified · "
             f"market value {money(chip_budget['market_value'])} (not spendable cash)."
         )
+        st.dataframe(pd.DataFrame([{
+            "Player": next((str(p.get("web_name", p["id"])) for p in squad
+                            if int(p["id"]) == row["player_id"]), str(row["player_id"])),
+            "Purchase": money(row["purchase_price"]),
+            "Market": money(row["market_price"]),
+            "Selling": money(row["selling_price"]),
+            "Verified": "Yes" if row["verified"] else "No",
+        } for row in chip_budget["players"]]), hide_index=True, use_container_width=True)
     # V8.2 MILP integration
     # V8.2.1 bounded fallback
     from fast_greedy_v821 import optimise_chip_v821
