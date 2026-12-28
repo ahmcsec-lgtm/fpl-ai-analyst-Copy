@@ -1197,9 +1197,11 @@ def transfer_faces_html(moves: list[dict], player_by_id: dict[int, dict]) -> str
 def load_private_manager(team_id: int, player_by_id: dict) -> tuple[list[dict], int] | None:
     """Fetch the signed-in manager's live squad and exact selling prices.
 
-    FPL_SESSION_COOKIE must contain only the value of the pl_profile cookie.
-    The cookie is read server-side from Streamlit Secrets and is never returned
-    to the browser, logged, cached, or included in an exception message.
+    FPL_SESSION_COOKIE must contain the complete Cookie header value copied
+    from a successful request to the FPL site (including pl_profile and any
+    sessionid cookies present). The cookie is read server-side from Streamlit
+    Secrets and is never returned to the browser, logged, cached, or included
+    in an exception message.
     """
     try:
         cookie = str(st.secrets.get("FPL_SESSION_COOKIE", "")).strip()
@@ -1209,7 +1211,7 @@ def load_private_manager(team_id: int, player_by_id: dict) -> tuple[list[dict], 
         return None
     response = requests.get(
         f"{API}/my-team/{int(team_id)}/",
-        headers={**HEADERS, "Cookie": f"pl_profile={cookie}",
+        headers={**HEADERS, "Cookie": cookie,
                  "Referer": "https://fantasy.premierleague.com/"},
         timeout=20,
     )
