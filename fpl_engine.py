@@ -1105,7 +1105,13 @@ def optimise_chip_squad(player_pool: list[dict], gameweeks: list[int], fixtures:
         if best_squad is None:
             break
         chosen, spent = best_squad, best_spent
+    from budget_reconciliation import validate_squad_cost
+    budget_audit = validate_squad_cost(
+        chosen, budget_tenths, reported_spent=spent,
+        reported_bank=int(budget_tenths) - spent,
+    )
     return {"squad": chosen, "spent": spent, "bank": int(budget_tenths) - spent,
+            "budget_audit": budget_audit,
             "rating": team_rating(chosen, gameweeks, fixtures, minutes_overrides)}
 
 
