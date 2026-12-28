@@ -44,13 +44,20 @@ class FinalLayoutTests(unittest.TestCase):
         self.assertIn('chip_budget_col.markdown', SOURCE)
         self.assertIn('chip_action_col.button', SOURCE)
         self.assertIn('solver_choice = "MILP"', SOURCE)
-    def test_football_intelligence_centre_theme(self):
-        self.assertIn("--ajk-bg:#f4f6f2", SOURCE)
-        self.assertIn("Your personal FPL decision studio", SOURCE)
-        self.assertIn("Transfer Intelligence", SOURCE)
+    def test_command_centre_theme_and_hierarchy(self):
+        self.assertIn("color-scheme: dark", SOURCE)
+        self.assertIn("FPL analytics · squad planning · transfer intelligence", SOURCE)
+        self.assertIn("Smart Transfer Decision", SOURCE)
         self.assertIn("Chip Strategy Studio", SOURCE)
         self.assertIn(".st-key-v831_navbar", SOURCE)
         self.assertIn("prefers-reduced-motion:reduce", SOURCE)
+        self.assertNotIn("Football Intelligence Centre — editorial light theme", SOURCE)
+
+    def test_budget_report_does_not_precede_recommendation(self):
+        self.assertLess(SOURCE.index('st.subheader("Smart Transfer Decision")'),
+                        SOURCE.index('st.caption("AI DECISION · RANKED BY THE TRANSFER PLANNER")'))
+        self.assertLess(SOURCE.index('st.caption("AI DECISION · RANKED BY THE TRANSFER PLANNER")'),
+                        SOURCE.index('with st.expander("Budget & Price Resilience", expanded=False):'))
 
     def test_core_renderers_remain_available(self):
         names={n.name for n in ast.walk(TREE) if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef))}
