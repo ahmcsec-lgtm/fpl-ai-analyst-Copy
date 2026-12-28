@@ -54,6 +54,7 @@ class PersonalDecisionResultsTests(unittest.TestCase):
     def test_bench_boost_does_not_double_count_autosubbed_player(self):
         live = copy.deepcopy(self.live)
         live["elements"][2]["stats"]["minutes"] = 0
+        live["elements"][2]["stats"]["total_points"] = 0
         row = {**self.row, "chip": "bboost"}
         result = score_lineup(row, self.market, live)
         expected_original_xi = sum(pid for pid in row["xi"] if pid != 3)
