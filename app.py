@@ -2941,6 +2941,11 @@ elif page == "Smart Transfers":
                                 {"Snapshot": f"GW{snapshot_data['gw']}", "Path": row["path"],
                                  "GW": row["gw"], "Actual net points": row["net_points"],
                                  "Projected net xP": row.get("projected_net_xp"),
+                                 "XI selection regret (hindsight)": row.get("lineup_selection_regret"),
+                                 "Autosub points gained/lost": row.get("autosub_gain"),
+                                 "Captaincy regret (hindsight)": row.get("captaincy_regret"),
+                                 "Best hindsight captain ID": row.get("best_hindsight_captain"),
+                                 "Bench points left unused": row.get("bench_points_left"),
                                  "Autosubs": len(row["autosubs"]), "Hits": row["hits"]}
                                 for row in evaluated
                             ])
