@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent
 CACHE = ROOT / ".playing-time-audit-cache"
 OUTPUT = ROOT / "playing_time_backtest_report.json"
 REQUIRED = {"element", "GW", "position", "team", "fixture", "kickoff_time",
-            "minutes", "starts", "value"}
+            "minutes", "starts", "value", "total_points"}
 CLASSES = ("out", "cameo", "start")
 EPSILON = 1e-9
 
@@ -89,7 +89,7 @@ def _historical_predictions(raw: pd.DataFrame, season: str) -> list[dict]:
     # Reuse the established season validation and its no-leakage data checks.
     historical_frame(raw, season)
     data = raw.copy()
-    for field in ("element", "GW", "fixture", "minutes", "starts", "value"):
+    for field in ("element", "GW", "fixture", "minutes", "starts", "value", "total_points"):
         data[field] = pd.to_numeric(data[field], errors="coerce")
     data["kickoff_time"] = pd.to_datetime(data["kickoff_time"], utc=True, errors="coerce")
     data = data.dropna(subset=["element", "GW", "fixture", "minutes", "starts",
@@ -156,6 +156,18 @@ def _historical_predictions(raw: pd.DataFrame, season: str) -> list[dict]:
             next_gw=int(gw))
         mixture = engine.playing_time_scenarios(player, int(gw))
         actual_minutes = float(target["minutes"])
+        prior_minutes = float(history.minutes.sum())
+        prior_appearance_points = float(sum(
+            2 if float(value) >= 60 else 1
+            for value in history.minutes if float(value) > 0
+        ))
+        prior_nonappearance_ppm = (
+            (float(history.total_points.sum()) - prior_appearance_points) / prior_minutes
+            if prior_minutes > 0 else 0.0
+        )
+        scenario_minutes = {name: 0.0 for name in CLASSES}
+        scenario_minutes["cameo"] = float(mixture["scenarios"][1][1])
+        scenario_minutes["start"] = float(mixture["scenarios"][2][1])
         if int(target["starts"]) > 0:
             actual_class = "start"
         elif actual_minutes > 0:
@@ -174,6 +186,11 @@ def _historical_predictions(raw: pd.DataFrame, season: str) -> list[dict]:
             "p_start": float(mixture["start"]),
             "recent_matches": int(len(recent)),
             "recent_played": int((recent.minutes > 0).sum()),
+            "actual_points": float(target["total_points"]),
+            "prior_nonappearance_ppm": float(prior_nonappearance_ppm),
+            "minutes_out": scenario_minutes["out"],
+            "minutes_cameo": scenario_minutes["cameo"],
+            "minutes_start": scenario_minutes["start"],
         })
     return output
 
@@ -241,6 +258,36 @@ def _fit_calibrated_rows(train: list[dict], holdout: list[dict]) -> list[dict] |
     return calibrated
 
 
+def _points_metrics(rows: list[dict]) -> dict:
+    """Score a points proxy using prior scoring rate and scenario appearance points.
+
+    This isolates probability reweighting; it is not a full FPL points simulator.
+    """
+    if not rows or not all("actual_points" in row for row in rows):
+        return {"n": 0, "mae": None, "rmse": None, "bias": None}
+    errors = []
+    for row in rows:
+        probs = {name: max(0.0, float(row["p_" + name])) for name in CLASSES}
+        total = sum(probs.values())
+        if total <= 0:
+            continue
+        rate = float(row.get("prior_nonappearance_ppm", 0.0))
+        expected = 0.0
+        for name in CLASSES:
+            minutes = max(0.0, float(row.get("minutes_" + name, 0.0)))
+            appearance = 0.0 if name == "out" else (2.0 if minutes >= 60 else 1.0)
+            expected += (probs[name] / total) * (appearance + rate * minutes)
+        errors.append(expected - float(row["actual_points"]))
+    if not errors:
+        return {"n": 0, "mae": None, "rmse": None, "bias": None}
+    return {
+        "n": len(errors),
+        "mae": round(sum(abs(error) for error in errors) / len(errors), 4),
+        "rmse": round((sum(error * error for error in errors) / len(errors)) ** 0.5, 4),
+        "bias": round(sum(errors) / len(errors), 4),
+    }
+
+
 def _calibration_comparison(train: list[dict], holdout: list[dict]) -> dict | None:
     calibrated = _fit_calibrated_rows(train, holdout)
     if calibrated is None:
@@ -254,6 +301,16 @@ def _calibration_comparison(train: list[dict], holdout: list[dict]) -> dict | No
         "calibrated": calibrated_metrics,
         "brier_improved": calibrated_metrics["brier"] < raw_metrics["brier"],
         "log_loss_improved": calibrated_metrics["log_loss"] < raw_metrics["log_loss"],
+        "points_counterfactual": {
+            "method": "prior-history non-appearance points per minute plus scenario-specific appearance points; isolates probability reweighting",
+            "raw": _points_metrics(holdout),
+            "calibrated": _points_metrics(calibrated),
+            "mae_improved": (
+                _points_metrics(calibrated)["mae"] is not None
+                and _points_metrics(holdout)["mae"] is not None
+                and _points_metrics(calibrated)["mae"] < _points_metrics(holdout)["mae"]
+            ),
+        },
         "by_position": {
             str(position): {
                 "raw": _score_rows([r for r in holdout if r["position"] == position]),
@@ -302,6 +359,7 @@ def build_report(rows: list[dict], sources: list[dict], skipped: list[dict]) -> 
     report = {
         "scope": "single-fixture player-GWs with at least three prior player rows and three prior team fixtures",
         "availability_adjusted": False,
+        "points_counterfactual_scope": "prior-history points-per-minute proxy with scenario-specific appearance points; not a full points simulator and not used in production",
         "actual_start_definition": "starts > 0 in the historical match row",
         "scenario_definition": "engine out/cameo/start mixture with FPL status held available",
         "production_parameters_changed": False,
