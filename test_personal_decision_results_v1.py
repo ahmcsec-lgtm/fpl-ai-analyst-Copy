@@ -53,6 +53,9 @@ class PersonalDecisionResultsTests(unittest.TestCase):
 
     def test_captaincy_regret_uses_best_playing_starting_xi_player(self):
         live = copy.deepcopy(self.live)
+        for pid in self.row["xi"]:
+            if pid not in (8, 9, 15):
+                live["elements"][pid - 1]["stats"]["total_points"] = 1
         live["elements"][7]["stats"]["total_points"] = 2
         live["elements"][8]["stats"]["total_points"] = 4
         live["elements"][14]["stats"]["total_points"] = 10
@@ -63,6 +66,9 @@ class PersonalDecisionResultsTests(unittest.TestCase):
 
     def test_triple_captain_regret_accounts_for_extra_multiplier(self):
         live = copy.deepcopy(self.live)
+        for pid in self.row["xi"]:
+            if pid not in (8, 15):
+                live["elements"][pid - 1]["stats"]["total_points"] = 1
         live["elements"][7]["stats"]["total_points"] = 2
         live["elements"][14]["stats"]["total_points"] = 10
         result = score_lineup({**self.row, "chip": "3xc"}, self.market, live)
