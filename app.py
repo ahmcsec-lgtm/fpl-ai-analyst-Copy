@@ -55,7 +55,7 @@ from budget_reconciliation import (
     squad_budget_snapshot, transfer_budget, apply_transfer_cash, validate_squad_cost,
 )
 from personal_decisions_v1 import build_snapshot, validate_snapshot
-from personal_decision_results_v1 import evaluate_snapshot, evaluate_minutes_forecasts, compare_results, official_manager_event, official_manager_lineup, score_lineup, compare_to_official_manager, finalized_gameweeks, official_transfers_by_gw, compare_transfer_decisions
+from personal_decision_results_v1 import evaluate_snapshot, evaluate_minutes_forecasts, compare_results, official_manager_event, official_manager_lineup, score_lineup, compare_to_official_manager, finalized_gameweeks, official_transfers_by_gw, compare_transfer_decisions, aggregate_decision_performance
 
 API = "https://fantasy.premierleague.com/api"
 HEADERS = {"User-Agent": "AJK-Bola-Wawei-AI/6.0"}
@@ -3016,6 +3016,19 @@ elif page == "Smart Transfers":
                     if all_comparisons:
                         st.markdown("**Recommended plan vs alternatives and your official score — actual points**")
                         st.dataframe(pd.DataFrame(all_comparisons), hide_index=True, use_container_width=True)
+                    if all_comparisons:
+                        st.markdown("**Cumulative decision performance — completed Gameweeks**")
+                        st.caption(
+                            "Totals are grouped by frozen snapshot. AI vs roll/no-transfer uses the same "
+                            "completed Gameweeks and actual player points; official-manager comparisons "
+                            "include FPL's reported hit costs. Blank comparisons are excluded, never treated "
+                            "as zero. These are retrospective counterfactuals, not causal proof that a transfer "
+                            "alone created the points difference."
+                        )
+                        st.dataframe(
+                            pd.DataFrame(aggregate_decision_performance(all_comparisons)),
+                            hide_index=True, use_container_width=True
+                        )
                     if all_transfer_comparisons:
                         st.markdown("**AI transfer decisions vs your actual transfers**")
                         st.caption("Exact pair matching is descriptive, not a points-quality verdict. Chip weeks are shown separately because Wildcard/Free Hit transfer activity is not directly comparable to ordinary transfers.")
