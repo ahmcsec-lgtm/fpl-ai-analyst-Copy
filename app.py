@@ -959,7 +959,8 @@ def pitch_player_card(player: dict, captain_id: int, vice_id: int, gw: int,
             f'{player_portrait_html(player)}{flag}</div>'
             f'<div class="squad-player-label"><strong title="{name}">{name}{marker}</strong>'
             f'<small title="{html.escape(detail)}">{fixture_text}</small>'
-            f'<small>{xp:.1f} xP</small></div></div>')
+            f'<small>{xp:.1f} xP</small>'
+            f'<small title="Heuristic scenario estimate, not confirmed team news">{html.escape(risk_detail)}</small></div></div>')
 
 
 def pitch(xi: list[dict], captain_id: int, vice_id: int, gw: int,
