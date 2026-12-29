@@ -20,7 +20,11 @@ class LayoutTests(unittest.TestCase):
         self.assertIn('on_click=on_click',ast.unparse(node))
         self.assertIn('args=(pid,)',ast.unparse(node))
         self.assertIn('fixture_badge',ast.unparse(node))
-        self.assertIn('player_fixture_xp',ast.unparse(node))
+        player_button_source = ast.unparse(node)
+        self.assertIn('player_prediction(player, gw, fixture_map, overrides)', player_button_source)
+        self.assertIn("prediction['xp']", player_button_source)
+        self.assertIn("prediction.get('starting_risk'", player_button_source)
+        self.assertIn("prediction.get('expected_minutes'", player_button_source)
     def test_pitch_compact_css(self):
         self.assertIn('height:55px!important;max-height:55px!important',SOURCE)
         self.assertIn('.squad-view .squad-player .player-portrait',SOURCE)
