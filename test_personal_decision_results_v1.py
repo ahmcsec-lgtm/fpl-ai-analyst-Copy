@@ -1,7 +1,7 @@
 import copy
 import unittest
 
-from personal_decision_results_v1 import score_lineup, evaluate_snapshot, compare_results, official_manager_event, official_manager_lineup, compare_to_official_manager, finalized_gameweeks
+from personal_decision_results_v1 import score_lineup, evaluate_snapshot, compare_results, official_manager_event, official_manager_lineup, compare_to_official_manager, finalized_gameweeks, official_transfers_by_gw, compare_transfer_decisions
 from personal_decisions_v1 import build_snapshot
 
 
@@ -242,6 +242,61 @@ class PersonalDecisionResultsTests(unittest.TestCase):
         self.assertEqual(result["official_manager_lineup_net_points"], manager_lineup["net_points"])
         self.assertEqual(result["recommended_minus_official_lineup"], 3)
         self.assertEqual(result["official_lineup_score_delta"], 0)
+
+    def test_official_transfer_history_is_grouped_by_gameweek(self):
+        grouped = official_transfers_by_gw([
+            {"event": 18, "element_in": 21, "element_out": 4, "time": "2026-12-01T10:00:00Z"},
+            {"event": 19, "element_in": 22, "element_out": 5, "time": "2026-12-08T10:00:00Z"},
+            {"event": 18, "element_in": 23, "element_out": 6, "time": "2026-12-02T10:00:00Z"},
+        ])
+        self.assertEqual([(m["out"], m["in"]) for m in grouped[18]],
+                         [(4, 21), (6, 23)])
+        self.assertEqual(grouped[19][0]["out"], 5)
+
+    def test_official_transfer_history_rejects_invalid_rows(self):
+        with self.assertRaises(ValueError):
+            official_transfers_by_gw([{"event": 18, "element_in": 4}])
+
+    def test_transfer_audit_detects_roll_decision_mismatch(self):
+        no_transfer_row = {**self.row, "hits": 0}
+        advice = {
+            "decision_audit": {"paths": {"auto": [no_transfer_row],
+                "best_roll": [no_transfer_row], "no_transfers": [no_transfer_row]},
+                "risk_pairs": [], "risk_status": "inactive"},
+            "action": "ROLL", "recommended_option": "ROLL", "first_moves": [],
+            "planned_net_xp": 55.5, "roll_first_net_xp": 55.5,
+            "transfer_first_net_xp": 54.0, "decision_margin": 0.0,
+            "monte_carlo": {"status": "inactive"}, "decision_version": "8.5",
+        }
+        snapshot = build_snapshot(team_id=1645144, season="2026-27", gw=18,
+            deadline_utc="2026-12-30T18:00:00Z", squad=self.players, bank=4,
+            free_transfers=4, strategy="Auto AI", horizon=1, allow_hits=True,
+            max_transfers=3, advice=advice, players=self.players,
+            captured_utc="2026-12-29T00:00:00Z")
+        grouped = {18: [{"out": 3, "in": 16}]}
+        result = compare_transfer_decisions(snapshot, grouped, {18: {
+            "official_transfer_hit_cost": 0, "official_chip": None}})[0]
+        self.assertTrue(result["ai_roll_recommended"])
+        self.assertFalse(result["manager_rolled"])
+        self.assertFalse(result["roll_decision_match"])
+        self.assertFalse(result["exact_transfer_match"])
+        self.assertEqual(result["official_transfer_count"], 1)
+
+    def test_transfer_audit_keeps_missing_official_history_missing(self):
+        no_transfer_row = {**self.row, "hits": 0}
+        advice = {
+            "decision_audit": {"paths": {"auto": [no_transfer_row],
+                "best_roll": [no_transfer_row], "no_transfers": [no_transfer_row]},
+                "risk_pairs": [], "risk_status": "inactive"},
+            "action": "ROLL", "recommended_option": "ROLL", "first_moves": [],
+            "monte_carlo": {"status": "inactive"}, "decision_version": "8.5",
+        }
+        snapshot = build_snapshot(team_id=1645144, season="2026-27", gw=18,
+            deadline_utc="2026-12-30T18:00:00Z", squad=self.players, bank=4,
+            free_transfers=4, strategy="Auto AI", horizon=1, allow_hits=True,
+            max_transfers=3, advice=advice, players=self.players,
+            captured_utc="2026-12-29T00:00:00Z")
+        self.assertEqual(compare_transfer_decisions(snapshot, {}), [])
 
     def test_missing_comparison_is_not_filled_with_zero(self):
         results = [{"path":"auto","gw":18,"net_points":60,"projected_net_xp":55}]
