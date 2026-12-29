@@ -216,14 +216,7 @@ def _calibration_features(rows: list[dict]) -> list[list[float]]:
     return features
 
 
-def calibrate_holdout(rows: list[dict]) -> dict | None:
-    """Fit a shadow multinomial calibrator on earlier seasons, test on latest."""
-    seasons = sorted({row["season"] for row in rows})
-    if len(seasons) < 2:
-        return None
-    training_seasons, holdout_season = seasons[:-1], seasons[-1]
-    train = [row for row in rows if row["season"] in training_seasons]
-    holdout = [row for row in rows if row["season"] == holdout_season]
+def _fit_calibrated_rows(train: list[dict], holdout: list[dict]) -> list[dict] | None:
     if not train or not holdout or {row["actual_class"] for row in train} != set(CLASSES):
         return None
     from sklearn.linear_model import LogisticRegression
@@ -238,12 +231,18 @@ def calibrate_holdout(rows: list[dict]) -> dict | None:
         for name, label in labels.items():
             item["p_" + name] = float(values[class_columns[label]])
         calibrated.append(item)
+    return calibrated
+
+
+def _calibration_comparison(train: list[dict], holdout: list[dict]) -> dict | None:
+    calibrated = _fit_calibrated_rows(train, holdout)
+    if calibrated is None:
+        return None
     raw_metrics = _score_rows(holdout)
     calibrated_metrics = _score_rows(calibrated)
     return {
-        "training_seasons": training_seasons,
-        "holdout_season": holdout_season,
-        "method": "multinomial logistic recalibration using log scenario probabilities and position one-hot; fit only on earlier seasons",
+        "training_n": len(train),
+        "holdout_n": len(holdout),
         "raw": raw_metrics,
         "calibrated": calibrated_metrics,
         "brier_improved": calibrated_metrics["brier"] < raw_metrics["brier"],
@@ -256,9 +255,41 @@ def calibrate_holdout(rows: list[dict]) -> dict | None:
             for position in (1, 2, 3, 4)
             if any(r["position"] == position for r in holdout)
         },
-        "production_parameters_changed": False,
     }
 
+
+def calibrate_holdout(rows: list[dict]) -> dict | None:
+    """Fit a shadow calibrator on earlier seasons and validate without leakage."""
+    seasons = sorted({row["season"] for row in rows})
+    if len(seasons) < 2:
+        return None
+    training_seasons, holdout_season = seasons[:-1], seasons[-1]
+    train = [row for row in rows if row["season"] in training_seasons]
+    holdout = [row for row in rows if row["season"] == holdout_season]
+    cross_season = _calibration_comparison(train, holdout)
+    if cross_season is None:
+        return None
+
+    # A second, chronological split checks that the mapping is not merely
+    # learning a single season-wide distribution shift.
+    first_season = seasons[0]
+    first_rows = [row for row in rows if row["season"] == first_season]
+    early = [row for row in first_rows if int(row["gw"]) <= 19]
+    late = [row for row in first_rows if int(row["gw"]) > 19]
+    within_season = _calibration_comparison(early, late)
+    return {
+        "training_seasons": training_seasons,
+        "holdout_season": holdout_season,
+        "method": "multinomial logistic recalibration using log scenario probabilities and position one-hot; fit only on earlier observations",
+        **cross_season,
+        "within_season_validation": {
+            "season": first_season,
+            "training_gameweeks": "1-19",
+            "holdout_gameweeks": "20-38",
+            **within_season,
+        } if within_season else None,
+        "production_parameters_changed": False,
+    }
 
 def build_report(rows: list[dict], sources: list[dict], skipped: list[dict]) -> dict:
     report = {
