@@ -315,6 +315,41 @@ def compare_transfer_decisions(snapshot: dict, official_by_gw: dict[int, list[di
         })
     return output
 
+
+def aggregate_decision_performance(comparisons: list[dict]) -> list[dict]:
+    """Aggregate completed-GW point outcomes per frozen snapshot, preserving missing coverage."""
+    grouped = {}
+    for row in comparisons:
+        label = str(row.get("Snapshot") or "Combined")
+        grouped.setdefault(label, []).append(row)
+
+    output = []
+    for label, rows in sorted(grouped.items()):
+        def total(field):
+            values = [float(row[field]) for row in rows if row.get(field) is not None]
+            return round(sum(values), 1) if values else None
+
+        def delta(field, left, right):
+            pairs = [(row.get(left), row.get(right)) for row in rows
+                     if row.get(left) is not None and row.get(right) is not None]
+            return round(sum(float(a) - float(b) for a, b in pairs), 1) if pairs else None
+
+        output.append({
+            "Snapshot": label,
+            "Completed GWs": len(rows),
+            "AI net points": total("AI recommended net points"),
+            "Roll-first net points": total("Roll-first net points"),
+            "AI vs roll-first": delta("AI minus roll-first",
+                                       "AI recommended net points", "Roll-first net points"),
+            "No-transfer net points": total("No-transfer net points"),
+            "AI vs no-transfer": delta("AI minus no-transfer",
+                                        "AI recommended net points", "No-transfer net points"),
+            "Official manager net points": total("Official net points (after hits)"),
+            "AI vs official manager": delta("AI minus official net",
+                                             "AI recommended net points", "Official net points (after hits)"),
+        })
+    return output
+
 def evaluate_minutes_forecasts(snapshot: dict, live_by_gw: dict,
                                finished_gws: set[int]) -> list[dict]:
     """Measure frozen expected minutes against official completed-GW minutes.
