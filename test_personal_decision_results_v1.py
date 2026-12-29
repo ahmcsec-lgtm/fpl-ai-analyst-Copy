@@ -1,7 +1,7 @@
 import copy
 import unittest
 
-from personal_decision_results_v1 import score_lineup, evaluate_snapshot, compare_results, official_manager_event, official_manager_lineup, compare_to_official_manager, finalized_gameweeks, official_transfers_by_gw, compare_transfer_decisions, aggregate_decision_performance
+from personal_decision_results_v1 import score_lineup, evaluate_snapshot, compare_results, official_manager_event, official_manager_lineup, compare_to_official_manager, finalized_gameweeks, official_transfers_by_gw, compare_transfer_decisions, aggregate_decision_performance, aggregate_transfer_outcomes
 from personal_decisions_v1 import build_snapshot
 
 
@@ -322,6 +322,28 @@ class PersonalDecisionResultsTests(unittest.TestCase):
         self.assertEqual(result[0]["AI vs no-transfer"], 6)
         self.assertEqual(result[0]["AI vs official manager"], 3)
         self.assertEqual(result[1]["AI vs no-transfer"], None)
+
+    def test_transfer_outcomes_are_grouped_by_ai_decision_and_keep_missing_values(self):
+        rows = [
+            {"Snapshot": "GW18", "AI planned transfers": 1, "AI planned hit cost": 0,
+             "Official chip": None, "AI recommended net points": 60,
+             "Roll-first net points": 58, "No-transfer net points": 55},
+            {"Snapshot": "GW18", "AI planned transfers": 2, "AI planned hit cost": 4,
+             "Official chip": None, "AI recommended net points": 48,
+             "Roll-first net points": 52, "No-transfer net points": 51},
+            {"Snapshot": "GW18", "AI planned transfers": 0, "AI planned hit cost": 0,
+             "Official chip": None, "AI recommended net points": 57,
+             "Roll-first net points": None, "No-transfer net points": 56},
+            {"Snapshot": "GW18", "AI planned transfers": 0, "AI planned hit cost": 0,
+             "Official chip": "bboost", "AI recommended net points": 70,
+             "Roll-first net points": 65, "No-transfer net points": 62},
+        ]
+        result = aggregate_transfer_outcomes(rows)
+        by_cohort = {row["AI decision cohort"]: row for row in result}
+        self.assertEqual(by_cohort["AI transferred (no hit)"]["AI vs roll-first"], 2)
+        self.assertEqual(by_cohort["AI hit"]["AI vs roll-first"], -4)
+        self.assertIsNone(by_cohort["AI rolled"]["AI vs roll-first"])
+        self.assertEqual(by_cohort["Chip: bboost"]["AI vs no-transfer"], 8)
 
     def test_missing_comparison_is_not_filled_with_zero(self):
         results = [{"path":"auto","gw":18,"net_points":60,"projected_net_xp":55}]
