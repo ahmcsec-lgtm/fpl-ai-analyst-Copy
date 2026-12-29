@@ -1,7 +1,7 @@
 import copy
 import unittest
 
-from personal_decision_results_v1 import score_lineup, evaluate_snapshot, compare_results, official_manager_event, official_manager_lineup, compare_to_official_manager, finalized_gameweeks, official_transfers_by_gw, compare_transfer_decisions, aggregate_decision_performance, aggregate_transfer_outcomes, aggregate_horizon_outcomes
+from personal_decision_results_v1 import score_lineup, evaluate_snapshot, compare_results, official_manager_event, official_manager_lineup, compare_to_official_manager, finalized_gameweeks, official_transfers_by_gw, compare_transfer_decisions, aggregate_decision_performance, aggregate_transfer_outcomes, aggregate_horizon_outcomes, _free_transfers_after
 from personal_decisions_v1 import build_snapshot
 
 
@@ -344,6 +344,13 @@ class PersonalDecisionResultsTests(unittest.TestCase):
         self.assertEqual(by_cohort["AI hit"]["AI vs roll-first"], -4)
         self.assertIsNone(by_cohort["AI rolled"]["AI vs roll-first"])
         self.assertEqual(by_cohort["Chip: bboost"]["AI vs no-transfer"], 8)
+
+    def test_free_transfer_carry_rule_respects_wildcard_and_free_hit(self):
+        self.assertEqual(_free_transfers_after(2, 3, "wildcard"), 3)
+        self.assertEqual(_free_transfers_after(2, 3, "freehit"), 3)
+        self.assertEqual(_free_transfers_after(4, 2, None), 3)
+        self.assertEqual(_free_transfers_after(5, 0, None), 5)
+        self.assertEqual(_free_transfers_after(1, 3, None), 1)
 
     def test_horizon_outcomes_track_realized_points_hits_and_free_transfer_flexibility(self):
         rows = [
