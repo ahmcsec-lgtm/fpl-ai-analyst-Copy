@@ -282,7 +282,8 @@ def official_transfers_by_gw(transfers: list[dict]) -> dict[int, list[dict]]:
     return grouped
 
 
-def compare_transfer_decisions(snapshot: dict, official_by_gw: dict[int, list[dict]]) -> list[dict]:
+def compare_transfer_decisions(snapshot: dict, official_by_gw: dict[int, list[dict]],
+                               manager_by_gw: dict[int, dict] | None = None) -> list[dict]:
     """Compare frozen AI transfer pairs with official manager transfers, without hindsight edits."""
     snapshot = validate_snapshot(snapshot)
     output = []
@@ -296,7 +297,8 @@ def compare_transfer_decisions(snapshot: dict, official_by_gw: dict[int, list[di
                           for move in official_by_gw[gw]]
         ai_pairs = sorted((move["out"], move["in"]) for move in ai_moves)
         official_pairs = sorted((move["out"], move["in"]) for move in official_moves)
-        chip = row.get("chip")
+        manager = (manager_by_gw or {}).get(gw, {})
+        chip = manager.get("official_chip")
         output.append({
             "gw": gw,
             "ai_transfer_count": len(ai_moves),
@@ -308,8 +310,8 @@ def compare_transfer_decisions(snapshot: dict, official_by_gw: dict[int, list[di
             "manager_rolled": len(official_moves) == 0,
             "roll_decision_match": (len(ai_moves) == 0) == (len(official_moves) == 0),
             "ai_planned_hit_cost": int(row.get("hits", 0)),
+            "official_hit_cost": manager.get("official_transfer_hit_cost"),
             "official_chip": chip,
-            "chip_used": chip in {"wildcard", "freehit", "bboost", "3xc", "3xc"} if chip else False,
         })
     return output
 
