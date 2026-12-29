@@ -2985,12 +2985,13 @@ elif page == "Smart Transfers":
                         st.markdown("**Detailed path scores**")
                         st.dataframe(pd.DataFrame(all_path_scores), hide_index=True, use_container_width=True)
                         st.caption(
-                            "These are counterfactual scores for the saved lineups and transfer paths, "
-                            "not proof that those moves were actually made. The roll path is the "
-                            "planner's frozen roll-first alternative. Official gross points are before "
-                            "transfer-hit cost; official net points subtract that cost. AI path points already "
-                            "include their simulated hits. Official chip use and bench points are context only; "
-                            "this transfer planner does not simulate chips. Missing alternatives are left blank."
+                            "AI, roll-first and no-transfer paths are counterfactual frozen plans, not proof "
+                            "that those moves were actually made. The actual manager XI and ordered bench are "
+                            "reconstructed from FPL's official picks and scored against official live points; "
+                            "the score delta checks that reconstruction against FPL's official net score. "
+                            "Hindsight XI and captaincy regret are retrospective upper-bound diagnostics, not "
+                            "forecasts. AI transfer-path points include their simulated hits; the transfer "
+                            "planner does not simulate chips. Missing alternatives remain blank."
                         )
 
 
