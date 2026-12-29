@@ -2542,10 +2542,13 @@ elif page == "Wildcard / Free Hit":
     chip_gws = gws if chip == "Wildcard" else [selected_gw]
     chip_budget = squad_budget_snapshot(squad, bank, "current FPL squad")
     selling_prices_verified = bool(chip_budget["exact_selling_values"])
-    liquidation = int(chip_budget["total_available"])
+    # Wildcard permanently sells the existing squad; Free Hit restores it.
+    liquidation = int(chip_budget["free_hit_total_available"] if chip == "Free Hit"
+                      else chip_budget["total_available"])
     if selling_prices_verified:
         chip_budget_col.markdown(f"**Verified budget: {money(liquidation)}**")
-        st.caption("Bank + all 15 verified private FPL selling prices.")
+        st.caption("Bank + current market value." if chip == "Free Hit"
+                   else "Bank + all 15 verified private FPL selling prices.")
     else:
         chip_budget_col.markdown(f"**Estimated budget: {money(liquidation)}**")
         st.warning("The chip builder is locked until all 15 current selling prices are verified by the private FPL import. Estimates are shown for diagnosis only.")
@@ -2555,13 +2558,17 @@ elif page == "Wildcard / Free Hit":
     with st.expander("Budget reconciliation · starting squad", expanded=False):
         budget_cols = st.columns(3)
         budget_cols[0].metric("FPL bank", money(chip_budget["bank"]))
-        budget_cols[1].metric("Selling value", money(chip_budget["selling_value"]))
-        budget_cols[2].metric("Total available", money(chip_budget["total_available"]))
+        if chip == "Free Hit":
+            budget_cols[1].metric("Squad market value", money(chip_budget["market_value"]))
+            budget_cols[2].metric("Free Hit funds", money(chip_budget["free_hit_total_available"]))
+        else:
+            budget_cols[1].metric("Selling value", money(chip_budget["selling_value"]))
+            budget_cols[2].metric("Wildcard funds", money(chip_budget["total_available"]))
         st.caption(
             f"Evidence: {chip_budget['evidence']} · "
             f"{chip_budget['verified_players']}/15 selling prices verified · "
-            f"market value {money(chip_budget['market_value'])} (not spendable cash). "
-            f"Player-price snapshot: {fpl_price_snapshot_utc}."
+            f"{'Free Hit uses current market value because the original squad is restored.' if chip == 'Free Hit' else 'Wildcard uses verified selling values because transfers are permanent.'} "
+            f"Market price snapshot: {fpl_price_snapshot_utc}."
         )
         st.dataframe(pd.DataFrame([{
             "Player": next((str(p.get("web_name", p["id"])) for p in squad
