@@ -68,6 +68,9 @@ def squad_budget_snapshot(squad: list[dict], bank_tenths: int,
         "selling_value": sale_total,
         "market_value": market_total,
         "total_available": bank + sale_total,
+        # Free Hit temporarily values the squad at current market prices because
+        # the original squad is restored after the Gameweek.
+        "free_hit_total_available": bank + market_total,
         "verified_players": verified,
         "exact_selling_values": verified == 15,
         "evidence": "verified_private" if verified == 15 else ("partial_private" if verified else "estimated_or_public"),
