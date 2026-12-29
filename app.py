@@ -2873,6 +2873,7 @@ elif page == "Smart Transfers":
                 if uploaded_snapshots:
                     all_comparisons = []
                     all_path_scores = []
+                    all_minutes_forecasts = []
                     seen_snapshot_ids = set()
                     for uploaded_snapshot in uploaded_snapshots:
                         try:
