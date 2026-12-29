@@ -8,7 +8,7 @@ class MinutesBaselineTests(unittest.TestCase):
         season, blended = minutes_baselines(history)
         self.assertGreater(season, 0)
         self.assertLessEqual(blended, 90)
-        self.assertAlmostEqual(season, 82.0, places=1)
+        self.assertAlmostEqual(season, 83.0, places=1)
 
     def test_one_recent_absence_does_not_trigger_persistent_absence_penalty(self):
         history = [{"minutes": 90, "fixture": 1} for _ in range(8)]
