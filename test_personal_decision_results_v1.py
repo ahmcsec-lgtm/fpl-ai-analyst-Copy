@@ -1,7 +1,7 @@
 import copy
 import unittest
 
-from personal_decision_results_v1 import score_lineup, evaluate_snapshot, compare_results, official_manager_event, compare_to_official_manager, finalized_gameweeks
+from personal_decision_results_v1 import score_lineup, evaluate_snapshot, compare_results, official_manager_event, official_manager_lineup, compare_to_official_manager, finalized_gameweeks
 from personal_decisions_v1 import build_snapshot
 
 
@@ -196,6 +196,38 @@ class PersonalDecisionResultsTests(unittest.TestCase):
         self.assertEqual(result["official_transfers"], 2)
         self.assertEqual(result["official_chip"], "bboost")
 
+    def test_official_manager_lineup_extracts_real_xi_bench_and_captains(self):
+        picks = {
+            "entry_history": {"event": 18, "event_transfers_cost": 4},
+            "active_chip": "bboost",
+            "picks": [
+                {"element": pid, "position": pos,
+                 "is_captain": pid == 8, "is_vice_captain": pid == 9}
+                for pos, pid in enumerate(self.row["xi"] + self.row["bench"], 1)
+            ],
+        }
+        lineup = official_manager_lineup(picks)
+        self.assertEqual(lineup["gw"], 18)
+        self.assertEqual(lineup["xi"], self.row["xi"])
+        self.assertEqual(lineup["bench"], self.row["bench"])
+        self.assertEqual(lineup["captain"], 8)
+        self.assertEqual(lineup["vice"], 9)
+        self.assertEqual(lineup["hits"], 4)
+        self.assertEqual(lineup["chip"], "bboost")
+
+    def test_official_manager_lineup_rejects_invalid_positions(self):
+        picks = {
+            "entry_history": {"event": 18, "event_transfers_cost": 0},
+            "picks": [
+                {"element": pid, "position": pos,
+                 "is_captain": pid == 8, "is_vice_captain": pid == 9}
+                for pos, pid in enumerate(self.row["xi"] + self.row["bench"], 1)
+            ],
+        }
+        picks["picks"][0]["position"] = 2
+        with self.assertRaises(ValueError):
+            official_manager_lineup(picks)
+
     def test_missing_comparison_is_not_filled_with_zero(self):
         results = [{"path":"auto","gw":18,"net_points":60,"projected_net_xp":55}]
         comparison = compare_results(results)
@@ -215,6 +247,7 @@ class PersonalDecisionResultsTests(unittest.TestCase):
         self.assertEqual(result[0]["official_transfers"], 2)
         self.assertEqual(result[0]["official_points_on_bench"], 8)
         self.assertEqual(result[0]["official_chip"], "bboost")
+        self.assertIsNone(result[0]["official_manager_lineup_net_points"])
 
     def test_missing_official_manager_event_remains_blank(self):
         rows = [{"gw":19,"recommended_net_points":61}]
