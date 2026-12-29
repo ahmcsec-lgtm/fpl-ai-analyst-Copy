@@ -942,8 +942,12 @@ def pitch_player_card(player: dict, captain_id: int, vice_id: int, gw: int,
               if pid == vice_id else '')
     # Show fixture and projected points together on every player card.
     fixture = fixture_badge(player, gw, fixture_map, clubs)
-    xp = player_fixture_xp(player, gw, fixture_map, overrides)
-    detail = f"{fixture} · {xp:.1f} xP"
+    prediction = player_prediction(player, gw, fixture_map, overrides)
+    xp = prediction["xp"]
+    risk_detail = (f'{prediction.get("starting_risk", "Unknown")} start risk · '
+                   f'{prediction.get("expected_minutes", prediction.get("minutes", 0)):.0f} expected min · '
+                   f'{prediction.get("start_probability_proxy", 0) * 100:.0f}% start proxy')
+    detail = f"{fixture} · {xp:.1f} xP · {risk_detail}"
     fixture_text = html.escape(fixture)
     # The available flag is from the FPL API, not a guarantee of starting.
     symbol, description = player_status_symbol(player, gw)
@@ -1021,8 +1025,10 @@ def clickable_pitch(xi: list[dict], squad: list[dict], captain_id: int,
         photo = player_photo_url(player)
         portrait = f"![photo]({photo})" if photo else "👤"
         fixture = fixture_badge(player, gw, fixture_map, clubs)
-        xp = player_fixture_xp(player, gw, fixture_map, overrides)
-        detail = f"{fixture}  \n{xp:.1f} xP"
+        prediction = player_prediction(player, gw, fixture_map, overrides)
+        xp = prediction["xp"]
+        detail = (f"{fixture}  \n{xp:.1f} xP · {prediction.get('starting_risk', 'Unknown')} risk · "
+                  f"{prediction.get('expected_minutes', prediction.get('minutes', 0)):.0f} expected min")
         role = "captain" if pid == captain_id else "vice" if pid == vice_id else "regular"
         symbol, description = player_status_symbol(player, gw)
         warning = f" {symbol}" if symbol else ""
