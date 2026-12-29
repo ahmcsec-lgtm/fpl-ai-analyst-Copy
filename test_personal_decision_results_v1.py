@@ -33,6 +33,45 @@ class PersonalDecisionResultsTests(unittest.TestCase):
         self.assertEqual(result["captain_extra"], 8)
         self.assertEqual(result["net_points"], sum([1, 3, 4, 5, 8, 9, 10, 11, 13, 14, 15]) + 8 - 4)
 
+    def test_lineup_diagnostics_report_hindsight_legal_xi_and_unused_bench(self):
+        result = score_lineup(self.row, self.market, self.live)
+        self.assertGreaterEqual(result["best_legal_xi_points"], result["starting_xi_base_points"])
+        self.assertEqual(result["lineup_selection_regret"],
+                         result["best_legal_xi_points"] - result["starting_xi_base_points"])
+        self.assertEqual(result["autosub_gain"], 0)
+        self.assertEqual(result["bench_points_left"], sum([2, 6, 7, 12]))
+
+    def test_autosub_gain_is_separated_from_starting_xi_selection_regret(self):
+        live = copy.deepcopy(self.live)
+        live["elements"][2]["stats"]["minutes"] = 0
+        live["elements"][2]["stats"]["total_points"] = 0
+        live["elements"][5]["stats"]["total_points"] = 20
+        result = score_lineup(self.row, self.market, live)
+        self.assertEqual(result["autosub_gain"], 20)
+        self.assertEqual(result["bench_points_left"], sum([2, 7, 12]))
+        self.assertEqual(result["autosubs"][0]["in"], 6)
+
+    def test_captaincy_regret_uses_best_playing_starting_xi_player(self):
+        live = copy.deepcopy(self.live)
+        live["elements"][7]["stats"]["total_points"] = 2
+        live["elements"][8]["stats"]["total_points"] = 4
+        live["elements"][14]["stats"]["total_points"] = 10
+        result = score_lineup(self.row, self.market, live)
+        self.assertEqual(result["best_hindsight_captain"], 15)
+        self.assertEqual(result["captain_used"], 8)
+        self.assertEqual(result["captaincy_regret"], 8)
+
+    def test_triple_captain_regret_accounts_for_extra_multiplier(self):
+        live = copy.deepcopy(self.live)
+        live["elements"][7]["stats"]["total_points"] = 2
+        live["elements"][14]["stats"]["total_points"] = 10
+        result = score_lineup({**self.row, "chip": "3xc"}, self.market, live)
+        self.assertEqual(result["captaincy_regret"], 16)
+
+    def test_bench_boost_has_no_unused_bench_points(self):
+        result = score_lineup({**self.row, "chip": "bboost"}, self.market, self.live)
+        self.assertEqual(result["bench_points_left"], 0)
+
     def test_captain_falls_back_to_vice(self):
         live = copy.deepcopy(self.live)
         live["elements"][7]["stats"]["minutes"] = 0
