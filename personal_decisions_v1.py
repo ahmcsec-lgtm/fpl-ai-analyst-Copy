@@ -69,6 +69,7 @@ def build_snapshot(*, team_id: int, season: str, gw: int, deadline_utc: str,
                    squad: list[dict], bank: int, free_transfers: int,
                    strategy: str, horizon: int, allow_hits: bool,
                    max_transfers: int, advice: dict, players: list[dict],
+                   minutes_forecasts: dict | None = None,
                    captured_utc: str | None = None) -> dict:
     """Freeze the personal inputs, recommendation and exact candidate lineups."""
     if not isinstance(advice, dict) or not isinstance(advice.get("decision_audit"), dict):
@@ -167,6 +168,15 @@ def build_snapshot(*, team_id: int, season: str, gw: int, deadline_utc: str,
             "purchase_price": int(p.get("purchase_price", p.get("selling_price", p.get("now_cost", 0)))),
         } for p in squad],
         "players": player_meta,
+        # Optional, pre-deadline per-player minutes forecasts. Kept optional so
+        # schema-1 snapshots created by earlier app versions remain readable.
+        "minutes_forecasts": {
+            str(int(week)): {str(int(pid)): round(float(value), 1)
+                             for pid, value in forecasts.items()
+                             if int(pid) in involved}
+            for week, forecasts in (minutes_forecasts or {}).items()
+            if isinstance(forecasts, dict)
+        },
         "recommendation": {
             "action": str(advice.get("action", "")),
             "recommended_option": str(advice.get("recommended_option", "")),
