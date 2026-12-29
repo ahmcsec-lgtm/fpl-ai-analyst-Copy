@@ -46,7 +46,8 @@ class FinalLayoutTests(unittest.TestCase):
         self.assertIn('solver_choice = "MILP"', SOURCE)
     def test_command_centre_theme_and_hierarchy(self):
         self.assertIn("color-scheme: dark", SOURCE)
-        self.assertIn("Squad intelligence · transfer planning · chip strategy", SOURCE)
+        self.assertIn("Your squad. Your strategy. Every gameweek.", SOURCE)
+        self.assertIn("FPL INTELLIGENCE · YOUR SEASON COMMAND CENTRE", SOURCE)
         self.assertIn("Smart Transfer Decision", SOURCE)
         self.assertIn("Chip Strategy Studio", SOURCE)
         self.assertIn(".st-key-v831_navbar", SOURCE)
