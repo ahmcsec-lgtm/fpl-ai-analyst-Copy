@@ -63,11 +63,17 @@ def replay(squad,players,plan,bank,ft):
         ft=int(w['free_transfers_after'])
     return rows
 
-def build_candidate(players,owned,bank,weeks,xp,*,use_milp=True):
+def build_candidate(players,owned,bank,weeks,xp,*,chip='Wildcard',use_milp=True):
     sales={int(p['id']):int(p.get('selling_price',p['now_cost'])) for p in owned}
-    budget=bank+sum(sales.values())
-    # Keeping an owned player consumes their liquidation value, not buy-back price.
-    pool=[dict(p,now_cost=sales.get(int(p['id']),int(p['now_cost']))) for p in players]
+    if chip=='Free Hit':
+        # Free Hit is temporary: market value plus bank is available, and
+        # retaining an owned player consumes its current market price.
+        budget=bank+sum(int(p['now_cost']) for p in owned)
+        pool=[dict(p) for p in players]
+    else:
+        # Wildcard is permanent: existing players are liquidated at selling value.
+        budget=bank+sum(sales.values())
+        pool=[dict(p,now_cost=sales.get(int(p['id']),int(p['now_cost']))) for p in players]
     if use_milp:
         try: result=solve_squad(pool,weeks,xp,budget,backend=partial(solve_highs,time_limit=1.5))
         except Exception: result=fast_greedy(pool,weeks,xp,budget,time_limit=.7)
@@ -138,7 +144,7 @@ def analyse(squad,players,weeks,fixtures,bank,ft,strategy,available,last_fh=None
             if not eligible(chip,r['gw'],last_fh): continue
             if chip in CHIPS[:2]:
                 suffix=weeks[i:] if chip=='Wildcard' else [r['gw']]
-                cand=build_candidate(list(market.values()),r['before'],r['bank_before'],suffix,flat,use_milp=use_milp)
+                cand=build_candidate(list(market.values()),r['before'],r['bank_before'],suffix,flat,chip=chip,use_milp=use_milp)
                 candidate_lines=[lineup(cand,j) for j in range(i,i+len(suffix))]
                 alternative=sum((score_chip(sim,j,line) for j,line in enumerate(candidate_lines,i)),np.zeros(sim.n))
                 if decision_audit:
