@@ -1,0 +1,33 @@
+name: V9.0 Decision Evidence Readiness
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "decision_quality_evidence_v90.py"
+      - "tests/test_decision_quality_evidence_v90.py"
+      - "data/learning_v87/report.json"
+      - ".github/workflows/decision-evidence-v90.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evidence-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Test evidence gates
+        run: python -m unittest tests/test_decision_quality_evidence_v90.py -v
+      - name: Build decision evidence report
+        run: python decision_quality_evidence_v90.py
+      - name: Upload evidence report
+        uses: actions/upload-artifact@v4
+        with:
+          name: v90-decision-evidence-readiness
+          path: decision_quality_evidence_v90_report.json
+          if-no-files-found: error
