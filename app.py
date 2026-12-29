@@ -2933,6 +2933,10 @@ elif page == "Smart Transfers":
                                 official_transfer_map = official_transfers_by_gw(
                                     get_json(f"entry/{int(snapshot_data['team_id'])}/transfers/")
                                 )
+                                # A successfully loaded history with no rows for a finished GW
+                                # is an actual roll, not missing data.
+                                for transfer_gw in finished_gws:
+                                    official_transfer_map.setdefault(int(transfer_gw), [])
                             except (requests.RequestException, ValueError, KeyError, TypeError) as transfer_exc:
                                 st.warning(
                                     f"GW{snapshot_data['gw']}: official transfer history could not be loaded "
