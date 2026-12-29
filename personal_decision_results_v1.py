@@ -350,6 +350,53 @@ def aggregate_decision_performance(comparisons: list[dict]) -> list[dict]:
         })
     return output
 
+
+def aggregate_transfer_outcomes(comparisons: list[dict]) -> list[dict]:
+    """Summarize frozen AI transfer/roll cohorts against same-GW alternatives.
+
+    Cohorts are based on the AI's pre-deadline plan, not actual manager actions.
+    Chip weeks are separated using the official event chip and are not mixed
+    into ordinary transfer/roll results.
+    """
+    grouped = {}
+    for row in comparisons:
+        chip = str(row.get("Official chip") or "").strip().lower()
+        if chip:
+            cohort = f"Chip: {chip}"
+        else:
+            try:
+                moves = int(row.get("AI planned transfers"))
+                hits = int(row.get("AI planned hit cost", 0))
+            except (TypeError, ValueError):
+                continue
+            cohort = "AI rolled" if moves == 0 else ("AI hit" if hits > 0 else "AI transferred (no hit)")
+        grouped.setdefault((str(row.get("Snapshot") or "Combined"), cohort), []).append(row)
+
+    output = []
+    for (snapshot, cohort), rows in sorted(grouped.items()):
+        def total(field):
+            values = [float(row[field]) for row in rows if row.get(field) is not None]
+            return round(sum(values), 1) if values else None
+
+        def delta(left, right):
+            pairs = [(row.get(left), row.get(right)) for row in rows
+                     if row.get(left) is not None and row.get(right) is not None]
+            return round(sum(float(a) - float(b) for a, b in pairs), 1) if pairs else None
+
+        output.append({
+            "Snapshot": snapshot,
+            "AI decision cohort": cohort,
+            "Completed GWs": len(rows),
+            "AI planned transfers": total("AI planned transfers"),
+            "AI hit cost": total("AI planned hit cost"),
+            "AI net points": total("AI recommended net points"),
+            "Roll-first net points": total("Roll-first net points"),
+            "AI vs roll-first": delta("AI recommended net points", "Roll-first net points"),
+            "No-transfer net points": total("No-transfer net points"),
+            "AI vs no-transfer": delta("AI recommended net points", "No-transfer net points"),
+        })
+    return output
+
 def evaluate_minutes_forecasts(snapshot: dict, live_by_gw: dict,
                                finished_gws: set[int]) -> list[dict]:
     """Measure frozen expected minutes against official completed-GW minutes.
