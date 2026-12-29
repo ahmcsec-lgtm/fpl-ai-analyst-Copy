@@ -254,6 +254,65 @@ def compare_to_official_manager(comparisons: list[dict], manager_by_gw: dict[int
     return output
 
 
+
+def official_transfers_by_gw(transfers: list[dict]) -> dict[int, list[dict]]:
+    """Normalize the public FPL transfer-history endpoint into event-indexed moves."""
+    if not isinstance(transfers, list):
+        raise ValueError("FPL transfer history has an unexpected format.")
+    grouped = {}
+    for item in transfers:
+        if not isinstance(item, dict):
+            raise ValueError("FPL transfer history contains an invalid row.")
+        try:
+            gw = int(item["event"])
+            incoming = int(item["element_in"])
+            outgoing = int(item["element_out"])
+            if gw < 1 or incoming < 1 or outgoing < 1 or incoming == outgoing:
+                raise ValueError
+        except (KeyError, TypeError, ValueError):
+            raise ValueError("FPL transfer history contains invalid event or player IDs.")
+        grouped.setdefault(gw, []).append({
+            "out": outgoing, "in": incoming,
+            "element_in_cost": item.get("element_in_cost"),
+            "element_out_cost": item.get("element_out_cost"),
+            "time": item.get("time"),
+        })
+    for rows in grouped.values():
+        rows.sort(key=lambda move: str(move.get("time") or ""))
+    return grouped
+
+
+def compare_transfer_decisions(snapshot: dict, official_by_gw: dict[int, list[dict]]) -> list[dict]:
+    """Compare frozen AI transfer pairs with official manager transfers, without hindsight edits."""
+    snapshot = validate_snapshot(snapshot)
+    output = []
+    for row in snapshot["paths"].get("auto", []):
+        gw = int(row["gw"])
+        if gw not in official_by_gw:
+            continue
+        ai_moves = [{"out": int(move["out"]), "in": int(move["in"])}
+                    for move in row.get("moves", [])]
+        official_moves = [{"out": int(move["out"]), "in": int(move["in"])}
+                          for move in official_by_gw[gw]]
+        ai_pairs = sorted((move["out"], move["in"]) for move in ai_moves)
+        official_pairs = sorted((move["out"], move["in"]) for move in official_moves)
+        chip = row.get("chip")
+        output.append({
+            "gw": gw,
+            "ai_transfer_count": len(ai_moves),
+            "official_transfer_count": len(official_moves),
+            "ai_transfer_pairs": ai_pairs,
+            "official_transfer_pairs": official_pairs,
+            "exact_transfer_match": ai_pairs == official_pairs,
+            "ai_roll_recommended": len(ai_moves) == 0,
+            "manager_rolled": len(official_moves) == 0,
+            "roll_decision_match": (len(ai_moves) == 0) == (len(official_moves) == 0),
+            "ai_planned_hit_cost": int(row.get("hits", 0)),
+            "official_chip": chip,
+            "chip_used": chip in {"wildcard", "freehit", "bboost", "3xc", "3xc"} if chip else False,
+        })
+    return output
+
 def evaluate_minutes_forecasts(snapshot: dict, live_by_gw: dict,
                                finished_gws: set[int]) -> list[dict]:
     """Measure frozen expected minutes against official completed-GW minutes.
