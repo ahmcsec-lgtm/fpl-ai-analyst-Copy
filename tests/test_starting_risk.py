@@ -33,6 +33,16 @@ class StartingRiskProfileTests(unittest.TestCase):
         self.assertIn(profile["starting_risk"], {"Low", "Medium", "High"})
         self.assertIn("remains eligible", profile["risk_explanation"])
 
+    def test_player_prediction_exposes_minutes_and_risk_fields(self):
+        player = self.player()
+        fixtures = {(18, 1): [{"opponent": 2, "home": True, "difficulty": 2}]}
+        prediction = engine.player_prediction(player, 18, fixtures)
+        self.assertGreater(prediction["xp"], 0)
+        self.assertGreater(prediction["expected_minutes"], 0)
+        self.assertIn(prediction["starting_risk"], {"Low", "Medium", "High"})
+        self.assertGreaterEqual(prediction["start_probability_proxy"], 0)
+        self.assertLessEqual(prediction["start_probability_proxy"], 1)
+
     def test_scenario_probabilities_sum_to_one(self):
         mix = engine.playing_time_scenarios(self.player(), 18)
         self.assertAlmostEqual(mix["out"] + mix["cameo"] + mix["start"], 1.0, places=4)
