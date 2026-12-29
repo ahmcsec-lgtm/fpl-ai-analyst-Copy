@@ -228,6 +228,21 @@ class PersonalDecisionResultsTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             official_manager_lineup(picks)
 
+    def test_ai_comparison_reconciles_actual_manager_lineup_score(self):
+        manager_lineup = score_lineup(self.row, self.market, self.live)
+        manager = {18: {
+            "official_manager_event_points": manager_lineup["net_points"] + 4,
+            "official_transfer_hit_cost": 4,
+            "lineup_score": manager_lineup,
+        }}
+        result = compare_to_official_manager(
+            [{"gw": 18, "recommended_net_points": manager_lineup["net_points"] + 3}],
+            manager,
+        )[0]
+        self.assertEqual(result["official_manager_lineup_net_points"], manager_lineup["net_points"])
+        self.assertEqual(result["recommended_minus_official_lineup"], 3)
+        self.assertEqual(result["official_lineup_score_delta"], 0)
+
     def test_missing_comparison_is_not_filled_with_zero(self):
         results = [{"path":"auto","gw":18,"net_points":60,"projected_net_xp":55}]
         comparison = compare_results(results)
