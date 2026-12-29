@@ -18,6 +18,7 @@ assert snapshot["bank"] == 5
 assert snapshot["selling_value"] == 15 * 77
 assert snapshot["market_value"] == 15 * 80
 assert snapshot["total_available"] == 15 * 77 + 5
+assert snapshot["free_hit_total_available"] == 15 * 80 + 5
 assert snapshot["exact_selling_values"] and snapshot["verified_players"] == 15
 assert snapshot["evidence"] == "verified_private"
 
@@ -62,4 +63,8 @@ for bad in (
     else:
         raise AssertionError("Invalid budget state must fail closed")
 
-print("PASS: shared FPL sale rule, verified evidence, total funds, transfer affordability, and chip squad reconciliation")
+assert snapshot["total_available"] == 1160
+assert snapshot["free_hit_total_available"] == 1205
+assert transfer_budget(5, outgoing)["available_for_incoming"] == 82
+
+print("PASS: selling-value transfer/Wildcard budget and market-value Free Hit budget reconcile independently")
