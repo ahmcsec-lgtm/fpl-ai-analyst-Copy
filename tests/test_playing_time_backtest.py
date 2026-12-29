@@ -97,5 +97,23 @@ class PlayingTimeBacktestTests(unittest.TestCase):
         self.assertAlmostEqual(features[-1], 1.0)
 
 
+    def test_points_counterfactual_scores_scenario_appearance_points(self):
+        from playing_time_backtest_v1 import _points_metrics
+        sample = {
+            "p_out": 0.0, "p_cameo": 1.0, "p_start": 0.0,
+            "minutes_out": 0.0, "minutes_cameo": 20.0, "minutes_start": 90.0,
+            "prior_nonappearance_ppm": 0.05, "actual_points": 2.0,
+        }
+        result = _points_metrics([sample])
+        self.assertEqual(result["n"], 1)
+        self.assertAlmostEqual(result["mae"], 0.0)
+
+    def test_points_counterfactual_missing_historical_fields_is_explicit(self):
+        from playing_time_backtest_v1 import _points_metrics
+        result = _points_metrics([row("start", 0, 0, 1)])
+        self.assertEqual(result["n"], 0)
+        self.assertIsNone(result["mae"])
+
+
 if __name__ == "__main__":
     unittest.main()
