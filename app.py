@@ -55,7 +55,7 @@ from budget_reconciliation import (
     squad_budget_snapshot, transfer_budget, apply_transfer_cash, validate_squad_cost,
 )
 from personal_decisions_v1 import build_snapshot, validate_snapshot
-from personal_decision_results_v1 import evaluate_snapshot, evaluate_minutes_forecasts, compare_results, official_manager_event, official_manager_lineup, score_lineup, compare_to_official_manager, finalized_gameweeks, official_transfers_by_gw, compare_transfer_decisions, aggregate_decision_performance
+from personal_decision_results_v1 import evaluate_snapshot, evaluate_minutes_forecasts, compare_results, official_manager_event, official_manager_lineup, score_lineup, compare_to_official_manager, finalized_gameweeks, official_transfers_by_gw, compare_transfer_decisions, aggregate_decision_performance, aggregate_transfer_outcomes
 
 API = "https://fantasy.premierleague.com/api"
 HEADERS = {"User-Agent": "AJK-Bola-Wawei-AI/6.0"}
@@ -2957,6 +2957,7 @@ elif page == "Smart Transfers":
                             comparisons = compare_to_official_manager(
                                 compare_results(evaluated), manager_by_gw
                             )
+                            transfer_by_gw = {int(item["gw"]): item for item in transfer_comparisons}
                             all_comparisons.extend([{
                                 "Snapshot": f"GW{snapshot_data['gw']}",
                                 "GW": item["gw"],
@@ -2971,6 +2972,8 @@ elif page == "Smart Transfers":
                                 "Official transfers": item["official_transfers"],
                                 "Official hit cost": item["official_transfer_hit_cost"],
                                 "Official chip": item["official_chip"],
+                                "AI planned transfers": transfer_by_gw.get(int(item["gw"]), {}).get("ai_transfer_count"),
+                                "AI planned hit cost": transfer_by_gw.get(int(item["gw"]), {}).get("ai_planned_hit_cost"),
                                 "Official bench points": item["official_points_on_bench"],
                                 "Official selected XI net points": item["official_manager_lineup_net_points"],
                                 "AI minus actual selected XI": item["recommended_minus_official_lineup"],
@@ -3027,6 +3030,18 @@ elif page == "Smart Transfers":
                         )
                         st.dataframe(
                             pd.DataFrame(aggregate_decision_performance(all_comparisons)),
+                            hide_index=True, use_container_width=True
+                        )
+                    if all_comparisons:
+                        st.markdown("**Transfer / roll outcome by AI decision type**")
+                        st.caption(
+                            "Cohorts use the frozen AI recommendation: roll, transfer without a hit, or transfer with a hit. "
+                            "Each cohort compares the same completed Gameweeks against the frozen roll-first and no-transfer "
+                            "paths. Official chip weeks are separated. These are whole-plan counterfactual outcomes, not an "
+                            "isolated causal estimate of transfer value."
+                        )
+                        st.dataframe(
+                            pd.DataFrame(aggregate_transfer_outcomes(all_comparisons)),
                             hide_index=True, use_container_width=True
                         )
                     if all_transfer_comparisons:
