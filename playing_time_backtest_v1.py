@@ -213,8 +213,13 @@ def _calibration_features(rows: list[dict]) -> list[list[float]]:
         total = sum(probabilities)
         probabilities = [value / total for value in probabilities]
         position = int(row["position"])
+        recent_matches = max(0, int(row.get("recent_matches", 0)))
+        recent_played = max(0, min(recent_matches, int(row.get("recent_played", 0))))
+        recent_rate = recent_played / recent_matches if recent_matches else 0.5
+        recent_sample = min(1.0, recent_matches / 5.0)
         features.append([log(value) for value in probabilities] +
-                        [float(position == candidate) for candidate in (1, 2, 3, 4)])
+                        [float(position == candidate) for candidate in (1, 2, 3, 4)] +
+                        [recent_rate, recent_sample])
     return features
 
 
@@ -282,7 +287,7 @@ def calibrate_holdout(rows: list[dict]) -> dict | None:
     return {
         "training_seasons": training_seasons,
         "holdout_season": holdout_season,
-        "method": "multinomial logistic recalibration using log scenario probabilities and position one-hot; fit only on earlier observations",
+        "method": "multinomial logistic recalibration using log scenario probabilities, position one-hot and recent participation rate/sample; fit only on earlier observations",
         **cross_season,
         "within_season_validation": {
             "season": first_season,

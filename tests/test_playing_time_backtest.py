@@ -87,5 +87,15 @@ class PlayingTimeBacktestTests(unittest.TestCase):
         self.assertIn("not an injury-status label", cohort["definition"])
 
 
+    def test_calibration_features_include_recent_participation_context(self):
+        from playing_time_backtest_v1 import _calibration_features
+        sample = row("start", .1, .2, .7)
+        sample.update({"recent_matches": 5, "recent_played": 4})
+        features = _calibration_features([sample])[0]
+        self.assertEqual(len(features), 9)
+        self.assertAlmostEqual(features[-2], .8)
+        self.assertAlmostEqual(features[-1], 1.0)
+
+
 if __name__ == "__main__":
     unittest.main()
