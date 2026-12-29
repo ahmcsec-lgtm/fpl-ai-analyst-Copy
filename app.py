@@ -55,7 +55,7 @@ from budget_reconciliation import (
     squad_budget_snapshot, transfer_budget, apply_transfer_cash, validate_squad_cost,
 )
 from personal_decisions_v1 import build_snapshot, validate_snapshot
-from personal_decision_results_v1 import evaluate_snapshot, evaluate_minutes_forecasts, compare_results, official_manager_event, compare_to_official_manager, finalized_gameweeks
+from personal_decision_results_v1 import evaluate_snapshot, evaluate_minutes_forecasts, compare_results, official_manager_event, official_manager_lineup, score_lineup, compare_to_official_manager, finalized_gameweeks
 
 API = "https://fantasy.premierleague.com/api"
 HEADERS = {"User-Agent": "AJK-Bola-Wawei-AI/6.0"}
@@ -2904,9 +2904,27 @@ elif page == "Smart Transfers":
                                 except (requests.RequestException, ValueError, KeyError) as exc:
                                     st.warning(f"GW{gw}: official live points could not be loaded ({type(exc).__name__}).")
                                 try:
-                                    manager_by_gw[gw] = official_manager_event(
-                                        get_json(f"entry/{int(snapshot_data['team_id'])}/event/{gw}/picks/")
+                                    event_picks = get_json(
+                                        f"entry/{int(snapshot_data['team_id'])}/event/{gw}/picks/"
                                     )
+                                    manager_by_gw[gw] = official_manager_event(event_picks)
+                                    if gw in live_by_gw:
+                                        try:
+                                            actual_lineup = official_manager_lineup(event_picks)
+                                            manager_meta = {
+                                                str(int(player["id"])): {
+                                                    "position": int(player["element_type"])
+                                                }
+                                                for player in players
+                                            }
+                                            manager_by_gw[gw]["lineup_score"] = score_lineup(
+                                                actual_lineup, manager_meta, live_by_gw[gw]
+                                            )
+                                        except (ValueError, KeyError, TypeError) as lineup_exc:
+                                            st.warning(
+                                                f"GW{gw}: actual manager lineup could not be reconciled "
+                                                f"({type(lineup_exc).__name__})."
+                                            )
                                 except (requests.RequestException, ValueError, KeyError) as exc:
                                     st.warning(f"GW{gw}: your official manager event summary could not be loaded ({type(exc).__name__}).")
                             evaluated = evaluate_snapshot(snapshot_data, live_by_gw, finished_gws.intersection(live_by_gw))
@@ -2936,6 +2954,11 @@ elif page == "Smart Transfers":
                                 "Official hit cost": item["official_transfer_hit_cost"],
                                 "Official chip": item["official_chip"],
                                 "Official bench points": item["official_points_on_bench"],
+                                "Official selected XI net points": item["official_manager_lineup_net_points"],
+                                "AI minus actual selected XI": item["recommended_minus_official_lineup"],
+                                "XI score vs FPL official delta": item["official_lineup_score_delta"],
+                                "Actual XI selection regret": item["official_lineup_selection_regret"],
+                                "Actual captaincy regret": item["official_lineup_captaincy_regret"],
                             } for item in comparisons])
                             all_path_scores.extend([
                                 {"Snapshot": f"GW{snapshot_data['gw']}", "Path": row["path"],
