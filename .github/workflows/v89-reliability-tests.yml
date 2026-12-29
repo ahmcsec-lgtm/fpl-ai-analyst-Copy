@@ -1,0 +1,28 @@
+name: V8.9 Forecast Reliability Tests
+
+on:
+  pull_request:
+    paths:
+      - "ml_v81.py"
+      - "test_ml_v81.py"
+      - "data/learning_v81/model.json"
+      - ".github/workflows/v89-reliability-tests.yml"
+  push:
+    branches: ["reliability/**"]
+    paths:
+      - "ml_v81.py"
+      - "test_ml_v81.py"
+      - "data/learning_v81/model.json"
+      - ".github/workflows/v89-reliability-tests.yml"
+
+jobs:
+  forecast-reliability:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - run: pip install -r requirements-v81.txt
+      - run: python -m unittest test_ml_v81 -v
