@@ -2625,6 +2625,7 @@ elif page == "Wildcard / Free Hit":
               squad=result["squad"], display="Combined")
         with st.expander("Squad details"):
             st.dataframe(squad_frame(result["squad"], chip_gws, fixture_map, clubs, minutes_overrides), hide_index=True, use_container_width=True)
+            st.caption("Start % is a modelled scenario proxy, not a calibrated probability or confirmed team news. Starting risk combines FPL availability and expected playing-time scenarios; doubtful players are not automatically excluded.")
         if result.get("milp_weekly"):
             with st.expander("Weekly lineup plan"):
                 st.dataframe(pd.DataFrame([{"GW": gw, "XI + captain xP": plan["base_xp"], "Captain": plan["captain"].get("web_name", plan["captain"]["id"]), "Vice": plan["vice"].get("web_name", plan["vice"]["id"])} for gw, plan in result["milp_weekly"].items()]), hide_index=True, use_container_width=True)
