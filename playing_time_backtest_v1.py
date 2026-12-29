@@ -203,6 +203,63 @@ def load_seasons(cache: Path = CACHE) -> tuple[list[dict], list[dict], list[dict
     return predictions, sources, skipped
 
 
+def _calibration_features(rows: list[dict]) -> list[list[float]]:
+    from math import log
+    features = []
+    for row in rows:
+        probabilities = [max(EPSILON, float(row["p_" + name])) for name in CLASSES]
+        total = sum(probabilities)
+        probabilities = [value / total for value in probabilities]
+        position = int(row["position"])
+        features.append([log(value) for value in probabilities] +
+                        [float(position == candidate) for candidate in (1, 2, 3, 4)])
+    return features
+
+
+def calibrate_holdout(rows: list[dict]) -> dict | None:
+    """Fit a shadow multinomial calibrator on earlier seasons, test on latest."""
+    seasons = sorted({row["season"] for row in rows})
+    if len(seasons) < 2:
+        return None
+    training_seasons, holdout_season = seasons[:-1], seasons[-1]
+    train = [row for row in rows if row["season"] in training_seasons]
+    holdout = [row for row in rows if row["season"] == holdout_season]
+    if not train or not holdout or {row["actual_class"] for row in train} != set(CLASSES):
+        return None
+    from sklearn.linear_model import LogisticRegression
+    labels = {name: index for index, name in enumerate(CLASSES)}
+    model = LogisticRegression(C=1.0, max_iter=1000, solver="lbfgs")
+    model.fit(_calibration_features(train), [labels[row["actual_class"]] for row in train])
+    probabilities = model.predict_proba(_calibration_features(holdout))
+    class_columns = {int(label): index for index, label in enumerate(model.classes_)}
+    calibrated = []
+    for row, values in zip(holdout, probabilities):
+        item = dict(row)
+        for name, label in labels.items():
+            item["p_" + name] = float(values[class_columns[label]])
+        calibrated.append(item)
+    raw_metrics = _score_rows(holdout)
+    calibrated_metrics = _score_rows(calibrated)
+    return {
+        "training_seasons": training_seasons,
+        "holdout_season": holdout_season,
+        "method": "multinomial logistic recalibration using log scenario probabilities and position one-hot; fit only on earlier seasons",
+        "raw": raw_metrics,
+        "calibrated": calibrated_metrics,
+        "brier_improved": calibrated_metrics["brier"] < raw_metrics["brier"],
+        "log_loss_improved": calibrated_metrics["log_loss"] < raw_metrics["log_loss"],
+        "by_position": {
+            str(position): {
+                "raw": _score_rows([r for r in holdout if r["position"] == position]),
+                "calibrated": _score_rows([r for r in calibrated if r["position"] == position]),
+            }
+            for position in (1, 2, 3, 4)
+            if any(r["position"] == position for r in holdout)
+        },
+        "production_parameters_changed": False,
+    }
+
+
 def build_report(rows: list[dict], sources: list[dict], skipped: list[dict]) -> dict:
     report = {
         "scope": "single-fixture player-GWs with at least three prior player rows and three prior team fixtures",
@@ -214,6 +271,7 @@ def build_report(rows: list[dict], sources: list[dict], skipped: list[dict]) -> 
         "skipped_seasons": skipped,
         "seasons_used": sorted({row["season"] for row in rows}),
         "overall": _score_rows(rows),
+        "holdout_calibration": calibrate_holdout(rows),
         "by_season": {},
         "by_position": {},
     }

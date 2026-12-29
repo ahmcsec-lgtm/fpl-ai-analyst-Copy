@@ -52,5 +52,31 @@ class PlayingTimeBacktestTests(unittest.TestCase):
         self.assertIn("starts > 0", report["actual_start_definition"])
 
 
+    def test_holdout_calibration_uses_earlier_season_and_normalizes(self):
+        from playing_time_backtest_v1 import calibrate_holdout
+        rows = []
+        for season in ("2023-24", "2024-25"):
+            for index in range(60):
+                actual = ("out", "cameo", "start")[index % 3]
+                probs = {
+                    "out": (0.70, 0.20, 0.10),
+                    "cameo": (0.20, 0.60, 0.20),
+                    "start": (0.10, 0.20, 0.70),
+                }[actual]
+                rows.append({
+                    "season": season, "gw": index + 1, "position": index % 4 + 1,
+                    "actual_class": actual, "actual_minutes": 0 if actual == "out" else 20 if actual == "cameo" else 90,
+                    "expected_minutes": 30, "p_out": probs[0], "p_cameo": probs[1], "p_start": probs[2],
+                })
+        result = calibrate_holdout(rows)
+        self.assertEqual(result["training_seasons"], ["2023-24"])
+        self.assertEqual(result["holdout_season"], "2024-25")
+        self.assertFalse(result["production_parameters_changed"])
+        self.assertEqual(result["raw"]["n"], 60)
+        self.assertEqual(result["calibrated"]["n"], 60)
+        self.assertGreaterEqual(result["calibrated"]["brier"], 0)
+        self.assertLessEqual(result["calibrated"]["brier"], 2)
+
+
 if __name__ == "__main__":
     unittest.main()
