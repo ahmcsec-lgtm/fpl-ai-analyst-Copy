@@ -1,7 +1,7 @@
 import copy
 import unittest
 
-from personal_decision_results_v1 import score_lineup, evaluate_snapshot, compare_results, official_manager_event, official_manager_lineup, compare_to_official_manager, finalized_gameweeks, official_transfers_by_gw, compare_transfer_decisions
+from personal_decision_results_v1 import score_lineup, evaluate_snapshot, compare_results, official_manager_event, official_manager_lineup, compare_to_official_manager, finalized_gameweeks, official_transfers_by_gw, compare_transfer_decisions, aggregate_decision_performance
 from personal_decisions_v1 import build_snapshot
 
 
@@ -297,6 +297,31 @@ class PersonalDecisionResultsTests(unittest.TestCase):
             max_transfers=3, advice=advice, players=self.players,
             captured_utc="2026-12-29T00:00:00Z")
         self.assertEqual(compare_transfer_decisions(snapshot, {}), [])
+
+
+    def test_aggregate_performance_sums_only_available_counterfactuals(self):
+        rows = [
+            {"Snapshot": "GW18", "AI recommended net points": 60,
+             "Roll-first net points": 58, "AI minus roll-first": 2,
+             "No-transfer net points": 55, "AI minus no-transfer": 5,
+             "Official net points (after hits)": 57, "AI minus official net": 3},
+            {"Snapshot": "GW18", "AI recommended net points": 50,
+             "Roll-first net points": None, "AI minus roll-first": None,
+             "No-transfer net points": 49, "AI minus no-transfer": 1,
+             "Official net points (after hits)": None, "AI minus official net": None},
+            {"Snapshot": "GW19", "AI recommended net points": 42,
+             "Roll-first net points": 40, "AI minus roll-first": 2,
+             "No-transfer net points": None, "AI minus no-transfer": None,
+             "Official net points (after hits)": 41, "AI minus official net": 1},
+        ]
+        result = aggregate_decision_performance(rows)
+        self.assertEqual(result[0]["Snapshot"], "GW18")
+        self.assertEqual(result[0]["Completed GWs"], 2)
+        self.assertEqual(result[0]["AI net points"], 110)
+        self.assertEqual(result[0]["AI vs roll-first"], 2)
+        self.assertEqual(result[0]["AI vs no-transfer"], 6)
+        self.assertEqual(result[0]["AI vs official manager"], 3)
+        self.assertEqual(result[1]["AI vs no-transfer"], None)
 
     def test_missing_comparison_is_not_filled_with_zero(self):
         results = [{"path":"auto","gw":18,"net_points":60,"projected_net_xp":55}]
