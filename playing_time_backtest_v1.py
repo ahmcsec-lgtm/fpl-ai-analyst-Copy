@@ -1,0 +1,222 @@
+"""Walk-forward audit of the live playing-time scenario mixture.
+
+Diagnostic only. Historical pre-deadline injury/news snapshots are unavailable in
+this source, so the audit deliberately models healthy-player usage only.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+from pathlib import Path
+
+import pandas as pd
+import requests
+
+from ml_v81 import SEASONS, SOURCE, historical_frame
+import fpl_engine as engine
+
+ROOT = Path(__file__).resolve().parent
+CACHE = ROOT / ".playing-time-audit-cache"
+OUTPUT = ROOT / "playing_time_backtest_report.json"
+REQUIRED = {"element", "GW", "position", "team", "fixture", "kickoff_time",
+            "minutes", "starts", "value"}
+CLASSES = ("out", "cameo", "start")
+EPSILON = 1e-9
+
+
+def _score_rows(rows: list[dict]) -> dict:
+    """Score multiclass scenario probabilities and unconditional minutes."""
+    if not rows:
+        return {"n": 0, "accuracy": None, "brier": None, "log_loss": None,
+                "minutes_mae": None, "minutes_rmse": None, "minutes_bias": None,
+                "class_metrics": {}, "reliability": {}}
+    errors = [float(r["expected_minutes"]) - float(r["actual_minutes"]) for r in rows]
+    briers, losses, correct = [], [], 0
+    class_metrics, reliability = {}, {}
+    for row in rows:
+        probs = {name: max(EPSILON, min(1.0, float(row["p_" + name])))
+                 for name in CLASSES}
+        total = sum(probs.values())
+        probs = {name: value / total for name, value in probs.items()}
+        actual = row["actual_class"]
+        briers.append(sum((probs[name] - (1.0 if name == actual else 0.0)) ** 2
+                          for name in CLASSES))
+        losses.append(-__import__("math").log(probs[actual]))
+        correct += int(max(probs, key=probs.get) == actual)
+    for name in CLASSES:
+        class_brier = []
+        bins = []
+        for row in rows:
+            p = max(0.0, min(1.0, float(row["p_" + name])))
+            class_brier.append((p - (1.0 if row["actual_class"] == name else 0.0)) ** 2)
+        for lower in range(0, 10):
+            upper = lower + 1
+            group = [r for r in rows
+                     if lower / 10 <= float(r["p_" + name]) < upper / 10]
+            if group:
+                bins.append({
+                    "range": f"{lower/10:.1f}-{upper/10:.1f}",
+                    "n": len(group),
+                    "predicted": round(sum(float(r["p_" + name]) for r in group) / len(group), 4),
+                    "observed": round(sum(r["actual_class"] == name for r in group) / len(group), 4),
+                })
+        class_metrics[name] = {"brier": round(sum(class_brier) / len(class_brier), 5),
+                               "observed_rate": round(sum(r["actual_class"] == name for r in rows) / len(rows), 4),
+                               "mean_probability": round(sum(float(r["p_" + name]) for r in rows) / len(rows), 4)}
+        reliability[name] = bins
+    return {
+        "n": len(rows),
+        "accuracy": round(correct / len(rows), 4),
+        "brier": round(sum(briers) / len(briers), 5),
+        "log_loss": round(sum(losses) / len(losses), 5),
+        "minutes_mae": round(sum(abs(e) for e in errors) / len(errors), 3),
+        "minutes_rmse": round((sum(e * e for e in errors) / len(errors)) ** .5, 3),
+        "minutes_bias": round(sum(errors) / len(errors), 3),
+        "class_metrics": class_metrics,
+        "reliability": reliability,
+    }
+
+
+def score_predictions(rows: list[dict]) -> dict:
+    """Public pure scoring helper, also used by regression tests."""
+    return _score_rows(rows)
+
+
+def _historical_predictions(raw: pd.DataFrame, season: str) -> list[dict]:
+    missing = REQUIRED - set(raw.columns)
+    if missing:
+        raise ValueError(f"{season}: missing required columns {sorted(missing)}")
+    # Reuse the established season validation and its no-leakage data checks.
+    historical_frame(raw, season)
+    data = raw.copy()
+    for field in ("element", "GW", "fixture", "minutes", "starts", "value"):
+        data[field] = pd.to_numeric(data[field], errors="coerce")
+    data["kickoff_time"] = pd.to_datetime(data["kickoff_time"], utc=True, errors="coerce")
+    data = data.dropna(subset=["element", "GW", "fixture", "minutes", "starts",
+                               "kickoff_time", "team", "position"])
+    data["position"] = data["position"].astype(str).str.upper().map(
+        {"GK": 1, "GKP": 1, "DEF": 2, "MID": 3, "FWD": 4})
+    data = data.dropna(subset=["position"])
+    data["element"] = data["element"].astype(int)
+    data["GW"] = data["GW"].astype(int)
+    data["fixture"] = data["fixture"].astype(int)
+    data["minutes"] = data["minutes"].clip(0, 130)
+    data["starts"] = data["starts"].clip(0, 1)
+    team_ids = {name: index + 1 for index, name in enumerate(sorted(data.team.unique()))}
+    output = []
+    data = data.sort_values(["kickoff_time", "fixture"])
+    for (player_id, gw), target_group in data.groupby(["element", "GW"], sort=True):
+        # Keep single-fixture player-GWs so each forecast maps to one outcome.
+        if len(target_group) != 1:
+            continue
+        target = target_group.iloc[0]
+        team = str(target["team"])
+        history = data[(data.element == player_id) & (data.GW < gw)]
+        team_history = data[(data.team == team) & (data.GW < gw)]
+        team_games = int(team_history.fixture.nunique())
+        if len(history) < 3 or team_games < 3:
+            continue
+        history = history.sort_values(["kickoff_time", "fixture"])
+        recent = history.tail(5)
+        player = {
+            "id": int(player_id),
+            "team": team_ids[team],
+            "element_type": int(target["position"]),
+            "now_cost": int(max(0, target["value"])),
+            "status": "a",
+            "chance_of_playing_next_round": None,
+            "minutes": float(history.minutes.sum()),
+            "starts": float(history.starts.sum()),
+            "appearances": int((history.minutes > 0).sum()),
+            "_ajk_recent_minutes": float(recent.minutes.mean()),
+            "_ajk_recent_matches": int(len(recent)),
+            "_ajk_recent_played": int((recent.minutes > 0).sum()),
+        }
+        # The model reads team games from its shared context. Use the same
+        # historical pre-GW count for this player, with availability held healthy.
+        engine._MODEL["games"] = {team_ids[team]: team_games}
+        engine._MODEL["cache"] = {}
+        engine.configure_availability_context(
+            [{"id": int(gw), "finished": False, "deadline_time": None}],
+            next_gw=int(gw))
+        mixture = engine.playing_time_scenarios(player, int(gw))
+        actual_minutes = float(target.minutes)
+        if int(target.starts) > 0:
+            actual_class = "start"
+        elif actual_minutes > 0:
+            actual_class = "cameo"
+        else:
+            actual_class = "out"
+        output.append({
+            "season": season,
+            "gw": int(gw),
+            "position": int(target["position"]),
+            "actual_class": actual_class,
+            "actual_minutes": actual_minutes,
+            "expected_minutes": float(mixture["mean_minutes"]),
+            "p_out": float(mixture["out"]),
+            "p_cameo": float(mixture["cameo"]),
+            "p_start": float(mixture["start"]),
+        })
+    return output
+
+
+def load_seasons(cache: Path = CACHE) -> tuple[list[dict], list[dict], list[dict]]:
+    cache.mkdir(parents=True, exist_ok=True)
+    predictions, sources, skipped = [], [], []
+    for season in SEASONS:
+        path = cache / f"{season}.csv"
+        try:
+            if not path.exists():
+                response = requests.get(SOURCE.format(season), timeout=(15, 120))
+                response.raise_for_status()
+                path.write_bytes(response.content)
+            raw = pd.read_csv(path, low_memory=False)
+            rows = _historical_predictions(raw, season)
+            if len(rows) < 1000:
+                raise ValueError(f"insufficient eligible player-fixtures: {len(rows)}")
+            predictions.extend(rows)
+            sources.append({"season": season, "rows": len(rows),
+                            "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                            "url": SOURCE.format(season)})
+            print(f"Imported {season}: {len(rows)} eligible forecasts", flush=True)
+        except (requests.RequestException, ValueError, OSError, pd.errors.ParserError) as exc:
+            skipped.append({"season": season, "reason": str(exc)[:240]})
+            print(f"Skipped {season}: {exc}", flush=True)
+    valid = {row["season"] for row in predictions}
+    if len(valid) < 3:
+        raise RuntimeError("Need at least three valid historical seasons; no production settings changed.")
+    return predictions, sources, skipped
+
+
+def build_report(rows: list[dict], sources: list[dict], skipped: list[dict]) -> dict:
+    report = {
+        "scope": "single-fixture player-GWs with at least three prior player rows and three prior team fixtures",
+        "availability_adjusted": False,
+        "actual_start_definition": "starts > 0 in the historical match row",
+        "scenario_definition": "engine out/cameo/start mixture with FPL status held available",
+        "production_parameters_changed": False,
+        "sources": sources,
+        "skipped_seasons": skipped,
+        "overall": _score_rows(rows),
+        "by_season": {},
+        "by_position": {},
+    }
+    for season in sorted({row["season"] for row in rows}):
+        report["by_season"][season] = _score_rows([r for r in rows if r["season"] == season])
+    for position in (1, 2, 3, 4):
+        subset = [r for r in rows if r["position"] == position]
+        if subset:
+            report["by_position"][str(position)] = _score_rows(subset)
+    return report
+
+
+def main() -> None:
+    rows, sources, skipped = load_seasons()
+    report = build_report(rows, sources, skipped)
+    OUTPUT.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    print(json.dumps(report, indent=2, allow_nan=False))
+
+
+if __name__ == "__main__":
+    main()

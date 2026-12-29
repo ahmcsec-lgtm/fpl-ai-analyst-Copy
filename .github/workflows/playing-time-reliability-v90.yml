@@ -1,0 +1,40 @@
+name: V9.0 Playing-Time Reliability Audit
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "playing_time_backtest_v1.py"
+      - "tests/test_playing_time_backtest.py"
+      - ".github/workflows/playing-time-reliability-v90.yml"
+      - "fpl_engine.py"
+      - "ml_v81.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  playing-time-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - name: Install runtime dependencies
+        run: pip install -r requirements.txt -r requirements-v81.txt
+      - name: Compile audit and engine
+        run: python -m py_compile playing_time_backtest_v1.py fpl_engine.py
+      - name: Test playing-time audit metrics
+        run: python -m unittest discover -s tests -p "test_playing_time_backtest.py" -v
+      - name: Run historical playing-time audit
+        run: python playing_time_backtest_v1.py
+      - name: Upload historical audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: v90-playing-time-reliability-report
+          path: playing_time_backtest_report.json
+          if-no-files-found: error
