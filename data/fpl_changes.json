@@ -1,4 +1,370 @@
 {
-  "updated_at": "2026-12-29T07:10:47.770178+00:00",
-  "changes": []
+  "updated_at": "2026-12-29T19:58:58.557460+00:00",
+  "changes": [
+    {
+      "player_id": 37,
+      "player": "Lindelöf",
+      "team_id": 2,
+      "changes": {
+        "status": {
+          "before": "i",
+          "after": "d"
+        },
+        "chance_of_playing_next_round": {
+          "before": 0,
+          "after": 50
+        },
+        "news": {
+          "before": "Hamstring injury - Expected back 2 Jan",
+          "after": "Hamstring injury - 50% chance of playing"
+        }
+      }
+    },
+    {
+      "player_id": 97,
+      "player": "Jensen",
+      "team_id": 4,
+      "changes": {
+        "status": {
+          "before": "a",
+          "after": "i"
+        },
+        "chance_of_playing_next_round": {
+          "before": 100,
+          "after": 0
+        },
+        "news": {
+          "before": "",
+          "after": "Knock - Unknown return date"
+        },
+        "news_added": {
+          "before": "2026-08-30T12:30:08.176795Z",
+          "after": "2026-12-29T14:30:06.694813Z"
+        }
+      }
+    },
+    {
+      "player_id": 152,
+      "player": "Palestra",
+      "team_id": 6,
+      "changes": {
+        "status": {
+          "before": "a",
+          "after": "i"
+        },
+        "chance_of_playing_next_round": {
+          "before": 100,
+          "after": 0
+        },
+        "news": {
+          "before": "",
+          "after": "Unspecified injury - Unknown return date"
+        },
+        "news_added": {
+          "before": "2026-08-24T18:30:07.421239Z",
+          "after": "2026-12-29T14:00:06.433547Z"
+        }
+      }
+    },
+    {
+      "player_id": 643,
+      "player": "Chilwell",
+      "team_id": 8,
+      "changes": {
+        "status": {
+          "before": "i",
+          "after": "d"
+        },
+        "chance_of_playing_next_round": {
+          "before": 0,
+          "after": 50
+        },
+        "news": {
+          "before": "Calf injury - Unknown return date",
+          "after": "Calf injury - 50% chance of playing"
+        }
+      }
+    },
+    {
+      "player_id": 280,
+      "player": "Coyle",
+      "team_id": 11,
+      "changes": {
+        "status": {
+          "before": "d",
+          "after": "i"
+        },
+        "chance_of_playing_next_round": {
+          "before": 25,
+          "after": 0
+        },
+        "news": {
+          "before": "Concussion - 25% chance of playing",
+          "after": "Concussion - Expected back 2 Jan"
+        }
+      }
+    },
+    {
+      "player_id": 282,
+      "player": "Giles",
+      "team_id": 11,
+      "changes": {
+        "status": {
+          "before": "d",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 50,
+          "after": 100
+        },
+        "news": {
+          "before": "Calf injury - 50% chance of playing",
+          "after": ""
+        }
+      }
+    },
+    {
+      "player_id": 316,
+      "player": "Emersonn",
+      "team_id": 12,
+      "changes": {
+        "status": {
+          "before": "d",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 75,
+          "after": 100
+        },
+        "news": {
+          "before": "Unspecified injury - 75% chance of playing",
+          "after": ""
+        }
+      }
+    },
+    {
+      "player_id": 331,
+      "player": "Gudmundsson",
+      "team_id": 13,
+      "changes": {
+        "status": {
+          "before": "d",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 50,
+          "after": 100
+        },
+        "news": {
+          "before": "Groin injury - 50% chance of playing",
+          "after": ""
+        }
+      }
+    },
+    {
+      "player_id": 335,
+      "player": "Stach",
+      "team_id": 13,
+      "changes": {
+        "status": {
+          "before": "d",
+          "after": "a"
+        },
+        "chance_of_playing_next_round": {
+          "before": 50,
+          "after": 100
+        },
+        "news": {
+          "before": "Knock - 50% chance of playing",
+          "after": ""
+        }
+      }
+    },
+    {
+      "player_id": 356,
+      "player": "Virgil",
+      "team_id": 14,
+      "changes": {
+        "chance_of_playing_next_round": {
+          "before": 25,
+          "after": 50
+        },
+        "news": {
+          "before": "Knee injury - 25% chance of playing",
+          "after": "Knee injury - 50% chance of playing"
+        }
+      }
+    },
+    {
+      "player_id": 419,
+      "player": "Martinez",
+      "team_id": 16,
+      "changes": {
+        "chance_of_playing_next_round": {
+          "before": 50,
+          "after": 75
+        },
+        "news": {
+          "before": "Unspecified injury - 50% chance of playing",
+          "after": "Unspecified injury - 75% chance of playing"
+        }
+      }
+    },
+    {
+      "player_id": 428,
+      "player": "Cunha",
+      "team_id": 16,
+      "changes": {
+        "chance_of_playing_next_round": {
+          "before": 75,
+          "after": 50
+        },
+        "news": {
+          "before": "Unspecified injury - 75% chance of playing",
+          "after": "Unspecified injury - 50% chance of playing"
+        }
+      }
+    },
+    {
+      "player_id": 430,
+      "player": "Mount",
+      "team_id": 16,
+      "changes": {
+        "status": {
+          "before": "a",
+          "after": "d"
+        },
+        "chance_of_playing_next_round": {
+          "before": 100,
+          "after": 75
+        },
+        "news": {
+          "before": "",
+          "after": "Unspecified injury - 75% chance of playing"
+        },
+        "news_added": {
+          "before": "2026-08-15T16:00:07.879135Z",
+          "after": "2026-12-29T16:30:06.227838Z"
+        }
+      }
+    },
+    {
+      "player_id": 440,
+      "player": "Zirkzee",
+      "team_id": 16,
+      "changes": {
+        "status": {
+          "before": "a",
+          "after": "d"
+        },
+        "chance_of_playing_next_round": {
+          "before": null,
+          "after": 75
+        },
+        "news": {
+          "before": "",
+          "after": "Illness - 75% chance of playing"
+        },
+        "news_added": {
+          "before": null,
+          "after": "2026-12-29T16:30:06.259275Z"
+        }
+      }
+    },
+    {
+      "player_id": 455,
+      "player": "Tonali",
+      "team_id": 19,
+      "changes": {
+        "status": {
+          "before": "a",
+          "after": "d"
+        },
+        "chance_of_playing_next_round": {
+          "before": 100,
+          "after": 75
+        },
+        "news": {
+          "before": "",
+          "after": "Illness - 75% chance of playing"
+        },
+        "news_added": {
+          "before": "2026-12-14T20:30:05.733564Z",
+          "after": "2026-12-29T19:00:06.689901Z"
+        }
+      }
+    },
+    {
+      "player_id": 495,
+      "player": "Austin",
+      "team_id": 19,
+      "changes": {
+        "status": {
+          "before": "a",
+          "after": "i"
+        },
+        "chance_of_playing_next_round": {
+          "before": null,
+          "after": 0
+        },
+        "news": {
+          "before": "",
+          "after": "Calf injury - Unknown return date"
+        },
+        "news_added": {
+          "before": null,
+          "after": "2026-12-29T16:30:06.346531Z"
+        }
+      }
+    },
+    {
+      "player_id": 497,
+      "player": "Dubravka",
+      "team_id": 19,
+      "changes": {
+        "news": {
+          "before": "Unspecified injury - Expected back 3 Jan",
+          "after": "Knee injury - Expected back 3 Jan"
+        }
+      }
+    },
+    {
+      "player_id": 512,
+      "player": "Kudus",
+      "team_id": 19,
+      "changes": {
+        "status": {
+          "before": "a",
+          "after": "d"
+        },
+        "chance_of_playing_next_round": {
+          "before": 100,
+          "after": 75
+        },
+        "news": {
+          "before": "",
+          "after": "Knee injury - 75% chance of playing"
+        },
+        "news_added": {
+          "before": "2026-07-23T12:01:23.848657Z",
+          "after": "2026-12-29T19:00:06.755876Z"
+        }
+      }
+    },
+    {
+      "player_id": 548,
+      "player": "Rigg",
+      "team_id": 20,
+      "changes": {
+        "chance_of_playing_next_round": {
+          "before": 75,
+          "after": 50
+        },
+        "news": {
+          "before": "Unspecified injury - 75% chance of playing",
+          "after": "Unspecified injury - 50% chance of playing"
+        }
+      }
+    }
+  ]
 }

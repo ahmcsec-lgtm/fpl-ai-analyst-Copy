@@ -1,14 +1,5 @@
 {
-  "updated_at": "2026-12-27T05:47:53.756376+00:00",
+  "updated_at": "2026-12-29T19:58:58.557460+00:00",
   "status": "review_only",
-  "candidates": [
-    {
-      "player_id": 123,
-      "title": "Jack Hinshelwood double keeps Brighton riding high and Fulham in tailspin",
-      "url": "https://www.theguardian.com/football/2026/dec/26/fulham-brighton-premier-league-match-report",
-      "published_at": "2026-12-26T17:13:45+00:00",
-      "verification": "unverified_candidate",
-      "note": "Headline alone must NOT affect xP or availability"
-    }
-  ]
+  "candidates": []
 }
