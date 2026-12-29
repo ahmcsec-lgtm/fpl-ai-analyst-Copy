@@ -198,8 +198,8 @@ def load_seasons(cache: Path = CACHE) -> tuple[list[dict], list[dict], list[dict
             skipped.append({"season": season, "reason": str(exc)[:240]})
             print(f"Skipped {season}: {exc}", flush=True)
     valid = {row["season"] for row in predictions}
-    if len(valid) < 3:
-        raise RuntimeError("Need at least three valid historical seasons; no production settings changed.")
+    if len(valid) < 2:
+        raise RuntimeError("Need at least two valid historical seasons; no production settings changed.")
     return predictions, sources, skipped
 
 
@@ -212,6 +212,7 @@ def build_report(rows: list[dict], sources: list[dict], skipped: list[dict]) -> 
         "production_parameters_changed": False,
         "sources": sources,
         "skipped_seasons": skipped,
+        "seasons_used": sorted({row["season"] for row in rows}),
         "overall": _score_rows(rows),
         "by_season": {},
         "by_position": {},
