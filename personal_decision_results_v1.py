@@ -31,7 +31,8 @@ def score_lineup(row: dict, players: dict, live: dict) -> dict:
     stats = _live_elements(live)
     xi = [int(x) for x in row.get("xi", [])]
     bench = [int(x) for x in row.get("bench", [])]
-    if len(xi) != 11 or len(bench) != 4 or len(set(xi + bench)) != 15:
+    ids = xi + bench
+    if len(xi) != 11 or len(bench) != 4 or len(set(ids)) != 15:
         raise ValueError("Frozen lineup must contain 11 starters and 4 unique substitutes.")
     missing = set(xi + bench).difference(stats)
     if missing:
