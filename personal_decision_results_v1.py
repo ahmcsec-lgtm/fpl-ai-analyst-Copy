@@ -132,6 +132,13 @@ def finalized_gameweeks(events: list[dict], requested_gws: set[int]) -> set[int]
     }
 
 
+def _free_transfers_after(free_before: int, transfers: int, chip: str | None) -> int:
+    """Apply FPL's free-transfer carry rule; Wildcard/Free Hit moves do not spend FTs."""
+    chip_name = str(chip or "").strip().lower()
+    spent = 0 if chip_name in {"wildcard", "freehit"} else max(0, int(transfers))
+    return min(5, max(0, int(free_before) - spent) + 1)
+
+
 def evaluate_snapshot(snapshot: dict, live_by_gw: dict, finished_gws: set[int]) -> list[dict]:
     """Return actual scores only for completed GWs covered by the frozen plan."""
     snapshot = validate_snapshot(snapshot)
@@ -144,12 +151,12 @@ def evaluate_snapshot(snapshot: dict, live_by_gw: dict, finished_gws: set[int]) 
             moves = row.get("moves", [])
             free_before = free_transfers
             if gw not in finished_gws:
-                free_transfers = min(5, max(0, free_transfers - len(moves)) + 1)
+                free_transfers = _free_transfers_after(free_transfers, len(moves), row.get("chip"))
                 continue
             if gw not in live_by_gw:
                 raise ValueError(f"Completed GW{gw} live data has not been loaded.")
             score = score_lineup(row, snapshot["players"], live_by_gw[gw])
-            free_after = min(5, max(0, free_before - len(moves)) + 1)
+            free_after = _free_transfers_after(free_before, len(moves), row.get("chip"))
             results.append({
                 "path": path_name, "gw": gw, **score,
                 "projected_net_xp": row.get("projected_net_xp"),
