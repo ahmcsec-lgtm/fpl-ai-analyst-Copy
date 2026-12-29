@@ -55,7 +55,7 @@ from budget_reconciliation import (
     squad_budget_snapshot, transfer_budget, apply_transfer_cash, validate_squad_cost,
 )
 from personal_decisions_v1 import build_snapshot, validate_snapshot
-from personal_decision_results_v1 import evaluate_snapshot, evaluate_minutes_forecasts, compare_results, official_manager_event, official_manager_lineup, score_lineup, compare_to_official_manager, finalized_gameweeks, official_transfers_by_gw, compare_transfer_decisions, aggregate_decision_performance, aggregate_transfer_outcomes
+from personal_decision_results_v1 import evaluate_snapshot, evaluate_minutes_forecasts, compare_results, official_manager_event, official_manager_lineup, score_lineup, compare_to_official_manager, finalized_gameweeks, official_transfers_by_gw, compare_transfer_decisions, aggregate_decision_performance, aggregate_transfer_outcomes, aggregate_horizon_outcomes
 
 API = "https://fantasy.premierleague.com/api"
 HEADERS = {"User-Agent": "AJK-Bola-Wawei-AI/6.0"}
@@ -3001,6 +3001,10 @@ elif page == "Smart Transfers":
                                 {"Snapshot": f"GW{snapshot_data['gw']}", "Path": row["path"],
                                  "GW": row["gw"], "Actual net points": row["net_points"],
                                  "Projected net xP": row.get("projected_net_xp"),
+                                 "Transfers": row.get("planned_transfers"),
+                                 "Hits": row["hits"],
+                                 "FT before": row.get("free_transfers_before"),
+                                 "FT after": row.get("free_transfers_after"),
                                  "XI selection regret (hindsight)": row.get("lineup_selection_regret"),
                                  "Autosub points gained/lost": row.get("autosub_gain"),
                                  "Captaincy regret (hindsight)": row.get("captaincy_regret"),
@@ -3049,6 +3053,17 @@ elif page == "Smart Transfers":
                         st.caption("Exact pair matching is descriptive, not a points-quality verdict. Chip weeks are shown separately because Wildcard/Free Hit transfer activity is not directly comparable to ordinary transfers.")
                         st.dataframe(pd.DataFrame(all_transfer_comparisons), hide_index=True, use_container_width=True)
                     if all_path_scores:
+                        st.markdown("**Multi-Gameweek outcomes & free-transfer flexibility**")
+                        st.caption(
+                            "Tracks realized net points, projected xP, transfer volume, hit costs and the free-transfer "
+                            "balance carried through each frozen path. FT balances follow FPL's carry rule (maximum five). "
+                            "Only completed, scored Gameweeks are included; the ending balance reflects the last scored "
+                            "week in the frozen path. These are retrospective path diagnostics, not causal estimates."
+                        )
+                        st.dataframe(
+                            pd.DataFrame(aggregate_horizon_outcomes(all_path_scores)),
+                            hide_index=True, use_container_width=True
+                        )
                         st.markdown("**Detailed path scores**")
                         st.dataframe(pd.DataFrame(all_path_scores), hide_index=True, use_container_width=True)
                         st.caption(
