@@ -172,6 +172,8 @@ def _historical_predictions(raw: pd.DataFrame, season: str) -> list[dict]:
             "p_out": float(mixture["out"]),
             "p_cameo": float(mixture["cameo"]),
             "p_start": float(mixture["start"]),
+            "recent_matches": int(len(recent)),
+            "recent_played": int((recent.minutes > 0).sum()),
         })
     return output
 
@@ -303,6 +305,12 @@ def build_report(rows: list[dict], sources: list[dict], skipped: list[dict]) -> 
         "seasons_used": sorted({row["season"] for row in rows}),
         "overall": _score_rows(rows),
         "holdout_calibration": calibrate_holdout(rows),
+        "recently_active_cohort": {
+            "definition": "at least four appearances in the last five prior player-fixtures; this is a usage proxy, not an injury-status label",
+            "n": sum(1 for row in rows if row.get("recent_matches") == 5 and row.get("recent_played", 0) >= 4),
+            "overall": _score_rows([row for row in rows if row.get("recent_matches") == 5 and row.get("recent_played", 0) >= 4]),
+            "holdout_calibration": calibrate_holdout([row for row in rows if row.get("recent_matches") == 5 and row.get("recent_played", 0) >= 4]),
+        },
         "by_season": {},
         "by_position": {},
     }

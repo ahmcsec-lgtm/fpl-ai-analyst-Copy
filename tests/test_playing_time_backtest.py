@@ -78,5 +78,14 @@ class PlayingTimeBacktestTests(unittest.TestCase):
         self.assertLessEqual(result["calibrated"]["brier"], 2)
 
 
+    def test_recently_active_cohort_is_explicitly_defined_and_empty_safe(self):
+        report = build_report([row("start", 0, 0, 1)], [], [])
+        cohort = report["recently_active_cohort"]
+        self.assertEqual(cohort["n"], 0)
+        self.assertEqual(cohort["overall"]["n"], 0)
+        self.assertIsNone(cohort["holdout_calibration"])
+        self.assertIn("not an injury-status label", cohort["definition"])
+
+
 if __name__ == "__main__":
     unittest.main()
