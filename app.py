@@ -2872,6 +2872,7 @@ elif page == "Smart Transfers":
                 )
                 if uploaded_snapshots:
                     all_comparisons = []
+                    all_transfer_comparisons = []
                     all_path_scores = []
                     all_minutes_forecasts = []
                     seen_snapshot_ids = set()
@@ -2974,7 +2975,7 @@ elif page == "Smart Transfers":
                                 "Actual captaincy regret": item["official_lineup_captaincy_regret"],
                             } for item in comparisons])
                             transfer_name = lambda pid: str((snapshot_data.get("players") or {}).get(str(pid), {}).get("name", pid))
-                            all_comparisons.extend([{
+                            all_transfer_comparisons.extend([{
                                 "Snapshot": f"GW{snapshot_data['gw']}",
                                 "GW": item["gw"],
                                 "AI planned transfers": "Roll" if not item["ai_transfer_pairs"] else
@@ -3011,6 +3012,11 @@ elif page == "Smart Transfers":
                     if all_comparisons:
                         st.markdown("**Recommended plan vs alternatives and your official score — actual points**")
                         st.dataframe(pd.DataFrame(all_comparisons), hide_index=True, use_container_width=True)
+                    if all_transfer_comparisons:
+                        st.markdown("**AI transfer decisions vs your actual transfers**")
+                        st.caption("Exact pair matching is descriptive, not a points-quality verdict. Chip weeks are shown separately because Wildcard/Free Hit transfer activity is not directly comparable to ordinary transfers.")
+                        st.dataframe(pd.DataFrame(all_transfer_comparisons), hide_index=True, use_container_width=True)
+                    if all_path_scores:
                         st.markdown("**Detailed path scores**")
                         st.dataframe(pd.DataFrame(all_path_scores), hide_index=True, use_container_width=True)
                         st.caption(
