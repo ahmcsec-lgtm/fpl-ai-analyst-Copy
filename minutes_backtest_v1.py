@@ -31,21 +31,27 @@ def load_seasons(cache=CACHE):
     cache.mkdir(parents=True, exist_ok=True)
     frames = []
     sources = []
+    skipped = []
     for season in SEASONS:
         path = cache / f"{season}.csv"
-        if not path.exists():
-            response = requests.get(SOURCE.format(season), timeout=(15, 120))
-            response.raise_for_status()
-            path.write_bytes(response.content)
-        raw = pd.read_csv(path, low_memory=False)
-        frame = historical_frame(raw, season)
-        frames.append(frame)
-        import hashlib
-        sources.append({"season": season, "rows": len(frame),
-                        "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-                        "url": SOURCE.format(season)})
-    return pd.concat(frames, ignore_index=True), sources
-
+        try:
+            if not path.exists():
+                response = requests.get(SOURCE.format(season), timeout=(15, 120))
+                response.raise_for_status()
+                path.write_bytes(response.content)
+            raw = pd.read_csv(path, low_memory=False)
+            frame = historical_frame(raw, season)
+            frames.append(frame)
+            import hashlib
+            sources.append({"season": season, "rows": len(frame),
+                            "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                            "url": SOURCE.format(season)})
+        except (requests.RequestException, ValueError, OSError, pd.errors.ParserError) as exc:
+            skipped.append({"season": season, "reason": str(exc)[:240]})
+            print("Skipped", season, str(exc), flush=True)
+    if len(frames) < 3:
+        raise RuntimeError("Need at least three valid historical seasons for a reliable audit.")
+    return pd.concat(frames, ignore_index=True), sources, skipped
 
 def audit(frame):
     report = {"scope": "single-fixture player-GWs with at least three prior observations",
@@ -67,9 +73,10 @@ def audit(frame):
 
 
 def main():
-    frame, sources = load_seasons()
+    frame, sources, skipped = load_seasons()
     report = audit(frame)
     report["sources"] = sources
+    report["skipped_seasons"] = skipped
     OUTPUT.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2, allow_nan=False))
 
