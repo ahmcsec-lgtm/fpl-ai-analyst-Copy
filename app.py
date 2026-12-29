@@ -55,7 +55,7 @@ from budget_reconciliation import (
     squad_budget_snapshot, transfer_budget, apply_transfer_cash, validate_squad_cost,
 )
 from personal_decisions_v1 import build_snapshot, validate_snapshot
-from personal_decision_results_v1 import evaluate_snapshot, evaluate_minutes_forecasts, compare_results, official_manager_event, official_manager_lineup, score_lineup, compare_to_official_manager, finalized_gameweeks
+from personal_decision_results_v1 import evaluate_snapshot, evaluate_minutes_forecasts, compare_results, official_manager_event, official_manager_lineup, score_lineup, compare_to_official_manager, finalized_gameweeks, official_transfers_by_gw, compare_transfer_decisions
 
 API = "https://fantasy.premierleague.com/api"
 HEADERS = {"User-Agent": "AJK-Bola-Wawei-AI/6.0"}
@@ -2927,6 +2927,19 @@ elif page == "Smart Transfers":
                                             )
                                 except (requests.RequestException, ValueError, KeyError) as exc:
                                     st.warning(f"GW{gw}: your official manager event summary could not be loaded ({type(exc).__name__}).")
+                            official_transfer_map = {}
+                            try:
+                                official_transfer_map = official_transfers_by_gw(
+                                    get_json(f"entry/{int(snapshot_data['team_id'])}/transfers/")
+                                )
+                            except (requests.RequestException, ValueError, KeyError, TypeError) as transfer_exc:
+                                st.warning(
+                                    f"GW{snapshot_data['gw']}: official transfer history could not be loaded "
+                                    f"({type(transfer_exc).__name__}); transfer comparison is unavailable."
+                                )
+                            transfer_comparisons = compare_transfer_decisions(
+                                snapshot_data, official_transfer_map, manager_by_gw
+                            )
                             evaluated = evaluate_snapshot(snapshot_data, live_by_gw, finished_gws.intersection(live_by_gw))
                             minutes_evaluated = evaluate_minutes_forecasts(
                                 snapshot_data, live_by_gw, finished_gws.intersection(live_by_gw)
@@ -2960,6 +2973,22 @@ elif page == "Smart Transfers":
                                 "Actual XI selection regret": item["official_lineup_selection_regret"],
                                 "Actual captaincy regret": item["official_lineup_captaincy_regret"],
                             } for item in comparisons])
+                            transfer_name = lambda pid: str((snapshot_data.get("players") or {}).get(str(pid), {}).get("name", pid))
+                            all_comparisons.extend([{
+                                "Snapshot": f"GW{snapshot_data['gw']}",
+                                "GW": item["gw"],
+                                "AI planned transfers": "Roll" if not item["ai_transfer_pairs"] else
+                                    "; ".join(f"{transfer_name(out)} → {transfer_name(inc)}"
+                                              for out, inc in item["ai_transfer_pairs"]),
+                                "Actual transfers": "Roll" if not item["official_transfer_pairs"] else
+                                    "; ".join(f"{transfer_name(out)} → {transfer_name(inc)}"
+                                              for out, inc in item["official_transfer_pairs"]),
+                                "Transfer pairs exact match": item["exact_transfer_match"],
+                                "AI roll vs manager roll": item["roll_decision_match"],
+                                "AI planned hit cost": item["ai_planned_hit_cost"],
+                                "Actual hit cost": item["official_hit_cost"],
+                                "Actual chip": item["official_chip"],
+                            } for item in transfer_comparisons])
                             all_path_scores.extend([
                                 {"Snapshot": f"GW{snapshot_data['gw']}", "Path": row["path"],
                                  "GW": row["gw"], "Actual net points": row["net_points"],
