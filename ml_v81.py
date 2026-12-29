@@ -31,6 +31,32 @@ def features(pos, history):
             out[f'{s}_{w}']=float(np.mean(vals)) if vals else np.nan
     return out
 
+def minutes_baselines(history):
+    """Reconstruct conservative minutes-only baselines from pre-GW history.
+
+    This is an offline diagnostic approximation of the live season-prior plus
+    bounded recent-evidence design. It deliberately excludes availability
+    flags because historical pre-deadline status snapshots are not guaranteed
+    by the merged-GW source.
+    """
+    if not history:
+        return 48.0, 48.0
+    team_games = sum(max(1, int(r.get('fixture', 1))) for r in history)
+    total_minutes = sum(max(0.0, float(r['minutes'])) for r in history)
+    season = float(np.clip((total_minutes + 96.0) / (team_games + 2.0), 0, 90))
+    recent = history[-5:]
+    recent_games = sum(max(1, int(r.get('fixture', 1))) for r in recent)
+    recent_minutes = sum(max(0.0, float(r['minutes'])) for r in recent)
+    recent_average = float(np.clip(recent_minutes / max(1, recent_games), 0, 90))
+    weight = min(.40, .08 * min(recent_games, 5))
+    blended = ((1.0 - weight) * season + weight * recent_average
+               if recent_games >= 2 else season)
+    played_recent = sum(1 for r in recent if float(r['minutes']) > 0)
+    if recent_games >= 4 and len(recent) - played_recent >= 3 and recent_average <= 30:
+        blended *= .92
+    return round(season, 1), round(float(np.clip(blended, 0, 90)), 1)
+
+
 def historical_frame(raw, season):
     required={'element','GW','position','fixture','kickoff_time',*STATS}
     if not required.issubset(raw): raise ValueError(f'{season}: missing {required-set(raw)}')
@@ -52,7 +78,11 @@ def historical_frame(raw, season):
             # Historical deadlines/finalization not available: conservative proxy.
             prior=[x for x in history if x['GW']<=gw-2 and times[x['GW']]['max']+pd.Timedelta(days=2)<=cutoff]
             if r['fixture']==1 and len(prior)>=3:
-                rows.append({'season':season,'gw':gw,**features(r['position'],prior),'points':r['total_points'],'minutes':r['minutes']})
+                season_minutes, recent_blend = minutes_baselines(prior)
+                rows.append({'season':season,'gw':gw,**features(r['position'],prior),
+                             'minutes_season_prior':season_minutes,
+                             'minutes_season_recent_blend':recent_blend,
+                             'points':r['total_points'],'minutes':r['minutes']})
             history.append(r)
     if len(rows)<1000: raise ValueError(f'{season}: insufficient examples')
     return pd.DataFrame(rows)
