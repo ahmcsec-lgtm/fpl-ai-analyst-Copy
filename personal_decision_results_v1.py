@@ -1,6 +1,8 @@
 """Evaluate frozen personal FPL plans against completed official Gameweek data."""
 from __future__ import annotations
 
+from itertools import combinations
+
 from personal_decisions_v1 import validate_snapshot
 
 
@@ -69,24 +71,50 @@ def score_lineup(row: dict, players: dict, live: dict) -> dict:
                         break
 
     active_points = sum(stats[pid]["points"] for pid in active)
+    starting_xi_points = sum(stats[pid]["points"] for pid in xi)
+    # Hindsight upper bound: best legal formation from the frozen 15, using
+    # actual points. This is a diagnostic, never an actionable forecast.
+    best_legal_xi_points = None
+    for candidate in combinations(ids, 11):
+        counts = {position: sum(1 for pid in candidate if positions[pid] == position)
+                  for position in (1, 2, 3, 4)}
+        if (counts[1] == 1 and 3 <= counts[2] <= 5
+                and 2 <= counts[3] <= 5 and 1 <= counts[4] <= 3):
+            score = sum(stats[pid]["points"] for pid in candidate)
+            if best_legal_xi_points is None or score > best_legal_xi_points:
+                best_legal_xi_points = score
+
     captain = int(row.get("captain", 0))
     vice = int(row.get("vice", 0))
     captain_used = captain if captain in active and stats[captain]["played"] else (
         vice if vice in active and stats[vice]["played"] else None
     )
     chip = row.get("chip")
-    captain_extra = 0
-    if captain_used is not None:
-        multiplier = 3 if chip == "3xc" else 2
-        captain_extra = stats[captain_used]["points"] * (multiplier - 1)
+    multiplier = 3 if chip == "3xc" else 2
+    captain_points = stats[captain_used]["points"] if captain_used is not None else 0
+    captain_extra = captain_points * (multiplier - 1)
+    eligible_captains = [pid for pid in xi if stats[pid]["played"]]
+    best_captain = max(eligible_captains, key=lambda pid: stats[pid]["points"], default=None)
+    best_captain_points = stats[best_captain]["points"] if best_captain is not None else 0
+    captaincy_regret = max(0, best_captain_points - captain_points) * (multiplier - 1)
+
     bench_points = sum(stats[pid]["points"] for pid in bench) if chip == "bboost" else 0
+    bench_points_left = (0 if chip == "bboost" else
+                         sum(stats[pid]["points"] for pid in bench if pid not in active))
     hits = int(row.get("hits", 0))
     gross = active_points + captain_extra + bench_points
     return {
         "gross_points": gross, "active_xi_points": active_points,
+        "starting_xi_base_points": starting_xi_points,
+        "best_legal_xi_points": best_legal_xi_points,
+        "lineup_selection_regret": max(0, best_legal_xi_points - starting_xi_points)
+                                   if best_legal_xi_points is not None else None,
+        "autosub_gain": active_points - starting_xi_points,
         "captain_extra": captain_extra, "captain_used": captain_used,
-        "bench_boost_points": bench_points, "hits": hits,
-        "net_points": gross - hits, "autosubs": substitutions,
+        "best_hindsight_captain": best_captain,
+        "captaincy_regret": captaincy_regret,
+        "bench_boost_points": bench_points, "bench_points_left": bench_points_left,
+        "hits": hits, "net_points": gross - hits, "autosubs": substitutions,
         "played_starters": sum(1 for pid in xi if stats[pid]["played"]),
         "actual_minutes": sum(stats[pid]["minutes"] for pid in active),
     }
