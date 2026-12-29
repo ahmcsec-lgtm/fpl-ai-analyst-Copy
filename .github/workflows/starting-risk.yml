@@ -1,0 +1,24 @@
+name: Starting Risk Regression Tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "fpl_engine.py"
+      - "app.py"
+      - "tests/test_starting_risk.py"
+      - ".github/workflows/starting-risk.yml"
+  workflow_dispatch:
+
+jobs:
+  starting-risk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run starting-risk regression tests
+        run: python -m unittest discover -s tests -p "test_starting_risk.py" -v
