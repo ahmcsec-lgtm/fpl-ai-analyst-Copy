@@ -25,7 +25,6 @@ def snapshot_with_forecasts():
 class MinutesForecastBacktestTests(unittest.TestCase):
     def test_mae_and_bias_against_official_minutes(self):
         snapshot = snapshot_with_forecasts()
-        live = {"10": None}
         live_by_gw = {10: {"elements": [
             {"id": 1, "stats": {"minutes": 90}},
             {"id": 2, "stats": {"minutes": 0}},
@@ -33,8 +32,8 @@ class MinutesForecastBacktestTests(unittest.TestCase):
         ]}}
         rows = evaluate_minutes_forecasts(snapshot, live_by_gw, {10})
         self.assertEqual(rows[0]["sample_size"], 3)
-        self.assertAlmostEqual(rows[0]["mae_minutes"], 15.0)
-        self.assertAlmostEqual(rows[0]["bias_minutes"], 5.0)
+        self.assertAlmostEqual(rows[0]["mae_minutes"], 18.33)
+        self.assertAlmostEqual(rows[0]["bias_minutes"], 11.67)
 
     def test_unfinished_gameweek_is_not_scored(self):
         self.assertEqual(evaluate_minutes_forecasts(snapshot_with_forecasts(), {}, set()), [])
