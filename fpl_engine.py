@@ -548,6 +548,52 @@ def playing_time_scenarios(player: dict, gw: int, minutes_override: float | None
                                       ((p_cameo,cameo_minutes),(p_start,start_minutes))), 2)}
 
 
+def starting_risk_profile(player: dict, gw: int, distribution: dict | None = None,
+                         fixture_count: int = 1) -> dict:
+    """Explain the existing minutes mixture without treating a doubtful flag as exclusion.
+
+    Start/cameo/no-show values are heuristic scenario weights, not calibrated
+    probabilities. Availability is already incorporated into the mixture and
+    must not be multiplied into expected points a second time.
+    """
+    mix = distribution or playing_time_scenarios(player, gw)
+    start = clamp(num(mix.get('start')), 0, 1)
+    cameo = clamp(num(mix.get('cameo')), 0, 1)
+    out = clamp(num(mix.get('out')), 0, 1)
+    minutes = clamp(num(mix.get('mean_minutes')), 0, 90)
+    status = str(player.get('status', 'a')).lower()
+    chance = player.get('chance_of_playing_next_round')
+    if fixture_count < 1:
+        level = 'Unknown'
+        reason = 'No fixture in this gameweek.'
+    elif out >= .35 or start < .45:
+        level = 'High'
+        reason = 'A substantial no-show or non-start scenario is included.'
+    elif out >= .15 or start < .75:
+        level = 'Medium'
+        reason = 'Some rotation, fitness or substitute-minute uncertainty remains.'
+    else:
+        level = 'Low'
+        reason = 'The minutes model expects a relatively reliable start.'
+    if status == 'd':
+        flag = 'FPL doubtful flag reduces expected minutes; player remains eligible.'
+    elif status in {'i', 'u', 'n', 's'}:
+        flag = 'FPL availability restriction is reflected in the scenario mixture.'
+    else:
+        flag = 'No FPL doubtful flag is currently applied.'
+    return {
+        'starting_risk': level,
+        'start_probability_proxy': round(start, 3),
+        'cameo_probability_proxy': round(cameo, 3),
+        'no_play_probability_proxy': round(out, 3),
+        'availability_factor': round(availability(player, gw), 3),
+        'fpl_status': status,
+        'fpl_chance_of_playing_next_round': chance,
+        'expected_minutes': round(minutes, 1),
+        'risk_explanation': f'{reason} {flag}',
+    }
+
+
 def player_prediction(player: dict, gw: int, fixtures: dict,
                       minutes_overrides: dict[int, float] | None = None) -> dict:
     """Return explainable projected FPL points and an approximate 80% range."""
@@ -607,6 +653,7 @@ def player_prediction(player: dict, gw: int, fixtures: dict,
     # Empirical 80%-ish residual width from *earlier* captured forecasts only.
     empirical_width = _MODEL["residual_width"].get(pos)
     width = empirical_width if empirical_width is not None else 1.28 * std
+    risk_profile = starting_risk_profile(player, gw, distribution, len(games))
     output = {**{k: round(v, 2) for k, v in totals.items()},
               "xp": round(xp, 2), "raw_xp": round(raw_xp, 2),
               "calibration": round(xp - raw_xp, 2),
@@ -614,6 +661,7 @@ def player_prediction(player: dict, gw: int, fixtures: dict,
               "upper": round(xp + width, 1), "minutes": minutes,
               "fixtures_count": len(games), "cs_probability": round(sum(cs_probs), 3),
               "playing_time_scenarios": {k:distribution[k] for k in ("out", "cameo", "start")},
+              **risk_profile,
               "expected_opponent_goals": round(sum(opponent_goals), 2)}
     _MODEL["cache"][key] = output
     return output
