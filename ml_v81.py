@@ -91,10 +91,34 @@ def walk_forward(d):
         folds.append(fold)
     return folds
 
+def passes_historical_gate(folds, target):
+    """Require typical error (MAE) not to worsen and tail-sensitive RMSE to improve.
+
+    A lower RMSE alone can hide a model that is worse for the typical player
+    while improving only a small number of large misses. That trade-off is not
+    accepted for xP or minutes used in squad/transfer decisions.
+    """
+    if not folds:
+        return False
+    for fold in folds:
+        try:
+            ml, baseline = fold[target]['ml'], fold[target]['baseline']
+            values = (ml['mae'], baseline['mae'], ml['rmse'], baseline['rmse'])
+            if not all(math.isfinite(float(value)) for value in values):
+                return False
+            if float(ml['mae']) > float(baseline['mae']) + 1e-12:
+                return False
+            if float(ml['rmse']) >= float(baseline['rmse']):
+                return False
+        except (KeyError, TypeError, ValueError):
+            return False
+    return True
+
+
 def train(cache, root=DATA):
     d,sources=download(cache); folds=walk_forward(d)
-    gate=all(f['points']['ml']['rmse']<f['points']['baseline']['rmse'] for f in folds)
-    min_gate=all(f['minutes']['ml']['rmse']<f['minutes']['baseline']['rmse'] for f in folds)
+    gate=passes_historical_gate(folds, 'points')
+    min_gate=passes_historical_gate(folds, 'minutes')
     # Versioned native LightGBM files, manifest written last; no pickle.
     version=utc().strftime('%Y%m%dT%H%M%S%fZ'); folder=root/'models'/version; folder.mkdir(parents=True)
     for target in ('points','minutes'): fit(d,target).booster_.save_model(str(folder/f'{target}.txt'))

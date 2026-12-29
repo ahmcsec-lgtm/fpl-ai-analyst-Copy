@@ -119,9 +119,10 @@
     }
   ],
   "points_gate": true,
-  "minutes_gate": true,
+  "minutes_gate": false,
   "files": {
     "points": "e57f56e25dc060c454edaa838edef85832f70acc19dcc59a208cfca247c4fb7e",
     "minutes": "795a916ee207410137bad0ca6124ff340731a052f7ebba6f40c7e5eca2baaef6"
-  }
+  },
+  "metric_gate_policy": "All walk-forward folds must show MAE no worse than baseline and strictly lower RMSE."
 }
