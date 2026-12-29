@@ -136,16 +136,28 @@ def evaluate_snapshot(snapshot: dict, live_by_gw: dict, finished_gws: set[int]) 
     """Return actual scores only for completed GWs covered by the frozen plan."""
     snapshot = validate_snapshot(snapshot)
     results = []
+    initial_ft = int(snapshot.get("settings", {}).get("free_transfers", 1))
     for path_name in ("auto", "best_roll", "no_transfers"):
+        free_transfers = initial_ft
         for row in snapshot["paths"].get(path_name, []):
             gw = int(row["gw"])
+            moves = row.get("moves", [])
+            free_before = free_transfers
             if gw not in finished_gws:
+                free_transfers = min(5, max(0, free_transfers - len(moves)) + 1)
                 continue
             if gw not in live_by_gw:
                 raise ValueError(f"Completed GW{gw} live data has not been loaded.")
             score = score_lineup(row, snapshot["players"], live_by_gw[gw])
-            results.append({"path": path_name, "gw": gw, **score,
-                            "projected_net_xp": row.get("projected_net_xp")})
+            free_after = min(5, max(0, free_before - len(moves)) + 1)
+            results.append({
+                "path": path_name, "gw": gw, **score,
+                "projected_net_xp": row.get("projected_net_xp"),
+                "planned_transfers": len(moves),
+                "free_transfers_before": free_before,
+                "free_transfers_after": free_after,
+            })
+            free_transfers = free_after
     return results
 
 
@@ -347,6 +359,41 @@ def aggregate_decision_performance(comparisons: list[dict]) -> list[dict]:
             "Official manager net points": total("Official net points (after hits)"),
             "AI vs official manager": delta("AI minus official net",
                                              "AI recommended net points", "Official net points (after hits)"),
+        })
+    return output
+
+
+def aggregate_horizon_outcomes(path_scores: list[dict]) -> list[dict]:
+    """Aggregate realized multi-GW path points, transfer costs and FT flexibility."""
+    grouped = {}
+    for row in path_scores:
+        label = str(row.get("Snapshot") or "Combined")
+        path = str(row.get("Path") or row.get("path") or "")
+        if path not in {"auto", "best_roll", "no_transfers"}:
+            continue
+        grouped.setdefault((label, path), []).append(row)
+
+    output = []
+    for (snapshot, path), rows in sorted(grouped.items()):
+        rows = sorted(rows, key=lambda item: int(item["GW"] if "GW" in item else item["gw"]))
+        def total(field):
+            values = [float(row[field]) for row in rows if row.get(field) is not None]
+            return round(sum(values), 1) if values else None
+        last = rows[-1]
+        output.append({
+            "Snapshot": snapshot,
+            "Plan path": {"auto": "AI recommended", "best_roll": "Roll-first",
+                          "no_transfers": "No transfers"}[path],
+            "Completed GWs": len(rows),
+            "Actual net points": total("Actual net points") if "Actual net points" in rows[0]
+                                 else total("net_points"),
+            "Projected net xP": total("Projected net xP") if "Projected net xP" in rows[0]
+                                else total("projected_net_xp"),
+            "Transfers made": total("Transfers") if "Transfers" in rows[0]
+                              else total("planned_transfers"),
+            "Hit points paid": total("Hits") if "Hits" in rows[0] else total("hits"),
+            "FT at end": last.get("FT after", last.get("free_transfers_after")),
+            "FT entering last scored GW": last.get("FT before", last.get("free_transfers_before")),
         })
     return output
 
