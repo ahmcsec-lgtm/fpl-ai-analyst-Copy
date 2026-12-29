@@ -93,7 +93,7 @@ def _historical_predictions(raw: pd.DataFrame, season: str) -> list[dict]:
         data[field] = pd.to_numeric(data[field], errors="coerce")
     data["kickoff_time"] = pd.to_datetime(data["kickoff_time"], utc=True, errors="coerce")
     data = data.dropna(subset=["element", "GW", "fixture", "minutes", "starts",
-                               "kickoff_time", "team", "position", "value"])
+                               "kickoff_time", "team", "position", "value", "total_points"])
     data["position"] = data["position"].astype(str).str.upper().map(
         {"GK": 1, "GKP": 1, "DEF": 2, "MID": 3, "FWD": 4})
     data = data.dropna(subset=["position"])
@@ -265,19 +265,30 @@ def _points_metrics(rows: list[dict]) -> dict:
     """
     if not rows or not all("actual_points" in row for row in rows):
         return {"n": 0, "mae": None, "rmse": None, "bias": None}
+    from math import isfinite
     errors = []
     for row in rows:
-        probs = {name: max(0.0, float(row["p_" + name])) for name in CLASSES}
+        try:
+            actual_points = float(row["actual_points"])
+            rate = float(row.get("prior_nonappearance_ppm", 0.0))
+            probs = {name: max(0.0, float(row["p_" + name])) for name in CLASSES}
+            minutes_by_class = {
+                name: max(0.0, float(row.get("minutes_" + name, 0.0)))
+                for name in CLASSES
+            }
+        except (KeyError, TypeError, ValueError):
+            continue
+        if not all(isfinite(value) for value in [actual_points, rate, *probs.values(), *minutes_by_class.values()]):
+            continue
         total = sum(probs.values())
         if total <= 0:
             continue
-        rate = float(row.get("prior_nonappearance_ppm", 0.0))
         expected = 0.0
         for name in CLASSES:
-            minutes = max(0.0, float(row.get("minutes_" + name, 0.0)))
+            minutes = minutes_by_class[name]
             appearance = 0.0 if name == "out" else (2.0 if minutes >= 60 else 1.0)
             expected += (probs[name] / total) * (appearance + rate * minutes)
-        errors.append(expected - float(row["actual_points"]))
+        errors.append(expected - actual_points)
     if not errors:
         return {"n": 0, "mae": None, "rmse": None, "bias": None}
     return {
@@ -303,12 +314,12 @@ def _calibration_comparison(train: list[dict], holdout: list[dict]) -> dict | No
         "log_loss_improved": calibrated_metrics["log_loss"] < raw_metrics["log_loss"],
         "points_counterfactual": {
             "method": "prior-history non-appearance points per minute plus scenario-specific appearance points; isolates probability reweighting",
-            "raw": _points_metrics(holdout),
-            "calibrated": _points_metrics(calibrated),
+            "raw": (raw_points := _points_metrics(holdout)),
+            "calibrated": (calibrated_points := _points_metrics(calibrated)),
             "mae_improved": (
-                _points_metrics(calibrated)["mae"] is not None
-                and _points_metrics(holdout)["mae"] is not None
-                and _points_metrics(calibrated)["mae"] < _points_metrics(holdout)["mae"]
+                calibrated_points["mae"] is not None
+                and raw_points["mae"] is not None
+                and calibrated_points["mae"] < raw_points["mae"]
             ),
         },
         "by_position": {
