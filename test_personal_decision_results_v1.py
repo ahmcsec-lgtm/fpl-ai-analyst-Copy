@@ -1,7 +1,7 @@
 import copy
 import unittest
 
-from personal_decision_results_v1 import score_lineup, evaluate_snapshot, compare_results, official_manager_event, official_manager_lineup, compare_to_official_manager, finalized_gameweeks, official_transfers_by_gw, compare_transfer_decisions, aggregate_decision_performance, aggregate_transfer_outcomes
+from personal_decision_results_v1 import score_lineup, evaluate_snapshot, compare_results, official_manager_event, official_manager_lineup, compare_to_official_manager, finalized_gameweeks, official_transfers_by_gw, compare_transfer_decisions, aggregate_decision_performance, aggregate_transfer_outcomes, aggregate_horizon_outcomes
 from personal_decisions_v1 import build_snapshot
 
 
@@ -344,6 +344,28 @@ class PersonalDecisionResultsTests(unittest.TestCase):
         self.assertEqual(by_cohort["AI hit"]["AI vs roll-first"], -4)
         self.assertIsNone(by_cohort["AI rolled"]["AI vs roll-first"])
         self.assertEqual(by_cohort["Chip: bboost"]["AI vs no-transfer"], 8)
+
+    def test_horizon_outcomes_track_realized_points_hits_and_free_transfer_flexibility(self):
+        rows = [
+            {"Snapshot": "GW18", "Path": "auto", "GW": 18, "Actual net points": 60,
+             "Projected net xP": 55, "Transfers": 1, "Hits": 0,
+             "FT before": 2, "FT after": 2},
+            {"Snapshot": "GW18", "Path": "auto", "GW": 19, "Actual net points": 48,
+             "Projected net xP": 52, "Transfers": 2, "Hits": 4,
+             "FT before": 2, "FT after": 1},
+            {"Snapshot": "GW18", "Path": "best_roll", "GW": 18, "Actual net points": 58,
+             "Projected net xP": 54, "Transfers": 0, "Hits": 0,
+             "FT before": 2, "FT after": 3},
+        ]
+        result = aggregate_horizon_outcomes(rows)
+        ai = next(row for row in result if row["Plan path"] == "AI recommended")
+        roll = next(row for row in result if row["Plan path"] == "Roll-first")
+        self.assertEqual(ai["Completed GWs"], 2)
+        self.assertEqual(ai["Actual net points"], 108)
+        self.assertEqual(ai["Transfers made"], 3)
+        self.assertEqual(ai["Hit points paid"], 4)
+        self.assertEqual(ai["FT at end"], 1)
+        self.assertEqual(roll["FT at end"], 3)
 
     def test_missing_comparison_is_not_filled_with_zero(self):
         results = [{"path":"auto","gw":18,"net_points":60,"projected_net_xp":55}]
