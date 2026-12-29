@@ -168,6 +168,31 @@ def official_manager_event(event_picks: dict) -> dict:
     except (KeyError, TypeError, ValueError):
         raise ValueError("FPL manager event summary contains invalid score fields.")
 
+def official_manager_lineup(event_picks: dict) -> dict:
+    """Extract the manager's actual pre-autosub XI and ordered bench from FPL picks."""
+    picks = event_picks.get("picks") if isinstance(event_picks, dict) else None
+    history = event_picks.get("entry_history") if isinstance(event_picks, dict) else None
+    if not isinstance(picks, list) or len(picks) != 15 or not isinstance(history, dict):
+        raise ValueError("FPL manager picks response does not contain a complete 15-player lineup.")
+    try:
+        ordered = sorted(picks, key=lambda pick: int(pick["position"]))
+        positions = [int(pick["position"]) for pick in ordered]
+        ids = [int(pick["element"]) for pick in ordered]
+        captains = [int(pick["element"]) for pick in ordered if pick.get("is_captain")]
+        vices = [int(pick["element"]) for pick in ordered if pick.get("is_vice_captain")]
+        if positions != list(range(1, 16)) or len(set(ids)) != 15:
+            raise ValueError("FPL manager picks contain duplicate players or invalid lineup positions.")
+        if len(captains) != 1 or len(vices) != 1 or captains[0] == vices[0]:
+            raise ValueError("FPL manager picks must contain one distinct captain and vice-captain.")
+        return {
+            "gw": int(history["event"]), "xi": ids[:11], "bench": ids[11:],
+            "captain": captains[0], "vice": vices[0],
+            "hits": int(history.get("event_transfers_cost", 0)),
+            "chip": event_picks.get("active_chip"), "moves": [],
+        }
+    except (KeyError, TypeError, ValueError):
+        raise ValueError("FPL manager picks contain invalid lineup fields.")
+
 
 def compare_results(results: list[dict]) -> list[dict]:
     """Pair recommended and roll/no-transfer scores by GW without filling gaps."""
@@ -212,6 +237,19 @@ def compare_to_official_manager(comparisons: list[dict], manager_by_gw: dict[int
             int(row["recommended_net_points"]) - int(item["official_manager_net_points"])
             if item["official_manager_net_points"] is not None else None
         )
+        lineup_score = manager.get("lineup_score") or {}
+        item["official_manager_lineup_net_points"] = lineup_score.get("net_points")
+        item["recommended_minus_official_lineup"] = (
+            int(row["recommended_net_points"]) - int(lineup_score["net_points"])
+            if lineup_score.get("net_points") is not None else None
+        )
+        item["official_lineup_score_delta"] = (
+            int(lineup_score["net_points"]) - int(item["official_manager_net_points"])
+            if lineup_score.get("net_points") is not None
+            and item["official_manager_net_points"] is not None else None
+        )
+        item["official_lineup_selection_regret"] = lineup_score.get("lineup_selection_regret")
+        item["official_lineup_captaincy_regret"] = lineup_score.get("captaincy_regret")
         output.append(item)
     return output
 
