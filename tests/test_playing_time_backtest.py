@@ -114,6 +114,17 @@ class PlayingTimeBacktestTests(unittest.TestCase):
         self.assertEqual(result["n"], 0)
         self.assertIsNone(result["mae"])
 
+    def test_points_counterfactual_ignores_non_finite_historical_targets(self):
+        from playing_time_backtest_v1 import _points_metrics
+        sample = {
+            "p_out": 0.0, "p_cameo": 0.0, "p_start": 1.0,
+            "minutes_out": 0.0, "minutes_cameo": 20.0, "minutes_start": 90.0,
+            "prior_nonappearance_ppm": 0.05, "actual_points": float("nan"),
+        }
+        result = _points_metrics([sample])
+        self.assertEqual(result["n"], 0)
+        self.assertIsNone(result["mae"])
+
 
 if __name__ == "__main__":
     unittest.main()
