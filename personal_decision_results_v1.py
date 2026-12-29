@@ -185,3 +185,48 @@ def compare_to_official_manager(comparisons: list[dict], manager_by_gw: dict[int
         )
         output.append(item)
     return output
+
+
+def evaluate_minutes_forecasts(snapshot: dict, live_by_gw: dict,
+                               finished_gws: set[int]) -> list[dict]:
+    """Measure frozen expected minutes against official completed-GW minutes.
+
+    Only snapshots that actually contain pre-deadline forecasts are evaluated.
+    Missing player rows are not silently treated as zero; FPL live data must
+    contain the player before that observation is included.
+    """
+    snapshot = validate_snapshot(snapshot)
+    forecasts = snapshot.get("minutes_forecasts") or {}
+    results = []
+    for gw_text, player_forecasts in forecasts.items():
+        gw = int(gw_text)
+        if gw not in finished_gws:
+            continue
+        live = live_by_gw.get(gw)
+        if not isinstance(live, dict) or not isinstance(live.get("elements"), list):
+            continue
+        actuals = {}
+        for item in live["elements"]:
+            try:
+                actuals[int(item["id"])] = int(item["stats"]["minutes"])
+            except (KeyError, TypeError, ValueError):
+                continue
+        errors = []
+        for pid_text, forecast in player_forecasts.items():
+            pid = int(pid_text)
+            if pid not in actuals:
+                continue
+            expected = float(forecast)
+            actual = actuals[pid]
+            errors.append((expected, actual))
+        if not errors:
+            continue
+        results.append({
+            "gw": gw,
+            "sample_size": len(errors),
+            "mae_minutes": round(sum(abs(expected-actual) for expected,actual in errors)/len(errors), 2),
+            "bias_minutes": round(sum(expected-actual for expected,actual in errors)/len(errors), 2),
+            "forecast_average": round(sum(x for x,_ in errors)/len(errors), 2),
+            "actual_average": round(sum(y for _,y in errors)/len(errors), 2),
+        })
+    return sorted(results, key=lambda row: row["gw"])

@@ -55,7 +55,7 @@ from budget_reconciliation import (
     squad_budget_snapshot, transfer_budget, apply_transfer_cash, validate_squad_cost,
 )
 from personal_decisions_v1 import build_snapshot, validate_snapshot
-from personal_decision_results_v1 import evaluate_snapshot, compare_results, official_manager_event, compare_to_official_manager, finalized_gameweeks
+from personal_decision_results_v1 import evaluate_snapshot, evaluate_minutes_forecasts, compare_results, official_manager_event, compare_to_official_manager, finalized_gameweeks
 
 API = "https://fantasy.premierleague.com/api"
 HEADERS = {"User-Agent": "AJK-Bola-Wawei-AI/6.0"}
@@ -2833,6 +2833,13 @@ elif page == "Smart Transfers":
                             max_transfers=int(max_transfers),
                             advice=advice,
                             players=players,
+                            minutes_forecasts={
+                                str(int(gw)): {
+                                    str(int(player['id'])): projected_minutes(player, int(gw))
+                                    for player in players
+                                }
+                                for gw in gws
+                            },
                         )
                         st.session_state["_ajk_personal_snapshot"] = personal_snapshot
                         st.session_state["_ajk_personal_snapshot_key"] = settings_key
@@ -2866,6 +2873,7 @@ elif page == "Smart Transfers":
                 if uploaded_snapshots:
                     all_comparisons = []
                     all_path_scores = []
+                    all_minutes_forecasts = []
                     seen_snapshot_ids = set()
                     for uploaded_snapshot in uploaded_snapshots:
                         try:
@@ -2902,6 +2910,14 @@ elif page == "Smart Transfers":
                                 except (requests.RequestException, ValueError, KeyError) as exc:
                                     st.warning(f"GW{gw}: your official manager event summary could not be loaded ({type(exc).__name__}).")
                             evaluated = evaluate_snapshot(snapshot_data, live_by_gw, finished_gws.intersection(live_by_gw))
+                            minutes_evaluated = evaluate_minutes_forecasts(
+                                snapshot_data, live_by_gw, finished_gws.intersection(live_by_gw)
+                            )
+                            if minutes_evaluated:
+                                all_minutes_forecasts.extend([
+                                    {"Snapshot": f"GW{snapshot_data['gw']}", **row}
+                                    for row in minutes_evaluated
+                                ])
                             comparisons = compare_to_official_manager(
                                 compare_results(evaluated), manager_by_gw
                             )
@@ -2932,6 +2948,9 @@ elif page == "Smart Transfers":
                                 st.info(f"{uploaded_snapshot.name}: no completed Gameweeks from this plan are ready to evaluate yet.")
                         except (ValueError, KeyError, TypeError, UnicodeDecodeError) as exc:
                             st.error(f"{uploaded_snapshot.name}: snapshot could not be evaluated — {exc}")
+                    if all_minutes_forecasts:
+                        st.markdown("**Minutes forecast accuracy — frozen pre-deadline estimates vs official minutes**")
+                        st.dataframe(pd.DataFrame(all_minutes_forecasts), hide_index=True, use_container_width=True)
                     if all_comparisons:
                         st.markdown("**Recommended plan vs alternatives and your official score — actual points**")
                         st.dataframe(pd.DataFrame(all_comparisons), hide_index=True, use_container_width=True)

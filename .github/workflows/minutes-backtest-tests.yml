@@ -1,0 +1,32 @@
+name: Personal minutes forecast backtest tests
+
+on:
+  pull_request:
+    paths:
+      - "app.py"
+      - "personal_decisions_v1.py"
+      - "personal_decision_results_v1.py"
+      - "tests/test_minutes_forecast_backtest.py"
+      - ".github/workflows/minutes-backtest-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "app.py"
+      - "personal_decisions_v1.py"
+      - "personal_decision_results_v1.py"
+      - "tests/test_minutes_forecast_backtest.py"
+      - ".github/workflows/minutes-backtest-tests.yml"
+  workflow_dispatch:
+
+jobs:
+  minutes-backtest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile changed Python modules
+        run: python -m py_compile app.py personal_decisions_v1.py personal_decision_results_v1.py
+      - name: Test minutes forecast backtesting
+        run: python -m unittest discover -s tests -p "test_minutes_forecast_backtest.py" -v
