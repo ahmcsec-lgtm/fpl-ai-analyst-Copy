@@ -31,7 +31,7 @@ except ImportError as _ajk_error:
     st.code(f"{type(_ajk_error).__name__}: {_ajk_error}")
     st.stop()
 
-_REQUIRED_ENGINE_EXPORTS = ('POSITION_NAMES', 'best_lineup', 'configure_calibration', 'configure_projection_context', 'fixture_lookup', 'horizon_xp', 'join_actuals', 'num', 'optimise_chip_squad', 'player_fixture_xp', 'player_prediction', 'projected_minutes', 'smart_transfer_plan', 'team_rating', 'valid_squad', 'validate_snapshots', 'recent_minutes_evidence', 'transfer_history_candidates', 'configure_availability_context', 'attach_verified_availability_reports', 'availability_explanation', 'targeted_transfer_plan')
+_REQUIRED_ENGINE_EXPORTS = ('POSITION_NAMES', 'best_lineup', 'configure_calibration', 'configure_projection_context', 'fixture_lookup', 'horizon_xp', 'join_actuals', 'num', 'optimise_chip_squad', 'player_fixture_xp', 'player_prediction', 'starting_risk_profile', 'projected_minutes', 'smart_transfer_plan', 'team_rating', 'valid_squad', 'validate_snapshots', 'recent_minutes_evidence', 'transfer_history_candidates', 'configure_availability_context', 'attach_verified_availability_reports', 'availability_explanation', 'targeted_transfer_plan')
 _missing_exports = [name for name in _REQUIRED_ENGINE_EXPORTS
                     if not callable(getattr(_ajk_engine, name, None))
                     and not (name == "POSITION_NAMES" and isinstance(getattr(_ajk_engine, name, None), dict))]
@@ -45,7 +45,7 @@ from fpl_engine import (
     POSITION_NAMES, best_lineup,
     configure_calibration, configure_projection_context, fixture_lookup,
     horizon_xp, join_actuals, num, optimise_chip_squad,
-    player_fixture_xp, player_prediction, projected_minutes,
+    player_fixture_xp, player_prediction, starting_risk_profile, projected_minutes,
     smart_transfer_plan, team_rating, valid_squad, validate_snapshots,
     recent_minutes_evidence, transfer_history_candidates,
     configure_availability_context, attach_verified_availability_reports,
@@ -1112,13 +1112,20 @@ def player_status_label(player: dict, gw: int | None = None) -> str:
 
 def squad_frame(squad: list[dict], gws: list[int], fixture_map: dict,
                 clubs: dict, overrides: dict) -> pd.DataFrame:
-    return pd.DataFrame([{
-        "Player": label(p, clubs), "Position": POSITION_NAMES[int(p["element_type"])],
-        "GW xP": round(player_fixture_xp(p, gws[0], fixture_map, overrides), 2),
-        "Horizon xP": round(horizon_xp(p, gws, fixture_map, overrides), 2),
-        "Sell price": money(p.get("selling_price", p.get("now_cost", 0))),
-        "Status": player_status_label(p),
-    } for p in squad])
+    rows = []
+    for p in squad:
+        prediction = player_prediction(p, gws[0], fixture_map, overrides)
+        rows.append({
+            "Player": label(p, clubs), "Position": POSITION_NAMES[int(p["element_type"])],
+            "GW xP": round(prediction["xp"], 2),
+            "Horizon xP": round(horizon_xp(p, gws, fixture_map, overrides), 2),
+            "Expected min": prediction.get("expected_minutes", prediction.get("minutes", 0)),
+            "Start %*": round(100 * prediction.get("start_probability_proxy", 0)),
+            "Start risk": prediction.get("starting_risk", "Unknown"),
+            "Sell price": money(p.get("selling_price", p.get("now_cost", 0))),
+            "Status": player_status_label(p),
+        })
+    return pd.DataFrame(rows)
 
 
 
