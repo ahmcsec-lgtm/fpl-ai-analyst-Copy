@@ -93,7 +93,7 @@ def _historical_predictions(raw: pd.DataFrame, season: str) -> list[dict]:
         data[field] = pd.to_numeric(data[field], errors="coerce")
     data["kickoff_time"] = pd.to_datetime(data["kickoff_time"], utc=True, errors="coerce")
     data = data.dropna(subset=["element", "GW", "fixture", "minutes", "starts",
-                               "kickoff_time", "team", "position"])
+                               "kickoff_time", "team", "position", "value"])
     data["position"] = data["position"].astype(str).str.upper().map(
         {"GK": 1, "GKP": 1, "DEF": 2, "MID": 3, "FWD": 4})
     data = data.dropna(subset=["position"])
@@ -103,20 +103,35 @@ def _historical_predictions(raw: pd.DataFrame, season: str) -> list[dict]:
     data["minutes"] = data["minutes"].clip(0, 130)
     data["starts"] = data["starts"].clip(0, 1)
     team_ids = {name: index + 1 for index, name in enumerate(sorted(data.team.unique()))}
-    output = []
+
+    # Index once per player/team. The previous row-wise full-frame filters made
+    # the walk-forward pass quadratic on the multi-season source.
     data = data.sort_values(["kickoff_time", "fixture"])
+    player_history = {
+        int(player_id): group.sort_values(["kickoff_time", "fixture"])
+        for player_id, group in data.groupby("element", sort=False)
+    }
+    team_fixture_counts = {}
+    team_fixtures = data.drop_duplicates(["team", "fixture"])
+    for team, group in team_fixtures.groupby("team", sort=False):
+        team_fixture_counts[str(team)] = {
+            int(gw): int(count)
+            for gw, count in group.groupby("GW")["fixture"].nunique().items()
+        }
+
+    output = []
     for (player_id, gw), target_group in data.groupby(["element", "GW"], sort=True):
         # Keep single-fixture player-GWs so each forecast maps to one outcome.
         if len(target_group) != 1:
             continue
         target = target_group.iloc[0]
         team = str(target["team"])
-        history = data[(data.element == player_id) & (data.GW < gw)]
-        team_history = data[(data.team == team) & (data.GW < gw)]
-        team_games = int(team_history.fixture.nunique())
+        history_all = player_history[int(player_id)]
+        history = history_all[history_all.GW < gw]
+        team_games = sum(count for match_gw, count in team_fixture_counts[team].items()
+                         if match_gw < gw)
         if len(history) < 3 or team_games < 3:
             continue
-        history = history.sort_values(["kickoff_time", "fixture"])
         recent = history.tail(5)
         player = {
             "id": int(player_id),
@@ -140,8 +155,8 @@ def _historical_predictions(raw: pd.DataFrame, season: str) -> list[dict]:
             [{"id": int(gw), "finished": False, "deadline_time": None}],
             next_gw=int(gw))
         mixture = engine.playing_time_scenarios(player, int(gw))
-        actual_minutes = float(target.minutes)
-        if int(target.starts) > 0:
+        actual_minutes = float(target["minutes"])
+        if int(target["starts"]) > 0:
             actual_class = "start"
         elif actual_minutes > 0:
             actual_class = "cameo"
@@ -159,7 +174,6 @@ def _historical_predictions(raw: pd.DataFrame, season: str) -> list[dict]:
             "p_start": float(mixture["start"]),
         })
     return output
-
 
 def load_seasons(cache: Path = CACHE) -> tuple[list[dict], list[dict], list[dict]]:
     cache.mkdir(parents=True, exist_ok=True)
