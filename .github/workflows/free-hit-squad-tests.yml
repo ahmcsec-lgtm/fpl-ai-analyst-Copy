@@ -1,0 +1,31 @@
+name: Free Hit permanent squad regression tests
+
+on:
+  push:
+    paths:
+      - "app.py"
+      - "manager_squad_import.py"
+      - "tests/test_manager_squad_import.py"
+      - ".github/workflows/free-hit-squad-tests.yml"
+  pull_request:
+    paths:
+      - "app.py"
+      - "manager_squad_import.py"
+      - "tests/test_manager_squad_import.py"
+      - ".github/workflows/free-hit-squad-tests.yml"
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test runner
+        run: python -m pip install --upgrade pytest
+      - name: Run Free Hit squad import tests
+        run: python -m pytest -q tests/test_manager_squad_import.py
+      - name: Compile changed Python modules
+        run: python -m py_compile app.py manager_squad_import.py
