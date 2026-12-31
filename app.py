@@ -1244,7 +1244,10 @@ def load_manager(team_id: int, events: list[dict], player_by_id: dict) -> tuple[
     if private_team:
         private_squad, private_bank = private_team
         private_ids = {int(player["id"]) for player in private_squad}
-        if latest_freehit_ids is None or not same_player_ids(private_ids, latest_freehit_ids):
+        if latest_freehit_gw is None or (
+                latest_freehit_ids is not None
+                and not same_player_ids(private_ids, latest_freehit_ids)
+        ):
             return profile, private_squad, private_bank, latest_gw
         st.session_state["_ajk_private_manager_status"] = (
             f"Private FPL import: detected the temporary Free Hit squad from GW {latest_freehit_gw}. "
