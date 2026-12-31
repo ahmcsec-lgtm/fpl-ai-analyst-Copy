@@ -1220,9 +1220,10 @@ def load_manager(team_id: int, events: list[dict], player_by_id: dict) -> tuple[
     # only reject it when the player IDs match that temporary squad exactly.
     latest_gw = eligible[0] if eligible else 0
     latest_freehit_ids = None
-    if latest_gw in freehit_gws:
+    latest_freehit_gw = max(freehit_gws) if freehit_gws else None
+    if latest_freehit_gw is not None:
         try:
-            latest_picks = get_json(f"entry/{team_id}/event/{latest_gw}/picks/")
+            latest_picks = get_json(f"entry/{team_id}/event/{latest_freehit_gw}/picks/")
             latest_freehit_ids = {
                 int(item["element"]) for item in latest_picks.get("picks", [])
                 if isinstance(item, dict) and item.get("element") is not None
@@ -1246,7 +1247,7 @@ def load_manager(team_id: int, events: list[dict], player_by_id: dict) -> tuple[
         if latest_freehit_ids is None or not same_player_ids(private_ids, latest_freehit_ids):
             return profile, private_squad, private_bank, latest_gw
         st.session_state["_ajk_private_manager_status"] = (
-            "Private FPL import: detected the temporary Free Hit squad. "
+            f"Private FPL import: detected the temporary Free Hit squad from GW {latest_freehit_gw}. "
             "Loading the restored permanent squad from the last non-Free-Hit Gameweek; "
             "selling prices and bank may be estimates."
         )
@@ -1274,7 +1275,7 @@ def load_manager(team_id: int, events: list[dict], player_by_id: dict) -> tuple[
             bank = int(picks.get("entry_history", {}).get("bank") or 0)
             if gw != latest_gw or latest_gw in freehit_gws:
                 st.session_state["_ajk_private_manager_status"] = (
-                    f"Public import: skipped the temporary Free Hit squad from GW {latest_gw}; "
+                    f"Public import: skipped the temporary Free Hit squad from GW {latest_freehit_gw}; "
                     f"using the permanent squad snapshot from GW {gw}. "
                     "Selling prices and bank are not verified."
                 )
