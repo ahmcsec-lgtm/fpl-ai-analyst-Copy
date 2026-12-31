@@ -51,6 +51,7 @@ from fpl_engine import (
     configure_availability_context, attach_verified_availability_reports,
     availability_explanation, targeted_transfer_plan,
 )
+from manager_squad_import import free_hit_gameweeks, permanent_squad_gameweeks, same_player_ids
 from budget_reconciliation import (
     squad_budget_snapshot, transfer_budget, apply_transfer_cash, validate_squad_cost,
 )
@@ -1208,6 +1209,30 @@ def load_manager(team_id: int, events: list[dict], player_by_id: dict) -> tuple[
     profile = get_json(f"entry/{team_id}/")
     eligible = sorted((int(e["id"]) for e in events if e.get("finished") or e.get("is_current")), reverse=True)
     try:
+        history = get_json(f"entry/{team_id}/history/")
+    except (ValueError, requests.RequestException):
+        history = {}
+    freehit_gws = free_hit_gameweeks(history)
+    permanent_gws = permanent_squad_gameweeks(eligible, history)
+
+    # A private /my-team response can expose the temporary Free Hit squad in
+    # some states. Compare it with the official picks for the latest FH GW;
+    # only reject it when the player IDs match that temporary squad exactly.
+    latest_gw = eligible[0] if eligible else 0
+    latest_freehit_ids = None
+    if latest_gw in freehit_gws:
+        try:
+            latest_picks = get_json(f"entry/{team_id}/event/{latest_gw}/picks/")
+            latest_freehit_ids = {
+                int(item["element"]) for item in latest_picks.get("picks", [])
+                if isinstance(item, dict) and item.get("element") is not None
+            }
+            if len(latest_freehit_ids) != 15:
+                latest_freehit_ids = None
+        except (ValueError, requests.RequestException, TypeError):
+            latest_freehit_ids = None
+
+    try:
         private_team = load_private_manager(team_id, player_by_id)
     except (requests.RequestException, ValueError, TypeError, KeyError) as exc:
         # Keep diagnostics useful without exposing exception text or secrets.
@@ -1217,9 +1242,19 @@ def load_manager(team_id: int, events: list[dict], player_by_id: dict) -> tuple[
         private_team = None
     if private_team:
         private_squad, private_bank = private_team
-        latest_gw = eligible[0] if eligible else 0
-        return profile, private_squad, private_bank, latest_gw
-    for gw in eligible[:10]:
+        private_ids = {int(player["id"]) for player in private_squad}
+        if latest_freehit_ids is None or not same_player_ids(private_ids, latest_freehit_ids):
+            return profile, private_squad, private_bank, latest_gw
+        st.session_state["_ajk_private_manager_status"] = (
+            "Private FPL import: detected the temporary Free Hit squad. "
+            "Loading the restored permanent squad from the last non-Free-Hit Gameweek; "
+            "selling prices and bank may be estimates."
+        )
+
+    # Never use picks from a Free Hit Gameweek as the starting squad for
+    # future transfers. Wildcard Gameweeks remain eligible because WC changes
+    # the permanent squad.
+    for gw in permanent_gws[:10]:
         try:
             picks = get_json(f"entry/{team_id}/event/{gw}/picks/")
         except (ValueError, requests.RequestException):
@@ -1237,8 +1272,14 @@ def load_manager(team_id: int, events: list[dict], player_by_id: dict) -> tuple[
                               "_ajk_purchase_price_verified": False})
         if valid_squad(squad):
             bank = int(picks.get("entry_history", {}).get("bank") or 0)
+            if gw != latest_gw or latest_gw in freehit_gws:
+                st.session_state["_ajk_private_manager_status"] = (
+                    f"Public import: skipped the temporary Free Hit squad from GW {latest_gw}; "
+                    f"using the permanent squad snapshot from GW {gw}. "
+                    "Selling prices and bank are not verified."
+                )
             return profile, squad, bank, gw
-    raise ValueError("Unable to find a complete public 15-player team. Check your Team ID.")
+    raise ValueError("Unable to find a complete permanent 15-player team. Check your Team ID or private FPL token.")
 
 
 
